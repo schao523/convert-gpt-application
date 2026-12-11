@@ -469,7 +469,9 @@ def render_application_files(
         "decision_recorded_at": decisions.decision_recorded_at,
     }
     overlay_hashes = None
+    git_attributes = b"imported-plugin/** -text -whitespace\n"
     if desktop:
+        git_attributes += b"/LICENSE -text\n/THIRD_PARTY_NOTICES.md -text\n"
         overlays = desktop_release_overlays(decisions)
         decision_payload["rights_exceptions"] = rights_record()
         license_bytes = overlays["LICENSE"]
@@ -485,7 +487,7 @@ def render_application_files(
     portable = imported["plugin.json"]
     compatibility = imported[".codex-plugin/plugin.json"]
     return {
-        ".gitattributes": b"imported-plugin/** -text -whitespace\n",
+        ".gitattributes": git_attributes,
         "conversion.json": canonical_json_bytes(conversion),
         "plugin.json": portable,
         ".codex-plugin/plugin.json": compatibility,
