@@ -1,0 +1,30 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "gpt-0564fa930f0f456ee4f9de0156eb9f07",
+  "version": "1.0.0",
+  "description": "教會事工指令設計師（Church Ministry Prompt Designer）：幫助你快速設計、優化並執行高品質結構化 Prompt，適用於教牧事工、內容創作與 AI 工具應用。 GPT is intended for adult users only. It is not appropriate for children, as it requires advanced understanding of Church Ministry.",
+  "author": {
+    "name": "Shen-Chang Chao"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "酷教會事工指令設計師 Church Ministry Prompt Designer",
+        "shortDescription": "快速設計、優化教牧事工與教會內容創作的結構化 Prompt。",
+        "longDescription": "教會事工指令設計師（Church Ministry Prompt Designer）：幫助你快速設計、優化並執行高品質結構化 Prompt，適用於教牧事工、內容創作與 AI 工具應用。 GPT is intended for adult users only. It is not appropriate for children, as it requires advanced understanding of Church Ministry.",
+        "developerName": "Shen-Chang Chao",
+        "category": "Other",
+        "capabilities": [
+          "skills"
+        ],
+        "defaultPrompt": [
+          "幫我設計一個可用於【教牧事工情境】的指令",
+          "幫我設計一個可用於【行政事工情境】的指令",
+          "幫我優化這個指令（看看可以如何改進）"
+        ],
+        "composerIcon": "./assets/gpt-icon.png",
+        "logo": "./assets/gpt-icon.png"
+      }
+    }
+  }
+}

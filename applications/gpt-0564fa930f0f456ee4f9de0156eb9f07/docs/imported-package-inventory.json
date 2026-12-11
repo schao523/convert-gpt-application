@@ -1,0 +1,83 @@
+{
+  "archive_sha256": "eab58a24d62f12140416ad32f7d6c815a23ff7ca976354a9e114f1a794eaa36d",
+  "content_tree_sha256": "9c6952ed91f7d93b85b73ef657db7711b04c9969e62a76386dd494da866625c7",
+  "members": [
+    {
+      "path": ".codex-plugin/plugin.json",
+      "sha256": "7ad438940633a43dc9ebb9565756d39a7db5e5faa38b35c6ff49a14c9cd12caf",
+      "size": 1479
+    },
+    {
+      "path": "assets/gpt-icon.png",
+      "sha256": "b6e95e4f629e4662bf7ab5889e737ac64f060273ddda40b315e1b5669c5731dd",
+      "size": 365054
+    },
+    {
+      "path": "plugin.json",
+      "sha256": "2adf54a852f85370df549592bdab1c5ac3de9749dc867bfeecbebb67a8eabe67",
+      "size": 1645
+    },
+    {
+      "path": "skills/instructions/SKILL.md",
+      "sha256": "4e2daaafad1c55033184c5f982f6ea84f8c358675d2c04b5b818e4388ca21d6d",
+      "size": 14516
+    },
+    {
+      "path": "skills/instructions/agents/openai.yaml",
+      "sha256": "1017e2bb0637989a52ebc6cc5d9cca44b6b827df5bce6c4727127c5636cf1a76",
+      "size": 321
+    },
+    {
+      "path": "skills/instructions/lookup/knowledge-index.json",
+      "sha256": "041de5ad8090a7b381e9f1c4274ba65a34910544fb529d5516f33b13204ae516",
+      "size": 995
+    },
+    {
+      "path": "skills/instructions/references/AI \u5de5\u5177\u5957\u9910\u9ad4\u7cfb.pdf",
+      "sha256": "0af0e096925e1dc72f2e4bb44b44acc65512579e0c557295c9d9d83fb656745a",
+      "size": 4173693
+    },
+    {
+      "path": "skills/instructions/references/AI \u5de5\u5177\u5957\u9910\u9ad4\u7cfb\u7e3d\u89bd\u6e05\u55ae.pdf",
+      "sha256": "df22693b74311346ef6e99c96c1a2143105c32dcfd83a6dd189f089606e075a8",
+      "size": 4117177
+    },
+    {
+      "path": "skills/instructions/references/Optimization Strategy Library.md",
+      "sha256": "cb5795830f142a241df8499f3fe0269e8458a0b19d2fb79726309dc0dc8e7da7",
+      "size": 4003
+    },
+    {
+      "path": "skills/instructions/references/delimiter_rules.md",
+      "sha256": "1b2cdd524660e33f8bcd22f7d3016b0e8a9fc63df00f7b54a40d750187bce08d",
+      "size": 2873
+    },
+    {
+      "path": "skills/instructions/references/dynamic_prompt_optimizer.md",
+      "sha256": "38d7c74d7e59eb0f7230b4c47a59ae202511ea79ec2b3ac681591a75e8897cda",
+      "size": 4416
+    },
+    {
+      "path": "skills/instructions/references/prompt_design_rules.md",
+      "sha256": "f1ee04647c4b3eef547dbb990ca71ea0280bf1714242203b0ce7e664a8bd1b7e",
+      "size": 3125
+    },
+    {
+      "path": "skills/instructions/references/suite_tool_mapping.md",
+      "sha256": "bf840611c41c817b25706b41e98770f78f6da2a830c86ccba7d4517b29e16245",
+      "size": 2674
+    },
+    {
+      "path": "skills/instructions/references/suite_type_mapping.md",
+      "sha256": "2560222f6d389079c4097a046f6d3516a403bd5e329929180b05c6714149801d",
+      "size": 2285
+    },
+    {
+      "path": "skills/instructions/references/template_library.md",
+      "sha256": "24763c7b983469974a7b13e230964f904b3ee7d06e318290235a260171d907b3",
+      "size": 3939
+    }
+  ],
+  "plugin_id": "gpt-0564fa930f0f456ee4f9de0156eb9f07",
+  "schema": "plugin-onboarding-imported-inventory-v1"
+}

@@ -115,6 +115,19 @@
           "mode": "not_applicable"
         }
       }
+    },
+    {
+      "application_config": "applications/gpt-0564fa930f0f456ee4f9de0156eb9f07/conversion.json",
+      "distribution_contract": "applications/gpt-0564fa930f0f456ee4f9de0156eb9f07/openclaw/distribution.json",
+      "targets": {
+        "codex": {
+          "destination": "plugins/gpt-0564fa930f0f456ee4f9de0156eb9f07",
+          "mode": "build"
+        },
+        "openclaw": {
+          "mode": "not_applicable"
+        }
+      }
     }
   ]
 }

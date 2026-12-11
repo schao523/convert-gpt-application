@@ -1,0 +1,5 @@
+interface:
+  default_prompt: 幫我設計一個可用於【教牧事工情境】的指令
+  display_name: 酷教會事工指令設計師 Church Ministry Prompt Designer
+  short_description: 教會事工指令設計師（Church Ministry Prompt Designer）：幫助你快速設計、優化並執行高品質結構化
+    P
