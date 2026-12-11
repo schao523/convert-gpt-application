@@ -20,10 +20,12 @@ from .contract import (
     PackageMetadata,
     PortableContentManifestAdoption,
     WorkbenchRepairMetadata,
+    _load_json,
     load_plugin_builder_adoption,
     load_onboarding_metadata,
     load_publication_decisions,
 )
+from .desktop_adoption import SCHEMA as DESKTOP_SCHEMA, inspect_desktop_adoption
 from .inspection import (
     inspect_legacy_plugin_builder_package,
     inspect_portable_content_manifest_package,
@@ -196,13 +198,15 @@ def prepare_plugin_zip_marketplace(
     adoption: LegacyPluginBuilderAdoption | PortableContentManifestAdoption | None
     if adoption_path is not None:
         metadata = None
-        adoption = load_plugin_builder_adoption(adoption_path)
-        if isinstance(adoption, PortableContentManifestAdoption):
-            inspection = inspect_portable_content_manifest_package(
-                archive_path, adoption
-            )
+        if _load_json(adoption_path, "onboarding.adoption").get("schema") == DESKTOP_SCHEMA:
+            adoption = None
+            inspection = inspect_desktop_adoption(archive_path, adoption_path)
         else:
-            inspection = inspect_legacy_plugin_builder_package(archive_path, adoption)
+            adoption = load_plugin_builder_adoption(adoption_path)
+            if isinstance(adoption, PortableContentManifestAdoption):
+                inspection = inspect_portable_content_manifest_package(archive_path, adoption)
+            else:
+                inspection = inspect_legacy_plugin_builder_package(archive_path, adoption)
     else:
         adoption = None
         assert metadata_path is not None

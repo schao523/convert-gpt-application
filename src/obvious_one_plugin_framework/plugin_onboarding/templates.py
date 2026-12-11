@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 from dataclasses import asdict
+from hashlib import sha256
 import json
 from pathlib import Path
 from typing import Mapping
 
 from .contract import PublicationDecisions
 from .inspection import OnboardingInspection
+from .desktop_adoption import SCHEMA as DESKTOP_SCHEMA, PDFS, notice_bytes, rights_record
 
 
 def canonical_json_bytes(value: object) -> bytes:
@@ -68,13 +70,30 @@ SOFTWARE.
     )
 
 
+def desktop_release_overlays(decisions: PublicationDecisions) -> dict[str, bytes]:
+    return {"LICENSE": _mit_license(decisions), "THIRD_PARTY_NOTICES.md": notice_bytes()}
+
+
 def _builder_script(
     plugin_id: str,
     version: str,
     expected_members: tuple[object, ...],
     expected_tree_sha256: str,
+    overlay_hashes: Mapping[str, str] | None = None,
 ) -> bytes:
     member_payload = [asdict(member) for member in expected_members]
+    overlay_code = '        shutil.copy2(license_path, staged / "LICENSE")'
+    if overlay_hashes is not None:
+        overlay_code = f"""        for relative, digest in {dict(overlay_hashes)!r}.items():
+            overlay = source / relative
+            if (staged / relative).exists():
+                raise ValueError("release_overlay_collision:" + relative)
+            if overlay.is_symlink() or not overlay.is_file():
+                raise ValueError("release_overlay_missing:" + relative)
+            data = overlay.read_bytes()
+            if sha256(data).hexdigest() != digest:
+                raise ValueError("release_overlay_digest_mismatch:" + relative)
+            (staged / relative).write_bytes(data)"""
     return lf_bytes(
         f'''"""Build the reviewed Codex plugin from immutable imported bytes."""
 from __future__ import annotations
@@ -156,7 +175,7 @@ def build(source: Path, destination: Path) -> Path:
         shutil.copytree(imported, staged, copy_function=shutil.copy2)
         _identity(staged)
         _tree_identity(staged)
-        shutil.copy2(license_path, staged / "LICENSE")
+{overlay_code}
         if target.exists():
             shutil.rmtree(target)
         os.replace(staged, target)
@@ -274,7 +293,13 @@ if __name__ == "__main__":
     )
 
 
-def _generated_test_release(plugin_id: str) -> bytes:
+def _generated_test_release(plugin_id: str, *, desktop: bool = False) -> bytes:
+    expected_paths = '{Path("LICENSE"), Path("THIRD_PARTY_NOTICES.md")}' if desktop else '{Path("LICENSE")}'
+    notice_check = (
+        '\n            self.assertEqual((target / "THIRD_PARTY_NOTICES.md").read_bytes(), '
+        '(source / "THIRD_PARTY_NOTICES.md").read_bytes())'
+        if desktop else ""
+    )
     return lf_bytes(
         f'''from __future__ import annotations
 
@@ -302,10 +327,10 @@ class MarketplaceReleaseTests(unittest.TestCase):
             self.assertEqual(target.name, {plugin_id!r})
             expected = sorted(p.relative_to(source / "imported-plugin") for p in (source / "imported-plugin").rglob("*") if p.is_file())
             actual = sorted(p.relative_to(target) for p in target.rglob("*") if p.is_file())
-            self.assertEqual(actual, sorted(set(expected) | {{Path("LICENSE")}}))
+            self.assertEqual(actual, sorted(set(expected) | {expected_paths}))
             for relative in expected:
                 self.assertEqual((target / relative).read_bytes(), (source / "imported-plugin" / relative).read_bytes())
-            self.assertEqual((target / "LICENSE").read_bytes(), (source / "LICENSE").read_bytes())
+            self.assertEqual((target / "LICENSE").read_bytes(), (source / "LICENSE").read_bytes()){notice_check}
 
 
 if __name__ == "__main__":
@@ -330,6 +355,9 @@ def render_application_files(
         "status": "approved",
         "provenance": "docs/source-decisions.md",
     }
+    desktop = inspection.input_profile == DESKTOP_SCHEMA
+    pdf_paths = tuple(sorted(f"imported-plugin/{path}" for path in PDFS)) if desktop else ()
+    binary_paths = tuple(path for path in binary_paths if path not in pdf_paths)
     content_rules = []
     if text_paths:
         content_rules.append(
@@ -349,6 +377,19 @@ def render_application_files(
                 "prefixes": [],
                 "classification": "binary",
                 "redistribution": rights,
+            }
+        )
+    if pdf_paths:
+        content_rules.append(
+            {
+                "id": "release-specific-pdf-permission",
+                "paths": list(pdf_paths),
+                "prefixes": [],
+                "classification": "binary",
+                "redistribution": {
+                    "status": "approved",
+                    "provenance": "docs/publication-decisions.json",
+                },
             }
         )
     size_limit = max(1_048_576, sum(len(data) for data in imported.values()) * 2)
@@ -427,11 +468,20 @@ def render_application_files(
         **decisions.identity_payload(),
         "decision_recorded_at": decisions.decision_recorded_at,
     }
-    notices = (
-        imported["THIRD_PARTY_NOTICES.md"]
-        if decisions.third_party_content == "INCLUDED_WITH_PLUGIN_NOTICES"
-        else lf_bytes("# Third-Party Notices\n\nNo third-party notices are required for this approved package.\n")
-    )
+    overlay_hashes = None
+    if desktop:
+        overlays = desktop_release_overlays(decisions)
+        decision_payload["rights_exceptions"] = rights_record()
+        license_bytes = overlays["LICENSE"]
+        notices = overlays["THIRD_PARTY_NOTICES.md"]
+        overlay_hashes = {path: sha256(data).hexdigest() for path, data in overlays.items()}
+    else:
+        license_bytes = _mit_license(decisions)
+        notices = (
+            imported["THIRD_PARTY_NOTICES.md"]
+            if decisions.third_party_content == "INCLUDED_WITH_PLUGIN_NOTICES"
+            else lf_bytes("# Third-Party Notices\n\nNo third-party notices are required for this approved package.\n")
+        )
     portable = imported["plugin.json"]
     compatibility = imported[".codex-plugin/plugin.json"]
     return {
@@ -440,7 +490,7 @@ def render_application_files(
         "plugin.json": portable,
         ".codex-plugin/plugin.json": compatibility,
         "DISTRIBUTION.md": lf_bytes("# Distribution\n\nCodex marketplace build is enabled. OpenClaw and ClawHub publication are not applicable to this approved onboarding scope.\n"),
-        "LICENSE": _mit_license(decisions),
+        "LICENSE": license_bytes,
         "PRIVACY.md": lf_bytes("# Privacy\n\nThis registration adds no data collection. Imported plugin behavior remains authoritative.\n"),
         "SECURITY.md": lf_bytes("# Security\n\nReport security concerns to the plugin owner. No imported executable is run during onboarding.\n"),
         "THIRD_PARTY_CONTENT.md": lf_bytes(f"# Third-Party Content\n\nOwner decision: `{decisions.third_party_content}`.\n"),
@@ -456,6 +506,7 @@ def render_application_files(
             version,
             inspection.candidate_members,
             inspection.content_tree_sha256,
+            overlay_hashes,
         ),
         "scripts/distribution_audit.py": _audit_script(),
         "tests/test_imported_package.py": _generated_test_imported(
@@ -464,5 +515,5 @@ def render_application_files(
             inspection.candidate_members,
             inspection.content_tree_sha256,
         ),
-        "tests/test_marketplace_release.py": _generated_test_release(plugin_id),
+        "tests/test_marketplace_release.py": _generated_test_release(plugin_id, desktop=desktop),
     }

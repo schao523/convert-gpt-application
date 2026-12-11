@@ -12,6 +12,8 @@ from typing import Mapping
 from ..marketplace import MarketplaceError, load_preparation_catalog
 from .contract import OnboardingError, PublicationDecisions
 from .inspection import OnboardingInspection
+from .desktop_adoption import SCHEMA as DESKTOP_SCHEMA, rights_record
+from .templates import desktop_release_overlays
 
 
 _GENERATED_APPLICATION_FILES = (
@@ -153,7 +155,10 @@ def _audit_decisions(
         or any(part in {"", ".", ".."} for part in PurePosixPath(destination).parts)
     ):
         raise _error("destination_invalid")
-    if decisions.third_party_content == "INCLUDED_WITH_PLUGIN_NOTICES":
+    if inspection.input_profile == DESKTOP_SCHEMA:
+        if decisions.third_party_content != "INCLUDED_WITH_PLUGIN_NOTICES":
+            raise _error("third_party_notices_required")
+    elif decisions.third_party_content == "INCLUDED_WITH_PLUGIN_NOTICES":
         notice = next(
             (
                 member
@@ -336,6 +341,12 @@ def build_onboarding_proposal(
         "runtime_realization_state": inspection.runtime_realization_state,
         "evidence_bundle_state": inspection.evidence_bundle_state,
     }
+    if inspection.input_profile == DESKTOP_SCHEMA:
+        builder_evidence["rights_exceptions"] = rights_record()
+        builder_evidence["release_overlays"] = {
+            path: sha256(data).hexdigest()
+            for path, data in desktop_release_overlays(decisions).items()
+        }
     if inspection.structural_compatibility is not None:
         builder_evidence["structural_compatibility"] = _thaw(inspection.structural_compatibility)
     if inspection.candidate_sha256 is not None:
