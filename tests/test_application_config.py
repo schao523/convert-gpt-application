@@ -40,7 +40,7 @@ class ApplicationConfigTests(unittest.TestCase):
             "openclaw/cool-plugin-design-assistant",
         )
 
-    def test_only_unpublished_plugin_builder_candidate_is_in_build_mode(self) -> None:
+    def test_only_approved_pending_codex_releases_are_in_build_mode(self) -> None:
         catalog = load_preparation_catalog(
             ROOT / "marketplaces" / "obvious-one.json", ROOT
         )
@@ -51,7 +51,13 @@ class ApplicationConfigTests(unittest.TestCase):
             if target.mode == "build"
         }
 
-        self.assertEqual(build_targets, {("plugin-builder", "codex")})
+        self.assertEqual(
+            build_targets,
+            {
+                ("plugin-builder", "codex"),
+                ("gpt-0564fa930f0f456ee4f9de0156eb9f07", "codex"),
+            },
+        )
 
     def test_all_cataloged_target_destinations_match_application_identity(self) -> None:
         catalog = load_preparation_catalog(
