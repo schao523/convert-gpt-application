@@ -464,6 +464,28 @@ decisions or invocation errors, 3 for invalid/tampered inputs and verification
 failure, and 4 for local I/O or environment failure. Always inspect the single
 `result-schema-v1` document; an exit code alone is not evidence.
 
+### Exact Church Ministry Desktop archive adoption
+
+The compatibility adoption option also accepts
+`workbench-canonical-desktop-adoption-v1` for the specifically reviewed
+Church Ministry Prompt Designer 1.0.0 Desktop ZIP. Supply a complete sorted
+member inventory, the pinned plugin identity and archive digest, empty executable
+and dependency inventories, and the two exact PDF redistribution exceptions.
+The approval must bind the canonical record SHA-256 (the record without its
+`approval` field, serialized as sorted, indented ASCII JSON with a final LF).
+Supply separate publication decisions declaring `INCLUDED_WITH_PLUGIN_NOTICES`.
+The usual adoption and publication approvals still apply.
+
+The profile preserves every source file and keeps the existing structural,
+archive and content checks. If any structural finding is present, intake
+reports `onboarding.desktop_adoption.structural_findings` and stops before
+materializing an application. Successful intake binds the generated root
+`LICENSE` and `THIRD_PARTY_NOTICES.md` to the proposal by digest. Only the
+Codex release build adds those two files, and it verifies their bytes before
+staging them. The notice limits the two owner-authored PDFs to the recorded
+release permission and excludes them from MIT. The profile supplies Workbench
+static evidence and leaves installed-runtime layers `NOT VERIFIED`.
+
 ### Local marketplace preparation and verification
 
 Preparation copies a read-only marketplace baseline to a separate staging

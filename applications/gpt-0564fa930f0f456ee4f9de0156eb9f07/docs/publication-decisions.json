@@ -1,0 +1,26 @@
+{
+  "author": "Shen-Chang Chao",
+  "codex_destination": "plugins/gpt-0564fa930f0f456ee4f9de0156eb9f07",
+  "confirmed_by": "Shen-Chang Chao",
+  "copyright_year": 2026,
+  "decision_recorded_at": "2026-12-11T18:28:48+08:00",
+  "license": "MIT",
+  "marketplace_id": "obvious-one",
+  "plugin_id": "gpt-0564fa930f0f456ee4f9de0156eb9f07",
+  "public_marketplace_approved": true,
+  "redistribution_approved": true,
+  "rights_exceptions": {
+    "mit_applies": false,
+    "owner": "Shen-Chang Chao",
+    "pdf_sha256": {
+      "skills/instructions/references/AI \u5de5\u5177\u5957\u9910\u9ad4\u7cfb.pdf": "0af0e096925e1dc72f2e4bb44b44acc65512579e0c557295c9d9d83fb656745a",
+      "skills/instructions/references/AI \u5de5\u5177\u5957\u9910\u9ad4\u7cfb\u7e3d\u89bd\u6e05\u55ae.pdf": "df22693b74311346ef6e99c96c1a2143105c32dcfd83a6dd189f089606e075a8"
+    },
+    "scope": "OBVIOUS_ONE_CODEX_RELEASE_ONLY"
+  },
+  "schema": "plugin-publication-decisions-v1",
+  "target_runtime": "CODEX",
+  "third_party_content": "INCLUDED_WITH_PLUGIN_NOTICES",
+  "third_party_content_reviewed": true,
+  "version": "1.0.0"
+}

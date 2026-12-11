@@ -1,0 +1,3 @@
+imported-plugin/** -text -whitespace
+/LICENSE -text
+/THIRD_PARTY_NOTICES.md -text

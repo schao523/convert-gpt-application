@@ -1,0 +1,40 @@
+{
+  "files": [
+    {
+      "name": "AI 工具套餐體系.pdf",
+      "path": "references/AI 工具套餐體系.pdf"
+    },
+    {
+      "name": "AI 工具套餐體系總覽清單.pdf",
+      "path": "references/AI 工具套餐體系總覽清單.pdf"
+    },
+    {
+      "name": "Optimization Strategy Library.md",
+      "path": "references/Optimization Strategy Library.md"
+    },
+    {
+      "name": "delimiter_rules.md",
+      "path": "references/delimiter_rules.md"
+    },
+    {
+      "name": "dynamic_prompt_optimizer.md",
+      "path": "references/dynamic_prompt_optimizer.md"
+    },
+    {
+      "name": "prompt_design_rules.md",
+      "path": "references/prompt_design_rules.md"
+    },
+    {
+      "name": "suite_tool_mapping.md",
+      "path": "references/suite_tool_mapping.md"
+    },
+    {
+      "name": "suite_type_mapping.md",
+      "path": "references/suite_type_mapping.md"
+    },
+    {
+      "name": "template_library.md",
+      "path": "references/template_library.md"
+    }
+  ]
+}
