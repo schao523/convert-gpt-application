@@ -14,6 +14,7 @@ from .contract import OnboardingError, PublicationDecisions
 from .inspection import OnboardingInspection
 from .desktop_adoption import SCHEMA as DESKTOP_SCHEMA, rights_record
 from .templates import desktop_release_overlays
+from . import local_corpus
 
 
 _GENERATED_APPLICATION_FILES = (
@@ -174,7 +175,9 @@ def _audit_decisions(
             raise _error("third_party_notices_required")
 
 
-def _audit_declared_content(inspection: OnboardingInspection) -> None:
+def _audit_declared_content(
+    inspection: OnboardingInspection, corpus_approval: local_corpus.LocalCorpusApproval | None = None
+) -> None:
     if inspection.diagnostics:
         raise _error("secret_finding", detail=inspection.diagnostics[0])
     declared_files: set[str] = set()
@@ -206,16 +209,32 @@ def _audit_declared_content(inspection: OnboardingInspection) -> None:
     remote_markers = (
         "remote-assets.json",
         "remote_asset",
-        "/corpus/",
         "/corpora/",
         "/vector-index/",
     )
+    approved_members = set()
+    if corpus_approval is not None:
+        if (inspection.plugin_id, inspection.version, inspection.archive_sha256) != (
+            local_corpus.PLUGIN_ID, local_corpus.VERSION, local_corpus.ARCHIVE_SHA256
+        ):
+            raise _error("local_corpus_archive_identity_mismatch")
+        approved_members = set(corpus_approval.corpus_members)
+        all_members = set(inspection.members)
+        if (
+            len(approved_members) != 18
+            or not all(member.path.startswith(f"{local_corpus.PLUGIN_ID}/tools/corpus/")
+                       for member in approved_members)
+            or not (approved_members | set(corpus_approval.supporting_members)) <= all_members
+        ):
+            raise _error("local_corpus_members_mismatch")
     for member in inspection.members:
         relative = member.path.removeprefix(f"{inspection.plugin_id}/")
         if relative == "LICENSE":
             raise _error("overlay_collision", detail=relative)
         folded = f"/{member.path.casefold()}"
-        if any(marker in folded for marker in remote_markers):
+        if any(marker in folded for marker in remote_markers) or (
+            "/corpus/" in folded and member not in approved_members
+        ):
             raise _error("undeclared_remote_asset", detail=member.path)
 
 
@@ -285,11 +304,15 @@ def build_onboarding_proposal(
     inspection: OnboardingInspection,
     decisions: PublicationDecisions,
     repository: Path,
+    *,
+    local_corpus_approval: local_corpus.LocalCorpusApproval | None = None,
 ) -> OnboardingProposal:
     """Compile a deterministic, unapproved Workbench registration proposal."""
 
     _audit_decisions(inspection, decisions)
-    _audit_declared_content(inspection)
+    if local_corpus_approval is not None and decisions.third_party_content != "INCLUDED_WITH_PLUGIN_NOTICES":
+        raise _error("third_party_notices_required")
+    _audit_declared_content(inspection, local_corpus_approval)
     _audit_repository(inspection, decisions, Path(repository))
     application_path = f"applications/{inspection.plugin_id}"
     catalog_entry = {
@@ -341,6 +364,8 @@ def build_onboarding_proposal(
         "runtime_realization_state": inspection.runtime_realization_state,
         "evidence_bundle_state": inspection.evidence_bundle_state,
     }
+    if local_corpus_approval is not None:
+        builder_evidence["local_corpus_compatibility"] = local_corpus_approval.evidence()
     if inspection.input_profile == DESKTOP_SCHEMA:
         builder_evidence["rights_exceptions"] = rights_record()
         builder_evidence["release_overlays"] = {

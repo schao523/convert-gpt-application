@@ -343,6 +343,8 @@ def render_application_files(
     inspection: OnboardingInspection,
     decisions: PublicationDecisions,
     imported: Mapping[str, bytes],
+    *,
+    local_corpus_evidence: Mapping[str, object] | None = None,
 ) -> dict[str, bytes]:
     """Render every generated application file except imported plugin bytes."""
 
@@ -462,6 +464,8 @@ def render_application_files(
     }
     if inspection.structural_compatibility is not None:
         inventory["structural_compatibility"] = _json_value(inspection.structural_compatibility)
+    if local_corpus_evidence is not None:
+        inventory["local_corpus_compatibility"] = _json_value(local_corpus_evidence)
     if inspection.candidate_sha256 is not None:
         inventory["candidate_sha256"] = inspection.candidate_sha256
     decision_payload = {
@@ -470,6 +474,8 @@ def render_application_files(
     }
     overlay_hashes = None
     git_attributes = b"imported-plugin/** -text -whitespace\n"
+    if local_corpus_evidence is not None:
+        git_attributes += b"/LICENSE -text\n"
     if desktop:
         git_attributes += b"/LICENSE -text\n/THIRD_PARTY_NOTICES.md -text\n"
         overlays = desktop_release_overlays(decisions)

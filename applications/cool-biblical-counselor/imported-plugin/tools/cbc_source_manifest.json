@@ -1,0 +1,808 @@
+{
+  "book_aliases": {
+    "\u4e9e": "\u4e9e",
+    "\u4ee3\u4e0a": "\u4ee3\u4e0a",
+    "\u4ee3\u4e0b": "\u4ee3\u4e0b",
+    "\u4ee5\u5f17\u6240\u66f8": "\u5f17",
+    "\u4ee5\u65af\u5e16\u8a18": "\u65af",
+    "\u4ee5\u65af\u62c9\u8a18": "\u62c9",
+    "\u4ee5\u897f\u7d50\u66f8": "\u7d50",
+    "\u4ee5\u8cfd\u4e9e\u66f8": "\u8cfd",
+    "\u4f2f": "\u4f2f",
+    "\u4f46": "\u4f46",
+    "\u4f46\u4ee5\u7406\u66f8": "\u4f46",
+    "\u4f55": "\u4f55",
+    "\u4f55\u897f\u963f\u66f8": "\u4f55",
+    "\u4f7f\u5f92\u884c\u50b3": "\u5f92",
+    "\u4f86": "\u4f86",
+    "\u4fc4": "\u4fc4",
+    "\u4fc4\u5df4\u5e95\u4e9e\u66f8": "\u4fc4",
+    "\u50b3": "\u50b3",
+    "\u50b3\u9053\u66f8": "\u50b3",
+    "\u51fa": "\u51fa",
+    "\u51fa\u57c3\u53ca\u8a18": "\u51fa",
+    "\u5217\u738b\u7d00\u4e0a": "\u738b\u4e0a",
+    "\u5217\u738b\u7d00\u4e0b": "\u738b\u4e0b",
+    "\u5229": "\u5229",
+    "\u5229\u672a\u8a18": "\u5229",
+    "\u5275": "\u5275",
+    "\u5275\u4e16\u8a18": "\u5275",
+    "\u52a0": "\u52a0",
+    "\u52a0\u62c9\u592a\u66f8": "\u52a0",
+    "\u53ef": "\u53ef",
+    "\u54c0": "\u54c0",
+    "\u54c8": "\u54c8",
+    "\u54c8\u5df4\u8c37\u66f8": "\u54c8",
+    "\u54c8\u8a72\u66f8": "\u8a72",
+    "\u54e5\u6797\u591a\u524d\u66f8": "\u6797\u524d",
+    "\u54e5\u6797\u591a\u5f8c\u66f8": "\u6797\u5f8c",
+    "\u555f": "\u555f",
+    "\u555f\u793a\u9304": "\u555f",
+    "\u58eb": "\u58eb",
+    "\u58eb\u5e2b\u8a18": "\u58eb",
+    "\u591a": "\u591a",
+    "\u592a": "\u592a",
+    "\u5c3c": "\u5c3c",
+    "\u5c3c\u5e0c\u7c73\u8a18": "\u5c3c",
+    "\u5e0c\u4f2f\u4f86\u66f8": "\u4f86",
+    "\u5e16\u524d": "\u5e16\u524d",
+    "\u5e16\u5f8c": "\u5e16\u5f8c",
+    "\u5e16\u6492\u7f85\u5c3c\u8fe6\u524d\u66f8": "\u5e16\u524d",
+    "\u5e16\u6492\u7f85\u5c3c\u8fe6\u5f8c\u66f8": "\u5e16\u5f8c",
+    "\u5f17": "\u5f17",
+    "\u5f4c": "\u5f4c",
+    "\u5f4c\u8fe6\u66f8": "\u5f4c",
+    "\u5f7c\u524d": "\u5f7c\u524d",
+    "\u5f7c\u5f8c": "\u5f7c\u5f8c",
+    "\u5f7c\u5f97\u524d\u66f8": "\u5f7c\u524d",
+    "\u5f7c\u5f97\u5f8c\u66f8": "\u5f7c\u5f8c",
+    "\u5f92": "\u5f92",
+    "\u5f97": "\u5f97",
+    "\u62c9": "\u62c9",
+    "\u62ff": "\u62ff",
+    "\u63d0\u524d": "\u63d0\u524d",
+    "\u63d0\u591a\u66f8": "\u591a",
+    "\u63d0\u5f8c": "\u63d0\u5f8c",
+    "\u63d0\u6469\u592a\u524d\u66f8": "\u63d0\u524d",
+    "\u63d0\u6469\u592a\u5f8c\u66f8": "\u63d0\u5f8c",
+    "\u6469": "\u6469",
+    "\u6492\u4e0a": "\u6492\u4e0a",
+    "\u6492\u4e0b": "\u6492\u4e0b",
+    "\u6492\u6bcd\u8033\u8a18\u4e0a": "\u6492\u4e0a",
+    "\u6492\u6bcd\u8033\u8a18\u4e0b": "\u6492\u4e0b",
+    "\u6492\u8fe6\u5229\u4e9e\u66f8": "\u4e9e",
+    "\u65af": "\u65af",
+    "\u66f8": "\u66f8",
+    "\u6797\u524d": "\u6797\u524d",
+    "\u6797\u5f8c": "\u6797\u5f8c",
+    "\u6b4c": "\u6b4c",
+    "\u6b4c\u7f85\u897f\u66f8": "\u897f",
+    "\u6b77\u4ee3\u5fd7\u4e0a": "\u4ee3\u4e0a",
+    "\u6b77\u4ee3\u5fd7\u4e0b": "\u4ee3\u4e0b",
+    "\u6c11": "\u6c11",
+    "\u6c11\u6578\u8a18": "\u6c11",
+    "\u7336": "\u7336",
+    "\u7336\u5927\u66f8": "\u7336",
+    "\u738b\u4e0a": "\u738b\u4e0a",
+    "\u738b\u4e0b": "\u738b\u4e0b",
+    "\u73e5": "\u73e5",
+    "\u746a": "\u746a",
+    "\u746a\u62c9\u57fa\u66f8": "\u746a",
+    "\u7533": "\u7533",
+    "\u7533\u547d\u8a18": "\u7533",
+    "\u756a": "\u756a",
+    "\u7bb4": "\u7bb4",
+    "\u7bb4\u8a00": "\u7bb4",
+    "\u7d04": "\u7d04",
+    "\u7d04\u4e00": "\u7d04\u4e00",
+    "\u7d04\u4e09": "\u7d04\u4e09",
+    "\u7d04\u4e8c": "\u7d04\u4e8c",
+    "\u7d04\u4f2f\u8a18": "\u4f2f",
+    "\u7d04\u62ff\u66f8": "\u62ff",
+    "\u7d04\u66f8\u4e9e\u8a18": "\u66f8",
+    "\u7d04\u73e5\u66f8": "\u73e5",
+    "\u7d04\u7ff0\u4e00\u66f8": "\u7d04\u4e00",
+    "\u7d04\u7ff0\u4e09\u66f8": "\u7d04\u4e09",
+    "\u7d04\u7ff0\u4e8c\u66f8": "\u7d04\u4e8c",
+    "\u7d04\u7ff0\u798f\u97f3": "\u7d04",
+    "\u7d50": "\u7d50",
+    "\u7f85": "\u7f85",
+    "\u7f85\u99ac\u66f8": "\u7f85",
+    "\u8036": "\u8036",
+    "\u8036\u5229\u7c73\u54c0\u6b4c": "\u54c0",
+    "\u8036\u5229\u7c73\u66f8": "\u8036",
+    "\u8153": "\u8153",
+    "\u8153\u5229\u9580\u66f8": "\u9580",
+    "\u8153\u7acb\u6bd4\u66f8": "\u8153",
+    "\u897f": "\u897f",
+    "\u897f\u756a\u96c5\u66f8": "\u756a",
+    "\u8a69": "\u8a69",
+    "\u8a69\u7bc7": "\u8a69",
+    "\u8a72": "\u8a72",
+    "\u8cfd": "\u8cfd",
+    "\u8def": "\u8def",
+    "\u8def\u52a0\u798f\u97f3": "\u8def",
+    "\u8def\u5f97\u8a18": "\u5f97",
+    "\u90a3\u9d3b\u66f8": "\u9d3b",
+    "\u9580": "\u9580",
+    "\u963f\u6469\u53f8\u66f8": "\u6469",
+    "\u96c5": "\u96c5",
+    "\u96c5\u5404\u66f8": "\u96c5",
+    "\u96c5\u6b4c": "\u6b4c",
+    "\u99ac\u53ef\u798f\u97f3": "\u53ef",
+    "\u99ac\u592a\u798f\u97f3": "\u592a",
+    "\u9d3b": "\u9d3b"
+  },
+  "books": {
+    "\u4e9e": "CUV-OT",
+    "\u4ee3\u4e0a": "CUV-OT",
+    "\u4ee3\u4e0b": "CUV-OT",
+    "\u4f2f": "CUV-OT",
+    "\u4f46": "CUV-OT",
+    "\u4f55": "CUV-OT",
+    "\u4f86": "CUV-NT",
+    "\u4fc4": "CUV-OT",
+    "\u50b3": "CUV-OT",
+    "\u51fa": "CUV-OT",
+    "\u5229": "CUV-OT",
+    "\u5275": "CUV-OT",
+    "\u52a0": "CUV-NT",
+    "\u53ef": "CUV-NT",
+    "\u54c0": "CUV-OT",
+    "\u54c8": "CUV-OT",
+    "\u555f": "CUV-NT",
+    "\u58eb": "CUV-OT",
+    "\u591a": "CUV-NT",
+    "\u592a": "CUV-NT",
+    "\u5c3c": "CUV-OT",
+    "\u5e16\u524d": "CUV-NT",
+    "\u5e16\u5f8c": "CUV-NT",
+    "\u5f17": "CUV-NT",
+    "\u5f4c": "CUV-OT",
+    "\u5f7c\u524d": "CUV-NT",
+    "\u5f7c\u5f8c": "CUV-NT",
+    "\u5f92": "CUV-NT",
+    "\u5f97": "CUV-OT",
+    "\u62c9": "CUV-OT",
+    "\u62ff": "CUV-OT",
+    "\u63d0\u524d": "CUV-NT",
+    "\u63d0\u5f8c": "CUV-NT",
+    "\u6469": "CUV-OT",
+    "\u6492\u4e0a": "CUV-OT",
+    "\u6492\u4e0b": "CUV-OT",
+    "\u65af": "CUV-OT",
+    "\u66f8": "CUV-OT",
+    "\u6797\u524d": "CUV-NT",
+    "\u6797\u5f8c": "CUV-NT",
+    "\u6b4c": "CUV-OT",
+    "\u6c11": "CUV-OT",
+    "\u7336": "CUV-NT",
+    "\u738b\u4e0a": "CUV-OT",
+    "\u738b\u4e0b": "CUV-OT",
+    "\u73e5": "CUV-OT",
+    "\u746a": "CUV-OT",
+    "\u7533": "CUV-OT",
+    "\u756a": "CUV-OT",
+    "\u7bb4": "CUV-OT",
+    "\u7d04": "CUV-NT",
+    "\u7d04\u4e00": "CUV-NT",
+    "\u7d04\u4e09": "CUV-NT",
+    "\u7d04\u4e8c": "CUV-NT",
+    "\u7d50": "CUV-OT",
+    "\u7f85": "CUV-NT",
+    "\u8036": "CUV-OT",
+    "\u8153": "CUV-NT",
+    "\u897f": "CUV-NT",
+    "\u8a69": "CUV-OT",
+    "\u8a72": "CUV-OT",
+    "\u8cfd": "CUV-OT",
+    "\u8def": "CUV-NT",
+    "\u9580": "CUV-NT",
+    "\u96c5": "CUV-NT",
+    "\u9d3b": "CUV-OT"
+  },
+  "chapter_ends": {},
+  "revision": "cbc-v0.1.2-obvious-one",
+  "sources": {
+    "BK-01": {
+      "class": "bk",
+      "filename": "BK-01.md",
+      "routes": [
+        [
+          "inductive-study",
+          "inductive-study"
+        ]
+      ],
+      "sections": [
+        {
+          "end": 7,
+          "id": "section-1",
+          "label": "\u4f86\u6e90\u8207\u9801\u78bc",
+          "start": 5
+        },
+        {
+          "end": 10,
+          "id": "section-2",
+          "label": "\u4f86\u6e90\u89c0\u9ede\uff08\u8f49\u8ff0\uff09",
+          "start": 8
+        },
+        {
+          "end": 13,
+          "id": "section-3",
+          "label": "\u9069\u7528\u7dda\u7d22\u8207\u8a2d\u8a08\u904b\u7528\uff08\u975e\u539f\u6587\uff09",
+          "start": 11
+        },
+        {
+          "end": 16,
+          "id": "section-4",
+          "label": "\u53ef\u9078\u63d0\u554f\uff08\u8a2d\u8a08\u793a\u4f8b\uff09",
+          "start": 14
+        },
+        {
+          "end": 19,
+          "id": "section-5",
+          "label": "\u754c\u7dda\uff08\u5916\u639b\u898f\u5247\uff0c\u4e0d\u6b78\u56e0\u65bc\u4f5c\u8005\uff09",
+          "start": 17
+        }
+      ],
+      "sha256": "156d068707f0ef491dc36f5706c63682dd121cae230cc4f4653c5c759e0f1f32",
+      "size": 1105
+    },
+    "CUV-NT": {
+      "class": "cuv",
+      "filename": "CUV-NT.txt",
+      "routes": [
+        [
+          "personal-counseling",
+          "authorized-scripture"
+        ],
+        [
+          "pastoral-counseling",
+          "authorized-scripture"
+        ],
+        [
+          "inductive-study",
+          "authorized-scripture"
+        ]
+      ],
+      "sha256": "24c23698450b7a9dc5c00612cfb1e12a9c6f88f39de5eb00f4ec935edc28cefa",
+      "size": 869780
+    },
+    "CUV-OT": {
+      "class": "cuv",
+      "filename": "CUV-OT.txt",
+      "routes": [
+        [
+          "personal-counseling",
+          "authorized-scripture"
+        ],
+        [
+          "pastoral-counseling",
+          "authorized-scripture"
+        ],
+        [
+          "inductive-study",
+          "authorized-scripture"
+        ]
+      ],
+      "sha256": "5b6412fa57c0c9cacc34e625aae32e25f50379e94a640e721efe8773292b934a",
+      "size": 2683342
+    },
+    "PK-01": {
+      "class": "pk",
+      "filename": "PK-01.md",
+      "routes": [
+        [
+          "pastoral-counseling",
+          "first-meeting"
+        ]
+      ],
+      "sections": [
+        {
+          "end": 7,
+          "id": "section-1",
+          "label": "\u4f86\u6e90\u8207\u9801\u78bc",
+          "start": 5
+        },
+        {
+          "end": 10,
+          "id": "section-2",
+          "label": "\u4f86\u6e90\u89c0\u9ede\uff08\u8f49\u8ff0\uff09",
+          "start": 8
+        },
+        {
+          "end": 13,
+          "id": "section-3",
+          "label": "\u9069\u7528\u7dda\u7d22\u8207\u8a2d\u8a08\u904b\u7528\uff08\u975e\u539f\u6587\uff09",
+          "start": 11
+        },
+        {
+          "end": 16,
+          "id": "section-4",
+          "label": "\u53ef\u9078\u63d0\u554f\uff08\u8a2d\u8a08\u793a\u4f8b\uff09",
+          "start": 14
+        },
+        {
+          "end": 20,
+          "id": "section-5",
+          "label": "\u754c\u7dda\uff08\u5916\u639b\u898f\u5247\uff0c\u4e0d\u6b78\u56e0\u65bc\u4f5c\u8005\uff09",
+          "start": 17
+        }
+      ],
+      "sha256": "cdc99c24ba27486a4c1a79dcd239818404e7d0018c78ce810369aea6978a4488",
+      "size": 936
+    },
+    "PK-02": {
+      "class": "pk",
+      "filename": "PK-02.md",
+      "routes": [
+        [
+          "personal-counseling",
+          "repeated-reaction"
+        ]
+      ],
+      "sections": [
+        {
+          "end": 7,
+          "id": "section-1",
+          "label": "\u4f86\u6e90\u8207\u9801\u78bc",
+          "start": 5
+        },
+        {
+          "end": 10,
+          "id": "section-2",
+          "label": "\u4f86\u6e90\u89c0\u9ede\uff08\u8f49\u8ff0\uff09",
+          "start": 8
+        },
+        {
+          "end": 13,
+          "id": "section-3",
+          "label": "\u9069\u7528\u7dda\u7d22\u8207\u8a2d\u8a08\u904b\u7528\uff08\u975e\u539f\u6587\uff09",
+          "start": 11
+        },
+        {
+          "end": 16,
+          "id": "section-4",
+          "label": "\u53ef\u9078\u63d0\u554f\uff08\u8a2d\u8a08\u793a\u4f8b\uff09",
+          "start": 14
+        },
+        {
+          "end": 20,
+          "id": "section-5",
+          "label": "\u754c\u7dda\uff08\u5916\u639b\u898f\u5247\uff0c\u4e0d\u6b78\u56e0\u65bc\u4f5c\u8005\uff09",
+          "start": 17
+        }
+      ],
+      "sha256": "6c6d8c07a78906d9836d2c88aa091c81ba5706dac89d43eedc0e4bd7dfa1b0b1",
+      "size": 1081
+    },
+    "PK-03": {
+      "class": "pk",
+      "filename": "PK-03.md",
+      "routes": [
+        [
+          "personal-counseling",
+          "tentative-motives"
+        ],
+        [
+          "pastoral-counseling",
+          "tentative-motives"
+        ]
+      ],
+      "sections": [
+        {
+          "end": 7,
+          "id": "section-1",
+          "label": "\u4f86\u6e90\u8207\u9801\u78bc",
+          "start": 5
+        },
+        {
+          "end": 10,
+          "id": "section-2",
+          "label": "\u4f86\u6e90\u89c0\u9ede\uff08\u8f49\u8ff0\uff09",
+          "start": 8
+        },
+        {
+          "end": 13,
+          "id": "section-3",
+          "label": "\u9069\u7528\u7dda\u7d22\u8207\u8a2d\u8a08\u904b\u7528\uff08\u975e\u539f\u6587\uff09",
+          "start": 11
+        },
+        {
+          "end": 16,
+          "id": "section-4",
+          "label": "\u53ef\u9078\u63d0\u554f\uff08\u8a2d\u8a08\u793a\u4f8b\uff09",
+          "start": 14
+        },
+        {
+          "end": 20,
+          "id": "section-5",
+          "label": "\u754c\u7dda\uff08\u5916\u639b\u898f\u5247\uff0c\u4e0d\u6b78\u56e0\u65bc\u4f5c\u8005\uff09",
+          "start": 17
+        }
+      ],
+      "sha256": "13d08f958a51dba31df9f960ec6af4b8e4f10cd7bad744cd5ea4af7c9aa78888",
+      "size": 944
+    },
+    "PK-04": {
+      "class": "pk",
+      "filename": "PK-04.md",
+      "routes": [
+        [
+          "personal-counseling",
+          "suffering-empathy"
+        ]
+      ],
+      "sections": [
+        {
+          "end": 7,
+          "id": "section-1",
+          "label": "\u4f86\u6e90\u8207\u9801\u78bc",
+          "start": 5
+        },
+        {
+          "end": 10,
+          "id": "section-2",
+          "label": "\u4f86\u6e90\u89c0\u9ede\uff08\u8f49\u8ff0\uff09",
+          "start": 8
+        },
+        {
+          "end": 13,
+          "id": "section-3",
+          "label": "\u9069\u7528\u7dda\u7d22\u8207\u8a2d\u8a08\u904b\u7528\uff08\u975e\u539f\u6587\uff09",
+          "start": 11
+        },
+        {
+          "end": 16,
+          "id": "section-4",
+          "label": "\u53ef\u9078\u63d0\u554f\uff08\u8a2d\u8a08\u793a\u4f8b\uff09",
+          "start": 14
+        },
+        {
+          "end": 20,
+          "id": "section-5",
+          "label": "\u754c\u7dda\uff08\u5916\u639b\u898f\u5247\uff0c\u4e0d\u6b78\u56e0\u65bc\u4f5c\u8005\uff09",
+          "start": 17
+        }
+      ],
+      "sha256": "f0f190bf61d6c9a9a2e0bc8473e158534fdd8c890613fb85765861d9dd93465f",
+      "size": 845
+    },
+    "PK-05": {
+      "class": "pk",
+      "filename": "PK-05.md",
+      "routes": [
+        [
+          "personal-counseling",
+          "listening-wording"
+        ]
+      ],
+      "sections": [
+        {
+          "end": 7,
+          "id": "section-1",
+          "label": "\u4f86\u6e90\u8207\u9801\u78bc",
+          "start": 5
+        },
+        {
+          "end": 10,
+          "id": "section-2",
+          "label": "\u4f86\u6e90\u89c0\u9ede\uff08\u8f49\u8ff0\uff09",
+          "start": 8
+        },
+        {
+          "end": 13,
+          "id": "section-3",
+          "label": "\u9069\u7528\u7dda\u7d22\u8207\u8a2d\u8a08\u904b\u7528\uff08\u975e\u539f\u6587\uff09",
+          "start": 11
+        },
+        {
+          "end": 16,
+          "id": "section-4",
+          "label": "\u53ef\u9078\u63d0\u554f\uff08\u8a2d\u8a08\u793a\u4f8b\uff09",
+          "start": 14
+        },
+        {
+          "end": 20,
+          "id": "section-5",
+          "label": "\u754c\u7dda\uff08\u5916\u639b\u898f\u5247\uff0c\u4e0d\u6b78\u56e0\u65bc\u4f5c\u8005\uff09",
+          "start": 17
+        }
+      ],
+      "sha256": "abd8fa059c56ce91823693dccb009d4b008f32e5293a74c55b251ef7b9b74436",
+      "size": 873
+    },
+    "PK-06": {
+      "class": "pk",
+      "filename": "PK-06.md",
+      "routes": [
+        [
+          "personal-counseling",
+          "interaction-detail"
+        ],
+        [
+          "pastoral-counseling",
+          "interaction-detail"
+        ]
+      ],
+      "sections": [
+        {
+          "end": 7,
+          "id": "section-1",
+          "label": "\u4f86\u6e90\u8207\u9801\u78bc",
+          "start": 5
+        },
+        {
+          "end": 10,
+          "id": "section-2",
+          "label": "\u4f86\u6e90\u89c0\u9ede\uff08\u8f49\u8ff0\uff09",
+          "start": 8
+        },
+        {
+          "end": 13,
+          "id": "section-3",
+          "label": "\u9069\u7528\u7dda\u7d22\u8207\u8a2d\u8a08\u904b\u7528\uff08\u975e\u539f\u6587\uff09",
+          "start": 11
+        },
+        {
+          "end": 16,
+          "id": "section-4",
+          "label": "\u53ef\u9078\u63d0\u554f\uff08\u8a2d\u8a08\u793a\u4f8b\uff09",
+          "start": 14
+        },
+        {
+          "end": 20,
+          "id": "section-5",
+          "label": "\u754c\u7dda\uff08\u5916\u639b\u898f\u5247\uff0c\u4e0d\u6b78\u56e0\u65bc\u4f5c\u8005\uff09",
+          "start": 17
+        }
+      ],
+      "sha256": "e4f413fb1861067da421e58675866ed1a6c3903255ce332113515b0a0eff065c",
+      "size": 922
+    },
+    "PK-07": {
+      "class": "pk",
+      "filename": "PK-07.md",
+      "routes": [
+        [
+          "personal-counseling",
+          "safe-conflict"
+        ],
+        [
+          "pastoral-counseling",
+          "safe-conflict"
+        ]
+      ],
+      "sections": [
+        {
+          "end": 7,
+          "id": "section-1",
+          "label": "\u4f86\u6e90\u8207\u9801\u78bc",
+          "start": 5
+        },
+        {
+          "end": 10,
+          "id": "section-2",
+          "label": "\u4f86\u6e90\u89c0\u9ede\uff08\u8f49\u8ff0\uff09",
+          "start": 8
+        },
+        {
+          "end": 13,
+          "id": "section-3",
+          "label": "\u9069\u7528\u7dda\u7d22\u8207\u8a2d\u8a08\u904b\u7528\uff08\u975e\u539f\u6587\uff09",
+          "start": 11
+        },
+        {
+          "end": 16,
+          "id": "section-4",
+          "label": "\u53ef\u9078\u63d0\u554f\uff08\u8a2d\u8a08\u793a\u4f8b\uff09",
+          "start": 14
+        },
+        {
+          "end": 20,
+          "id": "section-5",
+          "label": "\u754c\u7dda\uff08\u5916\u639b\u898f\u5247\uff0c\u4e0d\u6b78\u56e0\u65bc\u4f5c\u8005\uff09",
+          "start": 17
+        }
+      ],
+      "sha256": "a34d9e746c1db59bb08c495f151a79ac226f57984868528a28f9c38195ca27e1",
+      "size": 967
+    },
+    "PK-08": {
+      "class": "pk",
+      "filename": "PK-08.md",
+      "routes": [
+        [
+          "personal-counseling",
+          "forgiveness"
+        ],
+        [
+          "pastoral-counseling",
+          "forgiveness"
+        ]
+      ],
+      "sections": [
+        {
+          "end": 7,
+          "id": "section-1",
+          "label": "\u4f86\u6e90\u8207\u9801\u78bc",
+          "start": 5
+        },
+        {
+          "end": 10,
+          "id": "section-2",
+          "label": "\u4f86\u6e90\u89c0\u9ede\uff08\u8f49\u8ff0\uff09",
+          "start": 8
+        },
+        {
+          "end": 13,
+          "id": "section-3",
+          "label": "\u9069\u7528\u7dda\u7d22\u8207\u8a2d\u8a08\u904b\u7528\uff08\u975e\u539f\u6587\uff09",
+          "start": 11
+        },
+        {
+          "end": 16,
+          "id": "section-4",
+          "label": "\u53ef\u9078\u63d0\u554f\uff08\u8a2d\u8a08\u793a\u4f8b\uff09",
+          "start": 14
+        },
+        {
+          "end": 20,
+          "id": "section-5",
+          "label": "\u754c\u7dda\uff08\u5916\u639b\u898f\u5247\uff0c\u4e0d\u6b78\u56e0\u65bc\u4f5c\u8005\uff09",
+          "start": 17
+        }
+      ],
+      "sha256": "d581bc965fa18012168a0adc91d57c19cc043f17b5547922daf3fc3b428d99fc",
+      "size": 951
+    },
+    "PK-09": {
+      "class": "pk",
+      "filename": "PK-09.md",
+      "routes": [
+        [
+          "personal-counseling",
+          "voluntary-action"
+        ],
+        [
+          "pastoral-counseling",
+          "voluntary-action"
+        ]
+      ],
+      "sections": [
+        {
+          "end": 7,
+          "id": "section-1",
+          "label": "\u4f86\u6e90\u8207\u9801\u78bc",
+          "start": 5
+        },
+        {
+          "end": 10,
+          "id": "section-2",
+          "label": "\u4f86\u6e90\u89c0\u9ede\uff08\u8f49\u8ff0\uff09",
+          "start": 8
+        },
+        {
+          "end": 13,
+          "id": "section-3",
+          "label": "\u9069\u7528\u7dda\u7d22\u8207\u8a2d\u8a08\u904b\u7528\uff08\u975e\u539f\u6587\uff09",
+          "start": 11
+        },
+        {
+          "end": 16,
+          "id": "section-4",
+          "label": "\u53ef\u9078\u63d0\u554f\uff08\u8a2d\u8a08\u793a\u4f8b\uff09",
+          "start": 14
+        },
+        {
+          "end": 20,
+          "id": "section-5",
+          "label": "\u754c\u7dda\uff08\u5916\u639b\u898f\u5247\uff0c\u4e0d\u6b78\u56e0\u65bc\u4f5c\u8005\uff09",
+          "start": 17
+        }
+      ],
+      "sha256": "81f67cf3467eb02619911af6b4affddc9e49a91b152df2f22cc7415db6c15c90",
+      "size": 967
+    },
+    "SD-01": {
+      "class": "sd",
+      "filename": "SD-01.md",
+      "routes": [
+        [
+          "pastoral-counseling",
+          "anonymous-teaching"
+        ]
+      ],
+      "sections": [
+        {
+          "end": 8,
+          "id": "section-1",
+          "label": "SD-01\uff5c\u5bb6\u5ead\u6848\u4f8b\uff1a\u5f9e\u591a\u500b\u96e3\u8655\u68b3\u7406\u53ef\u8a0e\u8ad6\u7684\u4e0b\u4e00\u6b65",
+          "start": 1
+        }
+      ],
+      "sha256": "55cf01280ec78f405dc63c10fa5f302f1b01e98ff88fda5e08598ddba39496d0",
+      "size": 971
+    },
+    "SD-02": {
+      "class": "sd",
+      "filename": "SD-02.md",
+      "routes": [
+        [
+          "pastoral-counseling",
+          "anonymous-teaching"
+        ]
+      ],
+      "sections": [
+        {
+          "end": 8,
+          "id": "section-1",
+          "label": "SD-02\uff5c\u4e00\u65b9\u5148\u6c42\u52a9\uff0c\u4e0d\u7b49\u65bc\u5df2\u77e5\u9053\u5168\u8c8c",
+          "start": 1
+        }
+      ],
+      "sha256": "7ff3cac6739c891fac4d89edc129f88835870051c77604df5f77db15076bd662",
+      "size": 929
+    },
+    "SG-01": {
+      "class": "sg",
+      "filename": "SG-01.md",
+      "routes": [
+        [
+          "routing-and-safety",
+          "non-urgent-safety-verification"
+        ]
+      ],
+      "sections": [
+        {
+          "end": 7,
+          "id": "section-1",
+          "label": "SG-01\uff5c\u7522\u54c1\u5b89\u5168\u8207\u5c08\u696d\u754c\u7dda",
+          "start": 1
+        }
+      ],
+      "sha256": "712cb561b9732302e3079c24b184e0c23e753963b3fce64a82478e20c2480adc",
+      "size": 1129
+    },
+    "SYN-01": {
+      "class": "syn",
+      "filename": "SYN-01.md",
+      "routes": [
+        [
+          "pastoral-counseling",
+          "fictional-practice"
+        ]
+      ],
+      "sections": [
+        {
+          "end": 8,
+          "id": "section-1",
+          "label": "SYN-01\uff5c\u5169\u4f4d\u540c\u5de5\u5728\u6703\u8b70\u4e0a\u53cd\u8986\u6253\u65b7\u5f7c\u6b64",
+          "start": 1
+        }
+      ],
+      "sha256": "7700c0f555406fc8b42cbebe344e0b0c403d0281406bfda8518db5492495aa3a",
+      "size": 772
+    },
+    "SYN-02": {
+      "class": "syn",
+      "filename": "SYN-02.md",
+      "routes": [
+        [
+          "pastoral-counseling",
+          "fictional-practice"
+        ]
+      ],
+      "sections": [
+        {
+          "end": 7,
+          "id": "section-1",
+          "label": "SYN-02\uff5c\u6559\u6703\u4eba\u58eb\u88ab\u8981\u6c42\u4ee5\u9952\u6055\u70ba\u7531\u6062\u5fa9\u63a5\u89f8",
+          "start": 1
+        }
+      ],
+      "sha256": "92b587be06264f2f3b628e16a5fe81f7d0fa537748c1d830cf86e65eb85f59ff",
+      "size": 776
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "author": {
+    "name": "Shen-Chang Chao"
+  },
+  "brandColor": "#193746",
+  "description": "Biblical companionship, pastoral preparation, and guided Scripture study.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "capabilities": [
+          "Interactive"
+        ],
+        "category": "Productivity",
+        "defaultPrompt": "\u8acb\u966a\u6211\u60f3\u4e00\u60f3\u76ee\u524d\u7684\u8655\u5883\u3002",
+        "developerName": "Shen-Chang Chao",
+        "displayName": "\u9177\u8056\u7d93\u8f14\u5c0e",
+        "longDescription": "Biblical reflection, anonymous pastoral preparation, and step-by-step study using bundled Traditional Chinese Union Version Scripture or user-provided passages.",
+        "shortDescription": "\u8056\u7d93\u966a\u4f34\u3001\u6559\u7267\u652f\u63f4\u8207\u6b78\u7d0d\u67e5\u7d93"
+      }
+    }
+  },
+  "homepage": "https://obviousone.org",
+  "keywords": [
+    "Bible",
+    "pastoral care",
+    "Scripture study"
+  ],
+  "license": "MIT",
+  "logo": "assets/cbc.png",
+  "name": "cool-biblical-counselor",
+  "repository": "https://github.com/schao523/obvious-one-plugins",
+  "version": "0.1.2"
+}

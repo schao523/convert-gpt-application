@@ -32,6 +32,7 @@ from .inspection import (
     inspect_plugin_builder_package,
     inspect_workbench_repaired_package,
 )
+from .local_corpus import load_local_corpus_approval
 from .proposal import build_onboarding_proposal
 from .templates import canonical_json_bytes, render_application_files
 
@@ -146,6 +147,7 @@ def prepare_plugin_zip_marketplace(
     legacy_adoption: Path | None = None,
     evidence: Path | None = None,
     compatibility_profile: Path | None = None,
+    local_corpus_approval: Path | None = None,
 ) -> OperationResult:
     """Create one deterministic, unapproved marketplace-registration proposal."""
 
@@ -157,6 +159,11 @@ def prepare_plugin_zip_marketplace(
         )
     if compatibility_profile is not None and package_metadata is None:
         raise OnboardingError("onboarding.compatibility.metadata_required", "FAIL")
+    if local_corpus_approval is not None and (
+        package_metadata is None or compatibility_profile is not None
+    ):
+        raise OnboardingError("onboarding.local_corpus.authority_selection_invalid", "FAIL")
+    corpus_path = Path(local_corpus_approval).resolve() if local_corpus_approval is not None else None
     archive_path = Path(archive).resolve()
     metadata_path = (
         Path(package_metadata).resolve() if package_metadata is not None else None
@@ -181,6 +188,7 @@ def prepare_plugin_zip_marketplace(
                 decisions_path,
                 evidence_path,
                 compatibility_path,
+                corpus_path,
             )
             if path is not None
         ),
@@ -221,7 +229,15 @@ def prepare_plugin_zip_marketplace(
                     "onboarding.repair_runtime_evidence_unsupported", "FAIL"
                 )
             inspection = inspect_workbench_repaired_package(archive_path, metadata)
-    proposal = build_onboarding_proposal(inspection, decisions, repository_path)
+    corpus_approval = None
+    if corpus_path is not None:
+        if not isinstance(metadata, PackageMetadata) or metadata.schema != "plugin-builder-package-v3":
+            raise OnboardingError("onboarding.local_corpus.v3_metadata_required", "FAIL")
+        assert metadata_path is not None
+        corpus_approval = load_local_corpus_approval(corpus_path, metadata_path)
+    proposal = build_onboarding_proposal(
+        inspection, decisions, repository_path, local_corpus_approval=corpus_approval
+    )
 
     destination.parent.mkdir(parents=True, exist_ok=True)
     temporary_root = Path(
@@ -252,7 +268,11 @@ def prepare_plugin_zip_marketplace(
         application = stage / "application"
         imported = application / "imported-plugin"
         _write_files(imported, imported_files)
-        _write_files(application, render_application_files(inspection, decisions, imported_files))
+        files = render_application_files(
+            inspection, decisions, imported_files,
+            local_corpus_evidence=corpus_approval.evidence() if corpus_approval is not None else None,
+        )
+        _write_files(application, files)
         (stage / "onboarding-proposal.json").write_text(
             proposal.proposal_json(), encoding="ascii", newline="\n"
         )

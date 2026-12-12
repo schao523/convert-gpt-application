@@ -332,6 +332,7 @@ def _validate_onboarding_inventory(
         "content_tree_sha256",
         "members",
         "structural_compatibility",
+        "local_corpus_compatibility",
     }
     if set(payload) - allowed or payload.get("plugin_id") != config.plugin_id:
         raise ProvenanceError("onboarding_inventory_identity_mismatch")
@@ -408,6 +409,33 @@ def _validate_onboarding_inventory(
         raise ProvenanceError("onboarding_inventory_member_mismatch")
     if plugin_authoring.tree_sha256(imported) != payload["content_tree_sha256"]:
         raise ProvenanceError("onboarding_inventory_tree_mismatch")
+    if "local_corpus_compatibility" in payload:
+        from obvious_one_plugin_framework.plugin_onboarding import local_corpus
+
+        corpus_paths = {
+            f"{config.plugin_id}/{member['path']}" for member in observed
+            if str(member["path"]).startswith("tools/corpus/")
+        }
+        record = payload["local_corpus_compatibility"]
+        paths = record.get("bundled_local_paths") if isinstance(record, dict) else None
+        if (
+            config.plugin_id != local_corpus.PLUGIN_ID
+            or payload["archive_sha256"] != local_corpus.ARCHIVE_SHA256
+            or payload["content_tree_sha256"] != local_corpus.CONTENT_TREE_SHA256
+            or not isinstance(paths, list)
+            or len(paths) != 18
+            or any(not isinstance(path, str) for path in paths)
+            or set(paths) != corpus_paths
+            or record != {
+                "schema": local_corpus.SCHEMA,
+                "review_sha256": local_corpus.REVIEW_SHA256,
+                "archive_sha256": local_corpus.ARCHIVE_SHA256,
+                "sidecar_sha256": local_corpus.SIDECAR_SHA256,
+                "bundled_local_paths": paths,
+            }
+        ):
+            raise ProvenanceError("onboarding_local_corpus_compatibility_mismatch")
+
 
 
 def _openclaw_applicable(config: ApplicationConfig, repository: Path) -> bool:

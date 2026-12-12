@@ -1,0 +1,124 @@
+{
+  "audit_hook": "scripts/distribution_audit.py:audit_distribution",
+  "content_rules": [
+    {
+      "classification": "text",
+      "id": "imported-plugin-text",
+      "paths": [
+        "imported-plugin/.codex-plugin/plugin.json",
+        "imported-plugin/PLUGIN-BUILDER-MANIFEST.json",
+        "imported-plugin/README.md",
+        "imported-plugin/THIRD_PARTY_NOTICES.md",
+        "imported-plugin/plugin.json",
+        "imported-plugin/skills/inductive-study/SKILL.md",
+        "imported-plugin/skills/inductive-study/agents/openai.yaml",
+        "imported-plugin/skills/pastoral-counseling/SKILL.md",
+        "imported-plugin/skills/pastoral-counseling/agents/openai.yaml",
+        "imported-plugin/skills/personal-counseling/SKILL.md",
+        "imported-plugin/skills/personal-counseling/agents/openai.yaml",
+        "imported-plugin/skills/routing-and-safety/SKILL.md",
+        "imported-plugin/skills/routing-and-safety/agents/openai.yaml",
+        "imported-plugin/skills/source-and-scripture-boundaries/SKILL.md",
+        "imported-plugin/skills/source-and-scripture-boundaries/agents/openai.yaml",
+        "imported-plugin/tools/cbc_knowledge.py",
+        "imported-plugin/tools/cbc_source_manifest.json",
+        "imported-plugin/tools/corpus/02_REFERENCE_INVENTORY.md",
+        "imported-plugin/tools/corpus/BK-01.md",
+        "imported-plugin/tools/corpus/CUV-NT.txt",
+        "imported-plugin/tools/corpus/CUV-OT.txt",
+        "imported-plugin/tools/corpus/PK-01.md",
+        "imported-plugin/tools/corpus/PK-02.md",
+        "imported-plugin/tools/corpus/PK-03.md",
+        "imported-plugin/tools/corpus/PK-04.md",
+        "imported-plugin/tools/corpus/PK-05.md",
+        "imported-plugin/tools/corpus/PK-06.md",
+        "imported-plugin/tools/corpus/PK-07.md",
+        "imported-plugin/tools/corpus/PK-08.md",
+        "imported-plugin/tools/corpus/PK-09.md",
+        "imported-plugin/tools/corpus/SD-01.md",
+        "imported-plugin/tools/corpus/SD-02.md",
+        "imported-plugin/tools/corpus/SG-01.md",
+        "imported-plugin/tools/corpus/SYN-01.md",
+        "imported-plugin/tools/corpus/SYN-02.md"
+      ],
+      "prefixes": [],
+      "redistribution": {
+        "provenance": "docs/source-decisions.md",
+        "status": "approved"
+      }
+    },
+    {
+      "classification": "binary",
+      "id": "imported-plugin-binary",
+      "paths": [
+        "imported-plugin/assets/cbc.png"
+      ],
+      "prefixes": [],
+      "redistribution": {
+        "provenance": "docs/source-decisions.md",
+        "status": "approved"
+      }
+    }
+  ],
+  "exclude_paths": [],
+  "family": "bundle-plugin",
+  "include_files": [
+    "imported-plugin/.codex-plugin/plugin.json",
+    "imported-plugin/PLUGIN-BUILDER-MANIFEST.json",
+    "imported-plugin/README.md",
+    "imported-plugin/THIRD_PARTY_NOTICES.md",
+    "imported-plugin/assets/cbc.png",
+    "imported-plugin/plugin.json",
+    "imported-plugin/skills/inductive-study/SKILL.md",
+    "imported-plugin/skills/inductive-study/agents/openai.yaml",
+    "imported-plugin/skills/pastoral-counseling/SKILL.md",
+    "imported-plugin/skills/pastoral-counseling/agents/openai.yaml",
+    "imported-plugin/skills/personal-counseling/SKILL.md",
+    "imported-plugin/skills/personal-counseling/agents/openai.yaml",
+    "imported-plugin/skills/routing-and-safety/SKILL.md",
+    "imported-plugin/skills/routing-and-safety/agents/openai.yaml",
+    "imported-plugin/skills/source-and-scripture-boundaries/SKILL.md",
+    "imported-plugin/skills/source-and-scripture-boundaries/agents/openai.yaml",
+    "imported-plugin/tools/cbc_knowledge.py",
+    "imported-plugin/tools/cbc_source_manifest.json",
+    "imported-plugin/tools/corpus/02_REFERENCE_INVENTORY.md",
+    "imported-plugin/tools/corpus/BK-01.md",
+    "imported-plugin/tools/corpus/CUV-NT.txt",
+    "imported-plugin/tools/corpus/CUV-OT.txt",
+    "imported-plugin/tools/corpus/PK-01.md",
+    "imported-plugin/tools/corpus/PK-02.md",
+    "imported-plugin/tools/corpus/PK-03.md",
+    "imported-plugin/tools/corpus/PK-04.md",
+    "imported-plugin/tools/corpus/PK-05.md",
+    "imported-plugin/tools/corpus/PK-06.md",
+    "imported-plugin/tools/corpus/PK-07.md",
+    "imported-plugin/tools/corpus/PK-08.md",
+    "imported-plugin/tools/corpus/PK-09.md",
+    "imported-plugin/tools/corpus/SD-01.md",
+    "imported-plugin/tools/corpus/SD-02.md",
+    "imported-plugin/tools/corpus/SG-01.md",
+    "imported-plugin/tools/corpus/SYN-01.md",
+    "imported-plugin/tools/corpus/SYN-02.md"
+  ],
+  "include_prefixes": [],
+  "max_total_bytes": 7328340,
+  "package_name": "@obvious-one/cool-biblical-counselor",
+  "plugin_id": "cool-biblical-counselor",
+  "publication": {
+    "clawhub": {
+      "enabled": false,
+      "family": null,
+      "native_manifest": null
+    },
+    "github_marketplace": {
+      "enabled": true
+    }
+  },
+  "rag": null,
+  "readme_overlay": null,
+  "release_repository": "schao523/obvious-one-plugins",
+  "release_tag_template": "cool-biblical-counselor-v{version}",
+  "schema_version": 3,
+  "source_root": "..",
+  "version": "0.1.2"
+}

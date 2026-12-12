@@ -464,6 +464,21 @@ decisions or invocation errors, 3 for invalid/tampered inputs and verification
 failure, and 4 for local I/O or environment failure. Always inspect the single
 `result-schema-v1` document; an exit code alone is not evidence.
 
+### Exact CBC bundled local corpus approval
+
+For the reviewed Cool Biblical Counselor 0.1.2 release, supply
+`--local-corpus-approval <record.json>` with the v3 package sidecar. The
+`workbench-exact-local-corpus-v1` record binds the owner-approved review,
+archive and sidecar digests. It covers 17 bundled reader inputs and their
+inventory document. Workbench requires their exact paths, byte sizes, and
+SHA-256 hashes alongside the approved reader, source manifest and notice.
+
+This record permits only those reviewed `tools/corpus/` members. All other
+corpus or remote asset paths remain subject to the default rejection rules.
+The normal v3 sidecar, executable, safety, and publication notice checks
+still apply. The generated proposal and application inventory record the
+approval without changing the imported plugin bytes or its runtime evidence.
+
 ### Exact Church Ministry Desktop archive adoption
 
 The compatibility adoption option also accepts

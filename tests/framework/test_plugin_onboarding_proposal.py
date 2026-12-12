@@ -80,6 +80,51 @@ class PluginOnboardingProposalTests(unittest.TestCase):
         self.assertEqual(caught.exception.code, code)
         self.assertEqual(caught.exception.status, status)
 
+    def test_exact_local_corpus_approval_does_not_waive_other_asset_paths(self) -> None:
+        from obvious_one_plugin_framework.plugin_onboarding import local_corpus
+        from obvious_one_plugin_framework.plugin_onboarding.contract import PackageMember
+        from obvious_one_plugin_framework.plugin_onboarding.proposal import _audit_declared_content
+
+        prefix = f"{local_corpus.PLUGIN_ID}/"
+        members = tuple(
+            PackageMember(f"{prefix}tools/corpus/sample-{index}.txt", 2, "a" * 64)
+            for index in range(18)
+        )
+        support = tuple(
+            PackageMember(prefix + path, 3, "b" * 64)
+            for path in ("tools/cbc_knowledge.py", "tools/cbc_source_manifest.json", "THIRD_PARTY_NOTICES.md")
+        )
+        approval = local_corpus.LocalCorpusApproval(members, support)
+        inspection = replace(
+            self.inspection, plugin_id=local_corpus.PLUGIN_ID, version=local_corpus.VERSION,
+            archive_sha256=local_corpus.ARCHIVE_SHA256, members=members + support,
+        )
+        self.assert_error(
+            lambda: _audit_declared_content(inspection),
+            "onboarding.proposal.undeclared_remote_asset",
+        )
+        _audit_declared_content(inspection, approval)
+        for path in ("remote-assets.json", "tools/corpus/unreviewed.txt", "tools/vector-index/index.json"):
+            with self.subTest(path=path):
+                extra = PackageMember(prefix + path, 1, "c" * 64)
+                changed = replace(inspection, members=inspection.members + (extra,))
+                self.assert_error(
+                    lambda: _audit_declared_content(changed, approval),
+                    "onboarding.proposal.undeclared_remote_asset",
+                )
+        for changed in (
+            replace(inspection, members=(replace(members[0], sha256="d" * 64),) + inspection.members[1:]),
+            replace(inspection, members=inspection.members[:-1]),
+        ):
+            self.assert_error(
+                lambda: _audit_declared_content(changed, approval),
+                "onboarding.proposal.local_corpus_members_mismatch",
+            )
+        self.assert_error(
+            lambda: _audit_declared_content(replace(inspection, archive_sha256="e" * 64), approval),
+            "onboarding.proposal.local_corpus_archive_identity_mismatch",
+        )
+
     def test_proposal_is_path_independent_and_excludes_recorded_at_from_identity(self) -> None:
         first_repository = self.repository_fixture("repository-one")
         second_repository = self.repository_fixture("repository-two")

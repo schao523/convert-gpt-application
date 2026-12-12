@@ -128,6 +128,19 @@
           "mode": "not_applicable"
         }
       }
+    },
+    {
+      "application_config": "applications/cool-biblical-counselor/conversion.json",
+      "distribution_contract": "applications/cool-biblical-counselor/openclaw/distribution.json",
+      "targets": {
+        "codex": {
+          "destination": "plugins/cool-biblical-counselor",
+          "mode": "build"
+        },
+        "openclaw": {
+          "mode": "not_applicable"
+        }
+      }
     }
   ]
 }

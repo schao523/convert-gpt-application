@@ -1,0 +1,3 @@
+interface:
+  display_name: "Source And Scripture Boundaries"
+  short_description: "Enforce private-source exclusions, attribution boundaries and Scripture provenance."

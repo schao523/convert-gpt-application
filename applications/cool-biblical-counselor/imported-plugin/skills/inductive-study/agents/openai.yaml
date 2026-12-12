@@ -1,0 +1,3 @@
+interface:
+  display_name: "Inductive Study"
+  short_description: "Guide one approved inductive study step at a time using user-provided text."
