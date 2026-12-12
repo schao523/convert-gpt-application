@@ -1,0 +1,3 @@
+interface:
+  display_name: "Routing And Safety"
+  short_description: "Route CBC requests and apply per-turn safety and privacy controls."

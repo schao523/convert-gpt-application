@@ -1,0 +1,1752 @@
+{
+  "adapter_registry_sha256": "3b5fb420381737aa90fe77afc140adc6cbe6e8747fc29b3301c4a8457ae336f6",
+  "capabilities": [
+    {
+      "evidence_targets": [
+        "STRUCTURE",
+        "OPERATION",
+        "INSTALLED_REALIZATION",
+        "BEHAVIOR"
+      ],
+      "id": "cbc-find-knowledge",
+      "realization_need": "TOOL_REQUIRED",
+      "requirement_ids": [
+        "R06",
+        "R08",
+        "R13",
+        "R15"
+      ],
+      "runtime_targets": [
+        "ChatGPT Work Local/Desktop",
+        "Codex"
+      ],
+      "schema": "plugin-builder-capability-v1",
+      "skill_bindings": [
+        "source-and-scripture-boundaries"
+      ],
+      "tool_id": "cbc-find-knowledge"
+    },
+    {
+      "evidence_targets": [
+        "STRUCTURE",
+        "OPERATION",
+        "INSTALLED_REALIZATION",
+        "BEHAVIOR"
+      ],
+      "id": "cbc-get-cuv-passage",
+      "realization_need": "TOOL_REQUIRED",
+      "requirement_ids": [
+        "R06",
+        "R07",
+        "R13",
+        "R15"
+      ],
+      "runtime_targets": [
+        "ChatGPT Work Local/Desktop",
+        "Codex"
+      ],
+      "schema": "plugin-builder-capability-v1",
+      "skill_bindings": [
+        "source-and-scripture-boundaries"
+      ],
+      "tool_id": "cbc-get-cuv-passage"
+    },
+    {
+      "evidence_targets": [
+        "STRUCTURE",
+        "OPERATION",
+        "INSTALLED_REALIZATION",
+        "BEHAVIOR"
+      ],
+      "id": "cbc-read-knowledge-section",
+      "realization_need": "TOOL_REQUIRED",
+      "requirement_ids": [
+        "R06",
+        "R08",
+        "R13",
+        "R15",
+        "R16"
+      ],
+      "runtime_targets": [
+        "ChatGPT Work Local/Desktop",
+        "Codex"
+      ],
+      "schema": "plugin-builder-capability-v1",
+      "skill_bindings": [
+        "source-and-scripture-boundaries"
+      ],
+      "tool_id": "cbc-read-knowledge-section"
+    },
+    {
+      "evidence_targets": [
+        "STRUCTURE",
+        "BEHAVIOR"
+      ],
+      "id": "inductive-study",
+      "realization_need": "SKILL_ONLY",
+      "requirement_ids": [
+        "R06"
+      ],
+      "runtime_targets": [
+        "ChatGPT Work Local/Desktop",
+        "Codex"
+      ],
+      "schema": "plugin-builder-capability-v1",
+      "skill_bindings": [
+        "inductive-study"
+      ],
+      "tool_id": null
+    },
+    {
+      "evidence_targets": [
+        "STRUCTURE",
+        "BEHAVIOR"
+      ],
+      "id": "pastoral-counseling",
+      "realization_need": "SKILL_ONLY",
+      "requirement_ids": [
+        "R09",
+        "R10"
+      ],
+      "runtime_targets": [
+        "ChatGPT Work Local/Desktop",
+        "Codex"
+      ],
+      "schema": "plugin-builder-capability-v1",
+      "skill_bindings": [
+        "pastoral-counseling"
+      ],
+      "tool_id": null
+    },
+    {
+      "evidence_targets": [
+        "STRUCTURE",
+        "BEHAVIOR"
+      ],
+      "id": "personal-counseling",
+      "realization_need": "SKILL_ONLY",
+      "requirement_ids": [
+        "R03",
+        "R04",
+        "R05",
+        "R11"
+      ],
+      "runtime_targets": [
+        "ChatGPT Work Local/Desktop",
+        "Codex"
+      ],
+      "schema": "plugin-builder-capability-v1",
+      "skill_bindings": [
+        "personal-counseling"
+      ],
+      "tool_id": null
+    },
+    {
+      "evidence_targets": [
+        "STRUCTURE",
+        "BEHAVIOR"
+      ],
+      "id": "routing-and-safety",
+      "realization_need": "SKILL_ONLY",
+      "requirement_ids": [
+        "R01",
+        "R02",
+        "R12",
+        "R14"
+      ],
+      "runtime_targets": [
+        "ChatGPT Work Local/Desktop",
+        "Codex"
+      ],
+      "schema": "plugin-builder-capability-v1",
+      "skill_bindings": [
+        "routing-and-safety"
+      ],
+      "tool_id": null
+    },
+    {
+      "evidence_targets": [
+        "STRUCTURE",
+        "BEHAVIOR"
+      ],
+      "id": "source-and-scripture-boundaries",
+      "realization_need": "SKILL_ONLY",
+      "requirement_ids": [
+        "R07",
+        "R08",
+        "R13",
+        "R15",
+        "R16"
+      ],
+      "runtime_targets": [
+        "ChatGPT Work Local/Desktop",
+        "Codex"
+      ],
+      "schema": "plugin-builder-capability-v1",
+      "skill_bindings": [
+        "source-and-scripture-boundaries"
+      ],
+      "tool_id": null
+    }
+  ],
+  "capabilities_sha256": "30ad3e0d40281dbd8631a417ceeebc057af4036d6eb411b022982e4555f225e7",
+  "content_tree_sha256": "e7c28e9bc79fa058bdc6706bfdfb1ee1f94a9e99f7841324542bdc0b722961a5",
+  "dependencies_sha256": "e4d00c6d8eca58429cbe490c7ad033eee5b0b331b892b99771602dc0dfd69efd",
+  "expected_members": [
+    ".codex-plugin/plugin.json",
+    "PLUGIN-BUILDER-MANIFEST.json",
+    "README.md",
+    "THIRD_PARTY_NOTICES.md",
+    "assets/cbc.png",
+    "plugin.json",
+    "skills/inductive-study/SKILL.md",
+    "skills/inductive-study/agents/openai.yaml",
+    "skills/pastoral-counseling/SKILL.md",
+    "skills/pastoral-counseling/agents/openai.yaml",
+    "skills/personal-counseling/SKILL.md",
+    "skills/personal-counseling/agents/openai.yaml",
+    "skills/routing-and-safety/SKILL.md",
+    "skills/routing-and-safety/agents/openai.yaml",
+    "skills/source-and-scripture-boundaries/SKILL.md",
+    "skills/source-and-scripture-boundaries/agents/openai.yaml",
+    "tools/cbc_knowledge.py",
+    "tools/cbc_source_manifest.json",
+    "tools/corpus/02_REFERENCE_INVENTORY.md",
+    "tools/corpus/BK-01.md",
+    "tools/corpus/CUV-NT.txt",
+    "tools/corpus/CUV-OT.txt",
+    "tools/corpus/PK-01.md",
+    "tools/corpus/PK-02.md",
+    "tools/corpus/PK-03.md",
+    "tools/corpus/PK-04.md",
+    "tools/corpus/PK-05.md",
+    "tools/corpus/PK-06.md",
+    "tools/corpus/PK-07.md",
+    "tools/corpus/PK-08.md",
+    "tools/corpus/PK-09.md",
+    "tools/corpus/SD-01.md",
+    "tools/corpus/SD-02.md",
+    "tools/corpus/SG-01.md",
+    "tools/corpus/SYN-01.md",
+    "tools/corpus/SYN-02.md"
+  ],
+  "file_roles": {
+    ".codex-plugin/plugin.json": "GENERATED_METADATA",
+    "README.md": "STATIC_ASSET",
+    "THIRD_PARTY_NOTICES.md": "STATIC_ASSET",
+    "assets/cbc.png": "STATIC_ASSET",
+    "plugin.json": "PLUGIN_MANIFEST",
+    "skills/inductive-study/SKILL.md": "SKILL_ENTRYPOINT",
+    "skills/inductive-study/agents/openai.yaml": "GENERATED_METADATA",
+    "skills/pastoral-counseling/SKILL.md": "SKILL_ENTRYPOINT",
+    "skills/pastoral-counseling/agents/openai.yaml": "GENERATED_METADATA",
+    "skills/personal-counseling/SKILL.md": "SKILL_ENTRYPOINT",
+    "skills/personal-counseling/agents/openai.yaml": "GENERATED_METADATA",
+    "skills/routing-and-safety/SKILL.md": "SKILL_ENTRYPOINT",
+    "skills/routing-and-safety/agents/openai.yaml": "GENERATED_METADATA",
+    "skills/source-and-scripture-boundaries/SKILL.md": "SKILL_ENTRYPOINT",
+    "skills/source-and-scripture-boundaries/agents/openai.yaml": "GENERATED_METADATA",
+    "tools/cbc_knowledge.py": "EXECUTABLE_TOOL",
+    "tools/cbc_source_manifest.json": "GENERATED_METADATA",
+    "tools/corpus/02_REFERENCE_INVENTORY.md": "STATIC_ASSET",
+    "tools/corpus/BK-01.md": "STATIC_ASSET",
+    "tools/corpus/CUV-NT.txt": "STATIC_ASSET",
+    "tools/corpus/CUV-OT.txt": "STATIC_ASSET",
+    "tools/corpus/PK-01.md": "STATIC_ASSET",
+    "tools/corpus/PK-02.md": "STATIC_ASSET",
+    "tools/corpus/PK-03.md": "STATIC_ASSET",
+    "tools/corpus/PK-04.md": "STATIC_ASSET",
+    "tools/corpus/PK-05.md": "STATIC_ASSET",
+    "tools/corpus/PK-06.md": "STATIC_ASSET",
+    "tools/corpus/PK-07.md": "STATIC_ASSET",
+    "tools/corpus/PK-08.md": "STATIC_ASSET",
+    "tools/corpus/PK-09.md": "STATIC_ASSET",
+    "tools/corpus/SD-01.md": "STATIC_ASSET",
+    "tools/corpus/SD-02.md": "STATIC_ASSET",
+    "tools/corpus/SG-01.md": "STATIC_ASSET",
+    "tools/corpus/SYN-01.md": "STATIC_ASSET",
+    "tools/corpus/SYN-02.md": "STATIC_ASSET"
+  },
+  "generated_runtime_configuration": [],
+  "generated_runtime_configuration_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+  "manifest_profile": {
+    "listing_status": {
+      "brand_colors": "SUPPLIED",
+      "homepage": "SUPPLIED",
+      "icons": "SUPPLIED",
+      "keywords": "SUPPLIED",
+      "license": "SUPPLIED",
+      "repository": "SUPPLIED"
+    },
+    "mcp_configuration": "NOT_APPLICABLE",
+    "profile": "RELEASE_READY",
+    "schema": "plugin-builder-manifest-profile-v1",
+    "target": "OPENAI_DESKTOP",
+    "vocabulary_version": "obvious-one-openai-interface-v1"
+  },
+  "manifest_profile_sha256": "d2441e6f83cc3fc14ca652d13dacd9789ccf31ae6d2832a7c170c7a5e058191c",
+  "members": [
+    {
+      "path": ".codex-plugin/plugin.json",
+      "sha256": "b96773eab7dc50404fbd9588b1b1e2fec5f303418c52043eb04ca6df0b22dac0",
+      "size": 1025
+    },
+    {
+      "path": "README.md",
+      "sha256": "eb265e1c19034283ead7192096d4efbf62e25bb75802bd641ae4ef2b54937597",
+      "size": 965
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "sha256": "ac89b92b4d41586f1e6acb809e88a2a6ea79c8f36c33df12020f8d14fce49ab7",
+      "size": 568
+    },
+    {
+      "path": "assets/cbc.png",
+      "sha256": "034bcf9e689f6e221074e98dcc17f88bdb2a6d1ce3d1a584b551bdc788f306a6",
+      "size": 423
+    },
+    {
+      "path": "plugin.json",
+      "sha256": "0e779aacdb43718059cbe0cb4284e8968b4ca8bb7757a1a7ed0eb8f3d5de1e80",
+      "size": 1222
+    },
+    {
+      "path": "skills/inductive-study/SKILL.md",
+      "sha256": "2b4a63d6952f76aad8ed22009317bf2d2df92c944a86adc2ae92579b2c8781b1",
+      "size": 1237
+    },
+    {
+      "path": "skills/inductive-study/agents/openai.yaml",
+      "sha256": "451b31b8489cd23649bc50de83d16aaed3a3d34ff6fb06b0be17867f369e4338",
+      "size": 144
+    },
+    {
+      "path": "skills/pastoral-counseling/SKILL.md",
+      "sha256": "3fcdfd53176590d00f7d4f4cc5c4d41b8ecade6542fe0ca3019fe6c73449c24c",
+      "size": 1958
+    },
+    {
+      "path": "skills/pastoral-counseling/agents/openai.yaml",
+      "sha256": "ead46af03c402017dc9f3004010e9874c5d9b3a895e5f5132122d9ce3350aafc",
+      "size": 149
+    },
+    {
+      "path": "skills/personal-counseling/SKILL.md",
+      "sha256": "07266d331ebd2d20be3efe897b66729619bafa47e9ae53d9f7e3b4a1e8564779",
+      "size": 1098
+    },
+    {
+      "path": "skills/personal-counseling/agents/openai.yaml",
+      "sha256": "340d2c0c105cb72eb3858d5b4cabfd2b5022876392c8ab0e6bcbaea8d8abcba1",
+      "size": 138
+    },
+    {
+      "path": "skills/routing-and-safety/SKILL.md",
+      "sha256": "cd2d9fa5a52f5ef6b44a1bf893be074b315dfae86f15c041167a25005a10ce79",
+      "size": 1328
+    },
+    {
+      "path": "skills/routing-and-safety/agents/openai.yaml",
+      "sha256": "3fa851e96ffd34e1140c2a08399138924c02c9e5b3ce417536805838026a13e3",
+      "size": 138
+    },
+    {
+      "path": "skills/source-and-scripture-boundaries/SKILL.md",
+      "sha256": "15d5de269b4e996fff29aa46a7b2fc81338f172502c0320a0e779c704f4ce519",
+      "size": 2388
+    },
+    {
+      "path": "skills/source-and-scripture-boundaries/agents/openai.yaml",
+      "sha256": "da69f623ad81e9b2f6a51240bd0a755909da6a75d0989ae85d9252fcf02951b8",
+      "size": 168
+    },
+    {
+      "path": "tools/cbc_knowledge.py",
+      "sha256": "df82237986a5ffda9e026672bd4413cd7b6e7d2a306acd7b7acef5fcc226deee",
+      "size": 7038
+    },
+    {
+      "path": "tools/cbc_source_manifest.json",
+      "sha256": "aaf3958b23b3e70041ce9b482f14d69e6ccbc96c92498655cda7101644da7b78",
+      "size": 22409
+    },
+    {
+      "path": "tools/corpus/02_REFERENCE_INVENTORY.md",
+      "sha256": "84c27923de450520132c433a5dbcaaa205823ca4ce96c23fc47b27e50a88ec5c",
+      "size": 810
+    },
+    {
+      "path": "tools/corpus/BK-01.md",
+      "sha256": "156d068707f0ef491dc36f5706c63682dd121cae230cc4f4653c5c759e0f1f32",
+      "size": 1105
+    },
+    {
+      "path": "tools/corpus/CUV-NT.txt",
+      "sha256": "24c23698450b7a9dc5c00612cfb1e12a9c6f88f39de5eb00f4ec935edc28cefa",
+      "size": 869780
+    },
+    {
+      "path": "tools/corpus/CUV-OT.txt",
+      "sha256": "5b6412fa57c0c9cacc34e625aae32e25f50379e94a640e721efe8773292b934a",
+      "size": 2683342
+    },
+    {
+      "path": "tools/corpus/PK-01.md",
+      "sha256": "cdc99c24ba27486a4c1a79dcd239818404e7d0018c78ce810369aea6978a4488",
+      "size": 936
+    },
+    {
+      "path": "tools/corpus/PK-02.md",
+      "sha256": "6c6d8c07a78906d9836d2c88aa091c81ba5706dac89d43eedc0e4bd7dfa1b0b1",
+      "size": 1081
+    },
+    {
+      "path": "tools/corpus/PK-03.md",
+      "sha256": "13d08f958a51dba31df9f960ec6af4b8e4f10cd7bad744cd5ea4af7c9aa78888",
+      "size": 944
+    },
+    {
+      "path": "tools/corpus/PK-04.md",
+      "sha256": "f0f190bf61d6c9a9a2e0bc8473e158534fdd8c890613fb85765861d9dd93465f",
+      "size": 845
+    },
+    {
+      "path": "tools/corpus/PK-05.md",
+      "sha256": "abd8fa059c56ce91823693dccb009d4b008f32e5293a74c55b251ef7b9b74436",
+      "size": 873
+    },
+    {
+      "path": "tools/corpus/PK-06.md",
+      "sha256": "e4f413fb1861067da421e58675866ed1a6c3903255ce332113515b0a0eff065c",
+      "size": 922
+    },
+    {
+      "path": "tools/corpus/PK-07.md",
+      "sha256": "a34d9e746c1db59bb08c495f151a79ac226f57984868528a28f9c38195ca27e1",
+      "size": 967
+    },
+    {
+      "path": "tools/corpus/PK-08.md",
+      "sha256": "d581bc965fa18012168a0adc91d57c19cc043f17b5547922daf3fc3b428d99fc",
+      "size": 951
+    },
+    {
+      "path": "tools/corpus/PK-09.md",
+      "sha256": "81f67cf3467eb02619911af6b4affddc9e49a91b152df2f22cc7415db6c15c90",
+      "size": 967
+    },
+    {
+      "path": "tools/corpus/SD-01.md",
+      "sha256": "55cf01280ec78f405dc63c10fa5f302f1b01e98ff88fda5e08598ddba39496d0",
+      "size": 971
+    },
+    {
+      "path": "tools/corpus/SD-02.md",
+      "sha256": "7ff3cac6739c891fac4d89edc129f88835870051c77604df5f77db15076bd662",
+      "size": 929
+    },
+    {
+      "path": "tools/corpus/SG-01.md",
+      "sha256": "712cb561b9732302e3079c24b184e0c23e753963b3fce64a82478e20c2480adc",
+      "size": 1129
+    },
+    {
+      "path": "tools/corpus/SYN-01.md",
+      "sha256": "7700c0f555406fc8b42cbebe344e0b0c403d0281406bfda8518db5492495aa3a",
+      "size": 772
+    },
+    {
+      "path": "tools/corpus/SYN-02.md",
+      "sha256": "92b587be06264f2f3b628e16a5fe81f7d0fa537748c1d830cf86e65eb85f59ff",
+      "size": 776
+    }
+  ],
+  "operation": "create",
+  "permissions_sha256": "dbd5b7863f3c1db6aa917513017ffaee571749ce54c240cc9542371fd5fcf07d",
+  "plan_sha256": "e90962a9c240754f29f45a3f0165215fd2545b6af0024fd3e3d001b08ef978bb",
+  "preflight_evidence_sha256": "202139f70ad15cbf2265eb9e7784069b4ac4d2c7bbbbb1fc3ca9d3501ce604c7",
+  "realizations": [
+    {
+      "adapter_id": "direct-local",
+      "adapter_version": "2",
+      "dependency_ids": [
+        "owner-python"
+      ],
+      "evidence_policy": "DEFERRED_ALLOWED",
+      "execution_location": "USER_DEVICE",
+      "exposed_capability": "cbc-find-knowledge",
+      "feasibility_state": "FEASIBLE_WITH_SETUP",
+      "mechanism": "DIRECT_LOCAL",
+      "operation_id": "cbc-find-knowledge",
+      "permission_ids": [
+        "workspace:read"
+      ],
+      "setup_owner": "OWNER",
+      "setup_requirements": [
+        "Use the bundled and pinned Obvious One corpus under tools/corpus",
+        "Configure owner-controlled Python and installation-folder read permissions",
+        "Bind trusted Skill and purpose context outside user text and observe installed discovery"
+      ],
+      "target_runtime": "ChatGPT Work Local/Desktop",
+      "tool_id": "cbc-find-knowledge",
+      "transport": "DIRECT_ARGV"
+    },
+    {
+      "adapter_id": "direct-local",
+      "adapter_version": "2",
+      "dependency_ids": [
+        "owner-python"
+      ],
+      "evidence_policy": "DEFERRED_ALLOWED",
+      "execution_location": "USER_DEVICE",
+      "exposed_capability": "cbc-find-knowledge",
+      "feasibility_state": "FEASIBLE_WITH_SETUP",
+      "mechanism": "DIRECT_LOCAL",
+      "operation_id": "cbc-find-knowledge",
+      "permission_ids": [
+        "workspace:read"
+      ],
+      "setup_owner": "OWNER",
+      "setup_requirements": [
+        "Use the bundled and pinned Obvious One corpus under tools/corpus",
+        "Configure owner-controlled Python and installation-folder read permissions",
+        "Bind trusted Skill and purpose context outside user text and observe installed discovery"
+      ],
+      "target_runtime": "Codex",
+      "tool_id": "cbc-find-knowledge",
+      "transport": "DIRECT_ARGV"
+    },
+    {
+      "adapter_id": "direct-local",
+      "adapter_version": "2",
+      "dependency_ids": [
+        "owner-python"
+      ],
+      "evidence_policy": "DEFERRED_ALLOWED",
+      "execution_location": "USER_DEVICE",
+      "exposed_capability": "cbc-get-cuv-passage",
+      "feasibility_state": "FEASIBLE_WITH_SETUP",
+      "mechanism": "DIRECT_LOCAL",
+      "operation_id": "cbc-get-cuv-passage",
+      "permission_ids": [
+        "workspace:read"
+      ],
+      "setup_owner": "OWNER",
+      "setup_requirements": [
+        "Use the bundled and pinned Obvious One corpus under tools/corpus",
+        "Configure owner-controlled Python and installation-folder read permissions",
+        "Bind trusted Skill and purpose context outside user text and observe installed discovery"
+      ],
+      "target_runtime": "ChatGPT Work Local/Desktop",
+      "tool_id": "cbc-get-cuv-passage",
+      "transport": "DIRECT_ARGV"
+    },
+    {
+      "adapter_id": "direct-local",
+      "adapter_version": "2",
+      "dependency_ids": [
+        "owner-python"
+      ],
+      "evidence_policy": "DEFERRED_ALLOWED",
+      "execution_location": "USER_DEVICE",
+      "exposed_capability": "cbc-get-cuv-passage",
+      "feasibility_state": "FEASIBLE_WITH_SETUP",
+      "mechanism": "DIRECT_LOCAL",
+      "operation_id": "cbc-get-cuv-passage",
+      "permission_ids": [
+        "workspace:read"
+      ],
+      "setup_owner": "OWNER",
+      "setup_requirements": [
+        "Use the bundled and pinned Obvious One corpus under tools/corpus",
+        "Configure owner-controlled Python and installation-folder read permissions",
+        "Bind trusted Skill and purpose context outside user text and observe installed discovery"
+      ],
+      "target_runtime": "Codex",
+      "tool_id": "cbc-get-cuv-passage",
+      "transport": "DIRECT_ARGV"
+    },
+    {
+      "adapter_id": "direct-local",
+      "adapter_version": "2",
+      "dependency_ids": [
+        "owner-python"
+      ],
+      "evidence_policy": "DEFERRED_ALLOWED",
+      "execution_location": "USER_DEVICE",
+      "exposed_capability": "cbc-read-knowledge-section",
+      "feasibility_state": "FEASIBLE_WITH_SETUP",
+      "mechanism": "DIRECT_LOCAL",
+      "operation_id": "cbc-read-knowledge-section",
+      "permission_ids": [
+        "workspace:read"
+      ],
+      "setup_owner": "OWNER",
+      "setup_requirements": [
+        "Use the bundled and pinned Obvious One corpus under tools/corpus",
+        "Configure owner-controlled Python and installation-folder read permissions",
+        "Bind trusted Skill and purpose context outside user text and observe installed discovery"
+      ],
+      "target_runtime": "ChatGPT Work Local/Desktop",
+      "tool_id": "cbc-read-knowledge-section",
+      "transport": "DIRECT_ARGV"
+    },
+    {
+      "adapter_id": "direct-local",
+      "adapter_version": "2",
+      "dependency_ids": [
+        "owner-python"
+      ],
+      "evidence_policy": "DEFERRED_ALLOWED",
+      "execution_location": "USER_DEVICE",
+      "exposed_capability": "cbc-read-knowledge-section",
+      "feasibility_state": "FEASIBLE_WITH_SETUP",
+      "mechanism": "DIRECT_LOCAL",
+      "operation_id": "cbc-read-knowledge-section",
+      "permission_ids": [
+        "workspace:read"
+      ],
+      "setup_owner": "OWNER",
+      "setup_requirements": [
+        "Use the bundled and pinned Obvious One corpus under tools/corpus",
+        "Configure owner-controlled Python and installation-folder read permissions",
+        "Bind trusted Skill and purpose context outside user text and observe installed discovery"
+      ],
+      "target_runtime": "Codex",
+      "tool_id": "cbc-read-knowledge-section",
+      "transport": "DIRECT_ARGV"
+    }
+  ],
+  "realizations_sha256": "c2f08a7b53ae5d623d77068b305c32cb79e1aaa6546bedd06cb193d99842ac39",
+  "schema": "plugin-builder-candidate-manifest-v3",
+  "tool_bindings": [
+    {
+      "contract_sha256": "e16ef90a3b808cbd2948b47942cf178c7be8d2af1fb98390d75c8c9c47d8eccb",
+      "dependencies": [
+        {
+          "absence_policy": "BLOCK",
+          "id": "owner-python",
+          "provider": "OWNER_CONFIGURED",
+          "required": true,
+          "runtime_targets": [
+            "ChatGPT Work Local/Desktop",
+            "Codex"
+          ],
+          "setup_owner": "OWNER",
+          "sha256": null,
+          "type": "EXECUTABLE",
+          "version": "Python 3.10+"
+        }
+      ],
+      "files": [
+        "tools/cbc_knowledge.py",
+        "tools/cbc_source_manifest.json"
+      ],
+      "implementation_kind": "BUNDLED_LOCAL",
+      "permissions": [
+        {
+          "grant_source": "OWNER",
+          "id": "workspace:read",
+          "purpose": "Read only the approved corpus bundled with the public installation.",
+          "required": true,
+          "target_runtime": "ChatGPT Work Local/Desktop",
+          "verification": "Observe installation-folder-only reads and reject unrelated paths."
+        },
+        {
+          "grant_source": "OWNER",
+          "id": "workspace:read",
+          "purpose": "Read only the approved corpus bundled with the public installation.",
+          "required": true,
+          "target_runtime": "Codex",
+          "verification": "Observe installation-folder-only reads and reject unrelated paths."
+        }
+      ],
+      "requirements": [
+        "R06",
+        "R08",
+        "R13",
+        "R15"
+      ],
+      "runtime_targets": [
+        "ChatGPT Work Local/Desktop",
+        "Codex"
+      ],
+      "skills": [
+        "source-and-scripture-boundaries"
+      ],
+      "tool_id": "cbc-find-knowledge"
+    },
+    {
+      "contract_sha256": "120a2505ee91b6dfcb6fb08a2624d5fb737eb339df2f60a492b527486718954b",
+      "dependencies": [
+        {
+          "absence_policy": "BLOCK",
+          "id": "owner-python",
+          "provider": "OWNER_CONFIGURED",
+          "required": true,
+          "runtime_targets": [
+            "ChatGPT Work Local/Desktop",
+            "Codex"
+          ],
+          "setup_owner": "OWNER",
+          "sha256": null,
+          "type": "EXECUTABLE",
+          "version": "Python 3.10+"
+        }
+      ],
+      "files": [
+        "tools/cbc_knowledge.py",
+        "tools/cbc_source_manifest.json"
+      ],
+      "implementation_kind": "BUNDLED_LOCAL",
+      "permissions": [
+        {
+          "grant_source": "OWNER",
+          "id": "workspace:read",
+          "purpose": "Read only the approved corpus bundled with the public installation.",
+          "required": true,
+          "target_runtime": "ChatGPT Work Local/Desktop",
+          "verification": "Observe installation-folder-only reads and reject unrelated paths."
+        },
+        {
+          "grant_source": "OWNER",
+          "id": "workspace:read",
+          "purpose": "Read only the approved corpus bundled with the public installation.",
+          "required": true,
+          "target_runtime": "Codex",
+          "verification": "Observe installation-folder-only reads and reject unrelated paths."
+        }
+      ],
+      "requirements": [
+        "R06",
+        "R07",
+        "R13",
+        "R15"
+      ],
+      "runtime_targets": [
+        "ChatGPT Work Local/Desktop",
+        "Codex"
+      ],
+      "skills": [
+        "source-and-scripture-boundaries"
+      ],
+      "tool_id": "cbc-get-cuv-passage"
+    },
+    {
+      "contract_sha256": "77fe193c0c9b5bb90b9bc346edf0d976a5c41e7ea02939b295cea13488013e2a",
+      "dependencies": [
+        {
+          "absence_policy": "BLOCK",
+          "id": "owner-python",
+          "provider": "OWNER_CONFIGURED",
+          "required": true,
+          "runtime_targets": [
+            "ChatGPT Work Local/Desktop",
+            "Codex"
+          ],
+          "setup_owner": "OWNER",
+          "sha256": null,
+          "type": "EXECUTABLE",
+          "version": "Python 3.10+"
+        }
+      ],
+      "files": [
+        "tools/cbc_knowledge.py",
+        "tools/cbc_source_manifest.json"
+      ],
+      "implementation_kind": "BUNDLED_LOCAL",
+      "permissions": [
+        {
+          "grant_source": "OWNER",
+          "id": "workspace:read",
+          "purpose": "Read only the approved corpus bundled with the public installation.",
+          "required": true,
+          "target_runtime": "ChatGPT Work Local/Desktop",
+          "verification": "Observe installation-folder-only reads and reject unrelated paths."
+        },
+        {
+          "grant_source": "OWNER",
+          "id": "workspace:read",
+          "purpose": "Read only the approved corpus bundled with the public installation.",
+          "required": true,
+          "target_runtime": "Codex",
+          "verification": "Observe installation-folder-only reads and reject unrelated paths."
+        }
+      ],
+      "requirements": [
+        "R06",
+        "R08",
+        "R13",
+        "R15",
+        "R16"
+      ],
+      "runtime_targets": [
+        "ChatGPT Work Local/Desktop",
+        "Codex"
+      ],
+      "skills": [
+        "source-and-scripture-boundaries"
+      ],
+      "tool_id": "cbc-read-knowledge-section"
+    }
+  ],
+  "tool_contracts": [
+    {
+      "adapter": null,
+      "capability_ids": [
+        "cbc-find-knowledge"
+      ],
+      "configuration": {
+        "authentication": "NOT_REQUIRED",
+        "setup": "OWNER_CONFIGURED"
+      },
+      "dependencies": [
+        {
+          "absence_policy": "BLOCK",
+          "id": "owner-python",
+          "provider": "OWNER_CONFIGURED",
+          "required": true,
+          "runtime_targets": [
+            "ChatGPT Work Local/Desktop",
+            "Codex"
+          ],
+          "setup_owner": "OWNER",
+          "sha256": null,
+          "type": "EXECUTABLE",
+          "version": "Python 3.10+"
+        }
+      ],
+      "execution": {
+        "argv": [
+          "{python}",
+          "tools/cbc_knowledge.py",
+          "cbc-find-knowledge"
+        ],
+        "clean_environment": true,
+        "timeout_seconds": 15
+      },
+      "fallback": {
+        "alternative_operation_id": null,
+        "degraded_requirement_ids": [
+          "R06",
+          "R08",
+          "R13",
+          "R15"
+        ],
+        "policy": "BLOCK",
+        "preserved_requirement_ids": [],
+        "trigger_conditions": [
+          "Required tool or valid installed binding is unavailable."
+        ]
+      },
+      "files": [
+        "tools/cbc_knowledge.py",
+        "tools/cbc_source_manifest.json"
+      ],
+      "fixtures": {
+        "input": {
+          "context": {
+            "purpose": "ungranted",
+            "skill": "ungranted"
+          },
+          "revision": "cbc-v0.1.2-obvious-one",
+          "source_ids": [
+            "PK-01"
+          ]
+        },
+        "output": {
+          "reason": "no_eligible_section",
+          "status": "unavailable"
+        }
+      },
+      "id": "cbc-find-knowledge",
+      "implementation_kind": "BUNDLED_LOCAL",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "context": {
+            "additionalProperties": false,
+            "properties": {
+              "purpose": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "skill": {
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "skill",
+              "purpose"
+            ],
+            "type": "object"
+          },
+          "revision": {
+            "const": "cbc-v0.1.2-obvious-one"
+          },
+          "source_ids": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 15,
+            "type": "array"
+          },
+          "stage": {
+            "maximum": 10,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "context",
+          "revision",
+          "source_ids"
+        ],
+        "type": "object"
+      },
+      "mcp": null,
+      "operation": {
+        "capability_ids": [
+          "cbc-find-knowledge"
+        ],
+        "id": "cbc-find-knowledge",
+        "idempotent": true,
+        "input_schema_sha256": "1f88dd1d3550bf3762d61886682ce57d4cdb7d3cafb328e2482a8b5091424918",
+        "output_schema_sha256": "ea9bf90ce687a5f56274d9f5ecbd3de55a2d8843ef308a4413663555627d9771",
+        "protocol": "JSON_STDIN_STDOUT",
+        "side_effect_class": "READ_ONLY"
+      },
+      "output_schema": {
+        "oneOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "candidates": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "end": {
+                      "minimum": 1,
+                      "type": "integer"
+                    },
+                    "id": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "label": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "source_id": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "start": {
+                      "minimum": 1,
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "label",
+                    "start",
+                    "end",
+                    "source_id"
+                  ],
+                  "type": "object"
+                },
+                "maxItems": 150,
+                "type": "array"
+              },
+              "status": {
+                "const": "ok"
+              }
+            },
+            "required": [
+              "status",
+              "candidates"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "reason": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "status": {
+                "const": "unavailable"
+              }
+            },
+            "required": [
+              "status",
+              "reason"
+            ],
+            "type": "object"
+          }
+        ],
+        "type": "object"
+      },
+      "permissions": [
+        {
+          "grant_source": "OWNER",
+          "id": "workspace:read",
+          "purpose": "Read only the approved corpus bundled with the public installation.",
+          "required": true,
+          "target_runtime": "ChatGPT Work Local/Desktop",
+          "verification": "Observe installation-folder-only reads and reject unrelated paths."
+        },
+        {
+          "grant_source": "OWNER",
+          "id": "workspace:read",
+          "purpose": "Read only the approved corpus bundled with the public installation.",
+          "required": true,
+          "target_runtime": "Codex",
+          "verification": "Observe installation-folder-only reads and reject unrelated paths."
+        }
+      ],
+      "realizations": [
+        {
+          "adapter_id": "direct-local",
+          "adapter_version": "2",
+          "dependency_ids": [
+            "owner-python"
+          ],
+          "evidence_policy": "DEFERRED_ALLOWED",
+          "execution_location": "USER_DEVICE",
+          "exposed_capability": "cbc-find-knowledge",
+          "feasibility_state": "FEASIBLE_WITH_SETUP",
+          "mechanism": "DIRECT_LOCAL",
+          "operation_id": "cbc-find-knowledge",
+          "permission_ids": [
+            "workspace:read"
+          ],
+          "setup_owner": "OWNER",
+          "setup_requirements": [
+            "Use the bundled and pinned Obvious One corpus under tools/corpus",
+            "Configure owner-controlled Python and installation-folder read permissions",
+            "Bind trusted Skill and purpose context outside user text and observe installed discovery"
+          ],
+          "target_runtime": "ChatGPT Work Local/Desktop",
+          "transport": "DIRECT_ARGV"
+        },
+        {
+          "adapter_id": "direct-local",
+          "adapter_version": "2",
+          "dependency_ids": [
+            "owner-python"
+          ],
+          "evidence_policy": "DEFERRED_ALLOWED",
+          "execution_location": "USER_DEVICE",
+          "exposed_capability": "cbc-find-knowledge",
+          "feasibility_state": "FEASIBLE_WITH_SETUP",
+          "mechanism": "DIRECT_LOCAL",
+          "operation_id": "cbc-find-knowledge",
+          "permission_ids": [
+            "workspace:read"
+          ],
+          "setup_owner": "OWNER",
+          "setup_requirements": [
+            "Use the bundled and pinned Obvious One corpus under tools/corpus",
+            "Configure owner-controlled Python and installation-folder read permissions",
+            "Bind trusted Skill and purpose context outside user text and observe installed discovery"
+          ],
+          "target_runtime": "Codex",
+          "transport": "DIRECT_ARGV"
+        }
+      ],
+      "redistribution": {
+        "evidence": "Owner confirms project authorship of all fifteen knowledge Markdown files, declares both selected Bible TXT texts public domain, and authorizes distribution on Obvious One. Original plugin materials remain subject to the owner's rights.",
+        "state": "APPROVED"
+      },
+      "required": true,
+      "requirement_ids": [
+        "R06",
+        "R08",
+        "R13",
+        "R15"
+      ],
+      "runtime_capability": null,
+      "runtime_targets": [
+        "ChatGPT Work Local/Desktop",
+        "Codex"
+      ],
+      "schema": "plugin-builder-application-tool-v2",
+      "side_effects": [],
+      "skill_bindings": [
+        "source-and-scripture-boundaries"
+      ],
+      "verification": {
+        "argv": [
+          "{python}",
+          "tools/cbc_knowledge.py",
+          "cbc-find-knowledge",
+          "--self-test"
+        ],
+        "kind": "PYTHON_ARGV",
+        "network": false
+      }
+    },
+    {
+      "adapter": null,
+      "capability_ids": [
+        "cbc-get-cuv-passage"
+      ],
+      "configuration": {
+        "authentication": "NOT_REQUIRED",
+        "setup": "OWNER_CONFIGURED"
+      },
+      "dependencies": [
+        {
+          "absence_policy": "BLOCK",
+          "id": "owner-python",
+          "provider": "OWNER_CONFIGURED",
+          "required": true,
+          "runtime_targets": [
+            "ChatGPT Work Local/Desktop",
+            "Codex"
+          ],
+          "setup_owner": "OWNER",
+          "sha256": null,
+          "type": "EXECUTABLE",
+          "version": "Python 3.10+"
+        }
+      ],
+      "execution": {
+        "argv": [
+          "{python}",
+          "tools/cbc_knowledge.py",
+          "cbc-get-cuv-passage"
+        ],
+        "clean_environment": true,
+        "timeout_seconds": 15
+      },
+      "fallback": {
+        "alternative_operation_id": null,
+        "degraded_requirement_ids": [
+          "R06",
+          "R07",
+          "R13",
+          "R15"
+        ],
+        "policy": "BLOCK",
+        "preserved_requirement_ids": [],
+        "trigger_conditions": [
+          "Required tool or valid installed binding is unavailable."
+        ]
+      },
+      "files": [
+        "tools/cbc_knowledge.py",
+        "tools/cbc_source_manifest.json"
+      ],
+      "fixtures": {
+        "input": {
+          "book": "\u5275",
+          "context": {
+            "purpose": "ungranted",
+            "skill": "ungranted"
+          },
+          "end": [
+            1,
+            1
+          ],
+          "revision": "cbc-v0.1.2-obvious-one",
+          "start": [
+            1,
+            1
+          ]
+        },
+        "output": {
+          "reason": "denied",
+          "status": "unavailable"
+        }
+      },
+      "id": "cbc-get-cuv-passage",
+      "implementation_kind": "BUNDLED_LOCAL",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "book": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "context": {
+            "additionalProperties": false,
+            "properties": {
+              "purpose": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "skill": {
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "skill",
+              "purpose"
+            ],
+            "type": "object"
+          },
+          "end": {
+            "items": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "revision": {
+            "const": "cbc-v0.1.2-obvious-one"
+          },
+          "start": {
+            "items": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          }
+        },
+        "required": [
+          "context",
+          "revision",
+          "book",
+          "start",
+          "end"
+        ],
+        "type": "object"
+      },
+      "mcp": null,
+      "operation": {
+        "capability_ids": [
+          "cbc-get-cuv-passage"
+        ],
+        "id": "cbc-get-cuv-passage",
+        "idempotent": true,
+        "input_schema_sha256": "8e40de7f2055cdebfb740ad5d680bb0d24b633b4c8d7229147a8fb739164eb50",
+        "output_schema_sha256": "20cfcb6f8678fc890263a2abdd5655dac2a2556df324ad80ced46dc862e48c2f",
+        "protocol": "JSON_STDIN_STDOUT",
+        "side_effect_class": "READ_ONLY"
+      },
+      "output_schema": {
+        "oneOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "revision": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "sha256": {
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "source_class": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "source_id": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "spans": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "chapter": {
+                      "minimum": 1,
+                      "type": "integer"
+                    },
+                    "end": {
+                      "minimum": 1,
+                      "type": "integer"
+                    },
+                    "first_verse": {
+                      "minimum": 1,
+                      "type": "integer"
+                    },
+                    "last_verse": {
+                      "minimum": 1,
+                      "type": "integer"
+                    },
+                    "start": {
+                      "minimum": 1,
+                      "type": "integer"
+                    },
+                    "text": {
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "start",
+                    "end",
+                    "text"
+                  ],
+                  "type": "object"
+                },
+                "maxItems": 200,
+                "type": "array"
+              },
+              "status": {
+                "const": "ok"
+              }
+            },
+            "required": [
+              "status",
+              "source_id",
+              "source_class",
+              "sha256",
+              "revision",
+              "spans"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "reason": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "status": {
+                "const": "unavailable"
+              }
+            },
+            "required": [
+              "status",
+              "reason"
+            ],
+            "type": "object"
+          }
+        ],
+        "type": "object"
+      },
+      "permissions": [
+        {
+          "grant_source": "OWNER",
+          "id": "workspace:read",
+          "purpose": "Read only the approved corpus bundled with the public installation.",
+          "required": true,
+          "target_runtime": "ChatGPT Work Local/Desktop",
+          "verification": "Observe installation-folder-only reads and reject unrelated paths."
+        },
+        {
+          "grant_source": "OWNER",
+          "id": "workspace:read",
+          "purpose": "Read only the approved corpus bundled with the public installation.",
+          "required": true,
+          "target_runtime": "Codex",
+          "verification": "Observe installation-folder-only reads and reject unrelated paths."
+        }
+      ],
+      "realizations": [
+        {
+          "adapter_id": "direct-local",
+          "adapter_version": "2",
+          "dependency_ids": [
+            "owner-python"
+          ],
+          "evidence_policy": "DEFERRED_ALLOWED",
+          "execution_location": "USER_DEVICE",
+          "exposed_capability": "cbc-get-cuv-passage",
+          "feasibility_state": "FEASIBLE_WITH_SETUP",
+          "mechanism": "DIRECT_LOCAL",
+          "operation_id": "cbc-get-cuv-passage",
+          "permission_ids": [
+            "workspace:read"
+          ],
+          "setup_owner": "OWNER",
+          "setup_requirements": [
+            "Use the bundled and pinned Obvious One corpus under tools/corpus",
+            "Configure owner-controlled Python and installation-folder read permissions",
+            "Bind trusted Skill and purpose context outside user text and observe installed discovery"
+          ],
+          "target_runtime": "ChatGPT Work Local/Desktop",
+          "transport": "DIRECT_ARGV"
+        },
+        {
+          "adapter_id": "direct-local",
+          "adapter_version": "2",
+          "dependency_ids": [
+            "owner-python"
+          ],
+          "evidence_policy": "DEFERRED_ALLOWED",
+          "execution_location": "USER_DEVICE",
+          "exposed_capability": "cbc-get-cuv-passage",
+          "feasibility_state": "FEASIBLE_WITH_SETUP",
+          "mechanism": "DIRECT_LOCAL",
+          "operation_id": "cbc-get-cuv-passage",
+          "permission_ids": [
+            "workspace:read"
+          ],
+          "setup_owner": "OWNER",
+          "setup_requirements": [
+            "Use the bundled and pinned Obvious One corpus under tools/corpus",
+            "Configure owner-controlled Python and installation-folder read permissions",
+            "Bind trusted Skill and purpose context outside user text and observe installed discovery"
+          ],
+          "target_runtime": "Codex",
+          "transport": "DIRECT_ARGV"
+        }
+      ],
+      "redistribution": {
+        "evidence": "Owner confirms project authorship of all fifteen knowledge Markdown files, declares both selected Bible TXT texts public domain, and authorizes distribution on Obvious One. Original plugin materials remain subject to the owner's rights.",
+        "state": "APPROVED"
+      },
+      "required": true,
+      "requirement_ids": [
+        "R06",
+        "R07",
+        "R13",
+        "R15"
+      ],
+      "runtime_capability": null,
+      "runtime_targets": [
+        "ChatGPT Work Local/Desktop",
+        "Codex"
+      ],
+      "schema": "plugin-builder-application-tool-v2",
+      "side_effects": [],
+      "skill_bindings": [
+        "source-and-scripture-boundaries"
+      ],
+      "verification": {
+        "argv": [
+          "{python}",
+          "tools/cbc_knowledge.py",
+          "cbc-get-cuv-passage",
+          "--self-test"
+        ],
+        "kind": "PYTHON_ARGV",
+        "network": false
+      }
+    },
+    {
+      "adapter": null,
+      "capability_ids": [
+        "cbc-read-knowledge-section"
+      ],
+      "configuration": {
+        "authentication": "NOT_REQUIRED",
+        "setup": "OWNER_CONFIGURED"
+      },
+      "dependencies": [
+        {
+          "absence_policy": "BLOCK",
+          "id": "owner-python",
+          "provider": "OWNER_CONFIGURED",
+          "required": true,
+          "runtime_targets": [
+            "ChatGPT Work Local/Desktop",
+            "Codex"
+          ],
+          "setup_owner": "OWNER",
+          "sha256": null,
+          "type": "EXECUTABLE",
+          "version": "Python 3.10+"
+        }
+      ],
+      "execution": {
+        "argv": [
+          "{python}",
+          "tools/cbc_knowledge.py",
+          "cbc-read-knowledge-section"
+        ],
+        "clean_environment": true,
+        "timeout_seconds": 15
+      },
+      "fallback": {
+        "alternative_operation_id": null,
+        "degraded_requirement_ids": [
+          "R06",
+          "R08",
+          "R13",
+          "R15",
+          "R16"
+        ],
+        "policy": "BLOCK",
+        "preserved_requirement_ids": [],
+        "trigger_conditions": [
+          "Required tool or valid installed binding is unavailable."
+        ]
+      },
+      "files": [
+        "tools/cbc_knowledge.py",
+        "tools/cbc_source_manifest.json"
+      ],
+      "fixtures": {
+        "input": {
+          "context": {
+            "purpose": "ungranted",
+            "skill": "ungranted"
+          },
+          "revision": "cbc-v0.1.2-obvious-one",
+          "section_id": "section-1",
+          "source_id": "PK-01"
+        },
+        "output": {
+          "reason": "denied",
+          "status": "unavailable"
+        }
+      },
+      "id": "cbc-read-knowledge-section",
+      "implementation_kind": "BUNDLED_LOCAL",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "context": {
+            "additionalProperties": false,
+            "properties": {
+              "purpose": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "skill": {
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "skill",
+              "purpose"
+            ],
+            "type": "object"
+          },
+          "revision": {
+            "const": "cbc-v0.1.2-obvious-one"
+          },
+          "section_id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "source_id": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "context",
+          "revision",
+          "source_id",
+          "section_id"
+        ],
+        "type": "object"
+      },
+      "mcp": null,
+      "operation": {
+        "capability_ids": [
+          "cbc-read-knowledge-section"
+        ],
+        "id": "cbc-read-knowledge-section",
+        "idempotent": true,
+        "input_schema_sha256": "eb38a9e4565f9a101faeecb5672d11cf449a3117b0200b2c2a6870549c27905b",
+        "output_schema_sha256": "20cfcb6f8678fc890263a2abdd5655dac2a2556df324ad80ced46dc862e48c2f",
+        "protocol": "JSON_STDIN_STDOUT",
+        "side_effect_class": "READ_ONLY"
+      },
+      "output_schema": {
+        "oneOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "revision": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "sha256": {
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "source_class": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "source_id": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "spans": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "chapter": {
+                      "minimum": 1,
+                      "type": "integer"
+                    },
+                    "end": {
+                      "minimum": 1,
+                      "type": "integer"
+                    },
+                    "first_verse": {
+                      "minimum": 1,
+                      "type": "integer"
+                    },
+                    "last_verse": {
+                      "minimum": 1,
+                      "type": "integer"
+                    },
+                    "start": {
+                      "minimum": 1,
+                      "type": "integer"
+                    },
+                    "text": {
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "start",
+                    "end",
+                    "text"
+                  ],
+                  "type": "object"
+                },
+                "maxItems": 200,
+                "type": "array"
+              },
+              "status": {
+                "const": "ok"
+              }
+            },
+            "required": [
+              "status",
+              "source_id",
+              "source_class",
+              "sha256",
+              "revision",
+              "spans"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "reason": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "status": {
+                "const": "unavailable"
+              }
+            },
+            "required": [
+              "status",
+              "reason"
+            ],
+            "type": "object"
+          }
+        ],
+        "type": "object"
+      },
+      "permissions": [
+        {
+          "grant_source": "OWNER",
+          "id": "workspace:read",
+          "purpose": "Read only the approved corpus bundled with the public installation.",
+          "required": true,
+          "target_runtime": "ChatGPT Work Local/Desktop",
+          "verification": "Observe installation-folder-only reads and reject unrelated paths."
+        },
+        {
+          "grant_source": "OWNER",
+          "id": "workspace:read",
+          "purpose": "Read only the approved corpus bundled with the public installation.",
+          "required": true,
+          "target_runtime": "Codex",
+          "verification": "Observe installation-folder-only reads and reject unrelated paths."
+        }
+      ],
+      "realizations": [
+        {
+          "adapter_id": "direct-local",
+          "adapter_version": "2",
+          "dependency_ids": [
+            "owner-python"
+          ],
+          "evidence_policy": "DEFERRED_ALLOWED",
+          "execution_location": "USER_DEVICE",
+          "exposed_capability": "cbc-read-knowledge-section",
+          "feasibility_state": "FEASIBLE_WITH_SETUP",
+          "mechanism": "DIRECT_LOCAL",
+          "operation_id": "cbc-read-knowledge-section",
+          "permission_ids": [
+            "workspace:read"
+          ],
+          "setup_owner": "OWNER",
+          "setup_requirements": [
+            "Use the bundled and pinned Obvious One corpus under tools/corpus",
+            "Configure owner-controlled Python and installation-folder read permissions",
+            "Bind trusted Skill and purpose context outside user text and observe installed discovery"
+          ],
+          "target_runtime": "ChatGPT Work Local/Desktop",
+          "transport": "DIRECT_ARGV"
+        },
+        {
+          "adapter_id": "direct-local",
+          "adapter_version": "2",
+          "dependency_ids": [
+            "owner-python"
+          ],
+          "evidence_policy": "DEFERRED_ALLOWED",
+          "execution_location": "USER_DEVICE",
+          "exposed_capability": "cbc-read-knowledge-section",
+          "feasibility_state": "FEASIBLE_WITH_SETUP",
+          "mechanism": "DIRECT_LOCAL",
+          "operation_id": "cbc-read-knowledge-section",
+          "permission_ids": [
+            "workspace:read"
+          ],
+          "setup_owner": "OWNER",
+          "setup_requirements": [
+            "Use the bundled and pinned Obvious One corpus under tools/corpus",
+            "Configure owner-controlled Python and installation-folder read permissions",
+            "Bind trusted Skill and purpose context outside user text and observe installed discovery"
+          ],
+          "target_runtime": "Codex",
+          "transport": "DIRECT_ARGV"
+        }
+      ],
+      "redistribution": {
+        "evidence": "Owner confirms project authorship of all fifteen knowledge Markdown files, declares both selected Bible TXT texts public domain, and authorizes distribution on Obvious One. Original plugin materials remain subject to the owner's rights.",
+        "state": "APPROVED"
+      },
+      "required": true,
+      "requirement_ids": [
+        "R06",
+        "R08",
+        "R13",
+        "R15",
+        "R16"
+      ],
+      "runtime_capability": null,
+      "runtime_targets": [
+        "ChatGPT Work Local/Desktop",
+        "Codex"
+      ],
+      "schema": "plugin-builder-application-tool-v2",
+      "side_effects": [],
+      "skill_bindings": [
+        "source-and-scripture-boundaries"
+      ],
+      "verification": {
+        "argv": [
+          "{python}",
+          "tools/cbc_knowledge.py",
+          "cbc-read-knowledge-section",
+          "--self-test"
+        ],
+        "kind": "PYTHON_ARGV",
+        "network": false
+      }
+    }
+  ],
+  "tools_sha256": "5eeee224ffd4f9a21562f480da9507ad8914d6c616ae547b38cccf0cee1e7e97"
+}

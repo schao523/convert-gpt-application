@@ -55,6 +55,7 @@ class ApplicationConfigTests(unittest.TestCase):
             build_targets,
             {
                 ("plugin-builder", "codex"),
+                ("cool-biblical-counselor", "codex"),
                 ("gpt-0564fa930f0f456ee4f9de0156eb9f07", "codex"),
             },
         )
