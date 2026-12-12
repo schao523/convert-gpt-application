@@ -474,6 +474,8 @@ def render_application_files(
     }
     overlay_hashes = None
     git_attributes = b"imported-plugin/** -text -whitespace\n"
+    if local_corpus_evidence is not None:
+        git_attributes += b"/LICENSE -text\n"
     if desktop:
         git_attributes += b"/LICENSE -text\n/THIRD_PARTY_NOTICES.md -text\n"
         overlays = desktop_release_overlays(decisions)
