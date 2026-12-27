@@ -6,14 +6,33 @@
         "STRUCTURE",
         "BEHAVIOR"
       ],
-      "id": "director-stage-review-v105",
+      "id": "character-performance-direction",
       "realization_need": "SKILL_ONLY",
       "requirement_ids": [
-        "SS105-REQ-01",
-        "SS105-REQ-02",
-        "SS105-REQ-03",
-        "SS105-REQ-04",
-        "SS105-REQ-05"
+        "CP-REQ-01",
+        "CP-REQ-02",
+        "CP-REQ-03",
+        "CP-REQ-04",
+        "CP-REQ-05",
+        "CP-REQ-06",
+        "CP-REQ-07",
+        "CP-REQ-08",
+        "CP-REQ-09",
+        "CP-REQ-10",
+        "CP-REQ-11",
+        "CP-REQ-12",
+        "CP-REQ-13",
+        "CP-REQ-14",
+        "CP-REQ-15",
+        "CP-REQ-16",
+        "CP-REQ-17",
+        "CP-REQ-18",
+        "CP-REQ-19",
+        "CP-REQ-20",
+        "CP-REQ-21",
+        "CP-REQ-22",
+        "CP-REQ-23",
+        "CP-REQ-24"
       ],
       "runtime_targets": [
         "ChatGPT Work Local/Desktop",
@@ -21,151 +40,9 @@
       ],
       "schema": "plugin-builder-capability-v1",
       "skill_bindings": [
-        "director-orchestrator-state",
-        "production-execution-review"
+        "character-performance-direction"
       ],
       "tool_id": null
-    },
-    {
-      "evidence_targets": [
-        "STRUCTURE",
-        "BEHAVIOR"
-      ],
-      "id": "screenplay-contract-p7",
-      "realization_need": "TOOL_REQUIRED",
-      "requirement_ids": [
-        "SW-REQ-01",
-        "SW-REQ-02",
-        "SW-REQ-03",
-        "SW-REQ-04",
-        "SW-REQ-05",
-        "SW-REQ-07",
-        "SW-REQ-08",
-        "SW-REQ-09",
-        "SW-REQ-10",
-        "SW-REQ-11",
-        "SW-REQ-12",
-        "SW-REQ-13",
-        "SW-REQ-14",
-        "SW-REQ-15",
-        "SW-REQ-16",
-        "SW-REQ-17",
-        "SW-REQ-18",
-        "SW-REQ-19",
-        "SW-REQ-20",
-        "SW-REQ-21",
-        "SW-REQ-22",
-        "SW-REQ-23",
-        "SW-REQ-25",
-        "SW-REQ-26",
-        "SW-REQ-28",
-        "SW-REQ-29",
-        "SW-REQ-33",
-        "SW-REQ-34"
-      ],
-      "runtime_targets": [
-        "ChatGPT Work Local/Desktop",
-        "Codex"
-      ],
-      "schema": "plugin-builder-capability-v1",
-      "skill_bindings": [
-        "professional-screenwriting"
-      ],
-      "tool_id": "screenplay-guard-p7"
-    },
-    {
-      "evidence_targets": [
-        "STRUCTURE",
-        "BEHAVIOR"
-      ],
-      "id": "screenplay-contract-p8-draft",
-      "realization_need": "TOOL_REQUIRED",
-      "requirement_ids": [
-        "SW-REQ-01",
-        "SW-REQ-02",
-        "SW-REQ-03",
-        "SW-REQ-04",
-        "SW-REQ-05",
-        "SW-REQ-07",
-        "SW-REQ-08",
-        "SW-REQ-09",
-        "SW-REQ-10",
-        "SW-REQ-11",
-        "SW-REQ-12",
-        "SW-REQ-13",
-        "SW-REQ-14",
-        "SW-REQ-15",
-        "SW-REQ-16",
-        "SW-REQ-17",
-        "SW-REQ-18",
-        "SW-REQ-19",
-        "SW-REQ-20",
-        "SW-REQ-21",
-        "SW-REQ-22",
-        "SW-REQ-23",
-        "SW-REQ-25",
-        "SW-REQ-26",
-        "SW-REQ-28",
-        "SW-REQ-29",
-        "SW-REQ-33",
-        "SW-REQ-34"
-      ],
-      "runtime_targets": [
-        "ChatGPT Work Local/Desktop",
-        "Codex"
-      ],
-      "schema": "plugin-builder-capability-v1",
-      "skill_bindings": [
-        "professional-screenwriting"
-      ],
-      "tool_id": "screenplay-guard-p8-draft"
-    },
-    {
-      "evidence_targets": [
-        "STRUCTURE",
-        "BEHAVIOR"
-      ],
-      "id": "screenplay-contract-p8-entry",
-      "realization_need": "TOOL_REQUIRED",
-      "requirement_ids": [
-        "SW-REQ-01",
-        "SW-REQ-02",
-        "SW-REQ-03",
-        "SW-REQ-04",
-        "SW-REQ-05",
-        "SW-REQ-07",
-        "SW-REQ-08",
-        "SW-REQ-09",
-        "SW-REQ-10",
-        "SW-REQ-11",
-        "SW-REQ-12",
-        "SW-REQ-13",
-        "SW-REQ-14",
-        "SW-REQ-15",
-        "SW-REQ-16",
-        "SW-REQ-17",
-        "SW-REQ-18",
-        "SW-REQ-19",
-        "SW-REQ-20",
-        "SW-REQ-21",
-        "SW-REQ-22",
-        "SW-REQ-23",
-        "SW-REQ-25",
-        "SW-REQ-26",
-        "SW-REQ-28",
-        "SW-REQ-29",
-        "SW-REQ-33",
-        "SW-REQ-34"
-      ],
-      "runtime_targets": [
-        "ChatGPT Work Local/Desktop",
-        "Codex"
-      ],
-      "schema": "plugin-builder-capability-v1",
-      "skill_bindings": [
-        "professional-screenwriting"
-      ],
-      "tool_id": "screenplay-guard-p8-entry"
     },
     {
       "evidence_targets": [
@@ -174,15 +51,12 @@
         "INSTALLED_REALIZATION",
         "BEHAVIOR"
       ],
-      "id": "screenplay-governed-workflow",
-      "realization_need": "SKILL_ONLY",
+      "id": "cp-do01",
+      "realization_need": "TOOL_REQUIRED",
       "requirement_ids": [
-        "SW-REQ-06",
-        "SW-REQ-24",
-        "SW-REQ-27",
-        "SW-REQ-30",
-        "SW-REQ-31",
-        "SW-REQ-32"
+        "CP-REQ-02",
+        "CP-REQ-06",
+        "CP-REQ-07"
       ],
       "runtime_targets": [
         "ChatGPT Work Local/Desktop",
@@ -190,21 +64,202 @@
       ],
       "schema": "plugin-builder-capability-v1",
       "skill_bindings": [
-        "professional-screenwriting",
-        "director-orchestrator-state"
+        "character-performance-direction"
       ],
-      "tool_id": null
+      "tool_id": "cp-exact-source"
+    },
+    {
+      "evidence_targets": [
+        "STRUCTURE",
+        "OPERATION",
+        "INSTALLED_REALIZATION",
+        "BEHAVIOR"
+      ],
+      "id": "cp-do02",
+      "realization_need": "TOOL_REQUIRED",
+      "requirement_ids": [
+        "CP-REQ-03",
+        "CP-REQ-04",
+        "CP-REQ-05",
+        "CP-REQ-22"
+      ],
+      "runtime_targets": [
+        "ChatGPT Work Local/Desktop",
+        "Codex"
+      ],
+      "schema": "plugin-builder-capability-v1",
+      "skill_bindings": [
+        "character-performance-direction"
+      ],
+      "tool_id": "cp-character-basis"
+    },
+    {
+      "evidence_targets": [
+        "STRUCTURE",
+        "OPERATION",
+        "INSTALLED_REALIZATION",
+        "BEHAVIOR"
+      ],
+      "id": "cp-do03",
+      "realization_need": "TOOL_REQUIRED",
+      "requirement_ids": [
+        "CP-REQ-01",
+        "CP-REQ-05",
+        "CP-REQ-08",
+        "CP-REQ-12",
+        "CP-REQ-13",
+        "CP-REQ-18",
+        "CP-REQ-20",
+        "CP-REQ-21",
+        "CP-REQ-23"
+      ],
+      "runtime_targets": [
+        "ChatGPT Work Local/Desktop",
+        "Codex"
+      ],
+      "schema": "plugin-builder-capability-v1",
+      "skill_bindings": [
+        "character-performance-direction"
+      ],
+      "tool_id": "cp-stage-transition"
+    },
+    {
+      "evidence_targets": [
+        "STRUCTURE",
+        "OPERATION",
+        "INSTALLED_REALIZATION",
+        "BEHAVIOR"
+      ],
+      "id": "cp-do04",
+      "realization_need": "TOOL_REQUIRED",
+      "requirement_ids": [
+        "CP-REQ-09",
+        "CP-REQ-19",
+        "CP-REQ-20",
+        "CP-REQ-23"
+      ],
+      "runtime_targets": [
+        "ChatGPT Work Local/Desktop",
+        "Codex"
+      ],
+      "schema": "plugin-builder-capability-v1",
+      "skill_bindings": [
+        "character-performance-direction"
+      ],
+      "tool_id": "cp-dependency-staleness"
+    },
+    {
+      "evidence_targets": [
+        "STRUCTURE",
+        "OPERATION",
+        "INSTALLED_REALIZATION",
+        "BEHAVIOR"
+      ],
+      "id": "cp-do05",
+      "realization_need": "TOOL_REQUIRED",
+      "requirement_ids": [
+        "CP-REQ-09",
+        "CP-REQ-15",
+        "CP-REQ-23",
+        "CP-REQ-24"
+      ],
+      "runtime_targets": [
+        "ChatGPT Work Local/Desktop",
+        "Codex"
+      ],
+      "schema": "plugin-builder-capability-v1",
+      "skill_bindings": [
+        "character-performance-direction"
+      ],
+      "tool_id": "cp-portable-package"
+    },
+    {
+      "evidence_targets": [
+        "STRUCTURE",
+        "OPERATION",
+        "INSTALLED_REALIZATION",
+        "BEHAVIOR"
+      ],
+      "id": "cp-do06",
+      "realization_need": "TOOL_REQUIRED",
+      "requirement_ids": [
+        "CP-REQ-10",
+        "CP-REQ-11",
+        "CP-REQ-15"
+      ],
+      "runtime_targets": [
+        "ChatGPT Work Local/Desktop",
+        "Codex"
+      ],
+      "schema": "plugin-builder-capability-v1",
+      "skill_bindings": [
+        "character-performance-direction"
+      ],
+      "tool_id": "cp-target-adaptation"
+    },
+    {
+      "evidence_targets": [
+        "STRUCTURE",
+        "OPERATION",
+        "INSTALLED_REALIZATION",
+        "BEHAVIOR"
+      ],
+      "id": "cp-do07",
+      "realization_need": "TOOL_REQUIRED",
+      "requirement_ids": [
+        "CP-REQ-12",
+        "CP-REQ-13",
+        "CP-REQ-14",
+        "CP-REQ-15",
+        "CP-REQ-20",
+        "CP-REQ-22"
+      ],
+      "runtime_targets": [
+        "ChatGPT Work Local/Desktop",
+        "Codex"
+      ],
+      "schema": "plugin-builder-capability-v1",
+      "skill_bindings": [
+        "character-performance-direction"
+      ],
+      "tool_id": "cp-action-authorization"
+    },
+    {
+      "evidence_targets": [
+        "STRUCTURE",
+        "OPERATION",
+        "INSTALLED_REALIZATION",
+        "BEHAVIOR"
+      ],
+      "id": "cp-do08",
+      "realization_need": "TOOL_REQUIRED",
+      "requirement_ids": [
+        "CP-REQ-14",
+        "CP-REQ-16",
+        "CP-REQ-17",
+        "CP-REQ-18"
+      ],
+      "runtime_targets": [
+        "ChatGPT Work Local/Desktop",
+        "Codex"
+      ],
+      "schema": "plugin-builder-capability-v1",
+      "skill_bindings": [
+        "character-performance-direction"
+      ],
+      "tool_id": "cp-media-evidence"
     }
   ],
-  "capabilities_sha256": "f037596666bc16420f97cca8da9b4e84aa792c892a73c753d3c16e3c28cecdd1",
-  "content_tree_sha256": "640a6a95e57646511a951aaab242e3229d5c5253cc512b75ace1b70e966452e2",
-  "dependencies_sha256": "8e0a1afd2f45b8796c47ae861af702e256eb60f66d1810dcbd11280b20a3dbf3",
+  "capabilities_sha256": "10fd4cae618cff691fde26ee9637ddcc575c0e4f3d09ab88097179918f4e9b13",
+  "content_tree_sha256": "5b486e6e4174b3fab3cb429b5d69c26eb1ec4b192b92f147f818856a4abf16fe",
+  "dependencies_sha256": "c722213a45690d11a1196fbe7b47be1c8ea82c6f9450dc4c6627e4752b243c1f",
   "expected_members": [
     ".codex-plugin/plugin.json",
     "CONTENT-MANIFEST.json",
     "PLUGIN-BUILDER-CHANGES.json",
     "PLUGIN-BUILDER-MANIFEST.json",
     "assets/gpt-icon.png",
+    "assets/verification/e5-silent-test.mp4",
     "docs/acceptance-tests.md",
     "docs/application-tool-binding.json",
     "docs/application-tool-contract.json",
@@ -247,6 +302,16 @@
     "scripts/production_engine.py",
     "scripts/reference_consultation_probe.py",
     "scripts/screenplay_guard.py",
+    "skills/character-performance-direction/SKILL.md",
+    "skills/character-performance-direction/agents/openai.yaml",
+    "skills/character-performance-direction/references/E3_Vibe_Character_Performance_Director_Delta_Behavioral_Design_v0.1.md",
+    "skills/character-performance-direction/references/E4.1_Knowledge_A_Character_Design_Visual_Continuity_v0.1.md",
+    "skills/character-performance-direction/references/E4.1_Knowledge_B_Semantic_Speech_Expressive_Performance_v0.1.md",
+    "skills/character-performance-direction/references/E4.1_Knowledge_C_Audiovisual_Performance_Quality_Review_v0.1.md",
+    "skills/character-performance-direction/references/E4_Vibe_Character_Performance_Director_Delta_Plugin_Design_Specification_v0.2.md",
+    "skills/character-performance-direction/references/E4_Vibe_Character_Performance_Director_Reference_Material_Evaluation_Usage_Map_v0.2.md",
+    "skills/character-performance-direction/references/E4_Vibe_Character_Performance_Director_Workflow_Blueprint_v0.2.json",
+    "skills/character-performance-direction/references/consultation-bindings.json",
     "skills/cinematic-direction-quality/SKILL.md",
     "skills/cinematic-direction-quality/agents/openai.yaml",
     "skills/cinematic-direction-quality/lookup/knowledge-index.json",
@@ -312,12 +377,14 @@
     "skills/target-capability-adaptation/references/RM-P01_canonical_production_specification_standard.md",
     "skills/target-capability-adaptation/references/RM-P03_target_capability_adaptation_standard.md",
     "skills/target-capability-adaptation/references/RM-P05_project_state_asset_provenance_standard.md",
-    "skills/target-capability-adaptation/scripts/production_engine.py"
+    "skills/target-capability-adaptation/scripts/production_engine.py",
+    "tools/cp_checks.py"
   ],
   "file_roles": {
     ".codex-plugin/plugin.json": "GENERATED_METADATA",
     "CONTENT-MANIFEST.json": "GENERATED_METADATA",
     "assets/gpt-icon.png": "INHERITED_UNCLASSIFIED",
+    "assets/verification/e5-silent-test.mp4": "STATIC_ASSET",
     "docs/acceptance-tests.md": "INHERITED_UNCLASSIFIED",
     "docs/application-tool-binding.json": "INHERITED_UNCLASSIFIED",
     "docs/application-tool-contract.json": "INHERITED_UNCLASSIFIED",
@@ -360,6 +427,16 @@
     "scripts/production_engine.py": "INHERITED_UNCLASSIFIED",
     "scripts/reference_consultation_probe.py": "INHERITED_UNCLASSIFIED",
     "scripts/screenplay_guard.py": "EXECUTABLE_TOOL",
+    "skills/character-performance-direction/SKILL.md": "SKILL_ENTRYPOINT",
+    "skills/character-performance-direction/agents/openai.yaml": "GENERATED_METADATA",
+    "skills/character-performance-direction/references/E3_Vibe_Character_Performance_Director_Delta_Behavioral_Design_v0.1.md": "PROFESSIONAL_KNOWLEDGE",
+    "skills/character-performance-direction/references/E4.1_Knowledge_A_Character_Design_Visual_Continuity_v0.1.md": "PROFESSIONAL_KNOWLEDGE",
+    "skills/character-performance-direction/references/E4.1_Knowledge_B_Semantic_Speech_Expressive_Performance_v0.1.md": "PROFESSIONAL_KNOWLEDGE",
+    "skills/character-performance-direction/references/E4.1_Knowledge_C_Audiovisual_Performance_Quality_Review_v0.1.md": "PROFESSIONAL_KNOWLEDGE",
+    "skills/character-performance-direction/references/E4_Vibe_Character_Performance_Director_Delta_Plugin_Design_Specification_v0.2.md": "PROFESSIONAL_KNOWLEDGE",
+    "skills/character-performance-direction/references/E4_Vibe_Character_Performance_Director_Reference_Material_Evaluation_Usage_Map_v0.2.md": "PROFESSIONAL_KNOWLEDGE",
+    "skills/character-performance-direction/references/E4_Vibe_Character_Performance_Director_Workflow_Blueprint_v0.2.json": "PROFESSIONAL_KNOWLEDGE",
+    "skills/character-performance-direction/references/consultation-bindings.json": "GENERATED_METADATA",
     "skills/cinematic-direction-quality/SKILL.md": "SKILL_ENTRYPOINT",
     "skills/cinematic-direction-quality/agents/openai.yaml": "GENERATED_METADATA",
     "skills/cinematic-direction-quality/lookup/knowledge-index.json": "INHERITED_UNCLASSIFIED",
@@ -425,7 +502,8 @@
     "skills/target-capability-adaptation/references/RM-P01_canonical_production_specification_standard.md": "INHERITED_UNCLASSIFIED",
     "skills/target-capability-adaptation/references/RM-P03_target_capability_adaptation_standard.md": "INHERITED_UNCLASSIFIED",
     "skills/target-capability-adaptation/references/RM-P05_project_state_asset_provenance_standard.md": "INHERITED_UNCLASSIFIED",
-    "skills/target-capability-adaptation/scripts/production_engine.py": "INHERITED_UNCLASSIFIED"
+    "skills/target-capability-adaptation/scripts/production_engine.py": "INHERITED_UNCLASSIFIED",
+    "tools/cp_checks.py": "EXECUTABLE_TOOL"
   },
   "generated_runtime_configuration": [],
   "generated_runtime_configuration_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
@@ -448,23 +526,28 @@
   "members": [
     {
       "path": ".codex-plugin/plugin.json",
-      "sha256": "d7bae0c94f82a5b71b73207b2feb8339dc7b2e57fe687a85562accf560832157",
+      "sha256": "0b12d183c50396a8af43bb3d1143d9646009749b0912de5be6d83e96851fa453",
       "size": 2135
     },
     {
       "path": "CONTENT-MANIFEST.json",
-      "sha256": "9d9da9a651311725f00fb0f14ef8dcad88e36d8a9f31082306bc306e523e947e",
-      "size": 22117
+      "sha256": "be792649b72b24d47a44be240616387703d5239b9b6ec2fd13f371fb9ce4eda6",
+      "size": 24682
     },
     {
       "path": "PLUGIN-BUILDER-CHANGES.json",
-      "sha256": "e3a7dab007bf9876a75858ef16bc70b351659e8c3f35699e74fa2ed2ce90da94",
-      "size": 8921
+      "sha256": "7e6c0c021fa0b5c5b5258889945e5e663455c598eb796ef625ede794503b2770",
+      "size": 10882
     },
     {
       "path": "assets/gpt-icon.png",
       "sha256": "dd705cb5d209da1d5e0f3f9e5057d4d69bdc0f85e28764002de0dd1c09135259",
       "size": 554398
+    },
+    {
+      "path": "assets/verification/e5-silent-test.mp4",
+      "sha256": "bfa3e0eb623a7c6f893c5da439df5bfc4784b46365715fea91c515af9ebcffb1",
+      "size": 5039
     },
     {
       "path": "docs/acceptance-tests.md",
@@ -658,7 +741,7 @@
     },
     {
       "path": "plugin.json",
-      "sha256": "33c26ae59b6124f6a216236b26cba0cb0bcaa83524b4b5f345a64d449f10691b",
+      "sha256": "3caf8749948c192e525638cb6aff54ed8e7fdbe827b4deddb319e3a6a1d9f495",
       "size": 2415
     },
     {
@@ -675,6 +758,56 @@
       "path": "scripts/screenplay_guard.py",
       "sha256": "0121e5b217c5f3dca9a129433e99e30555681e211e5ce14a9db479c8913e251c",
       "size": 14326
+    },
+    {
+      "path": "skills/character-performance-direction/SKILL.md",
+      "sha256": "6ac2c514c5e9073191f82a95a8bae5f2b9258afca1802864ef43b09cd3cf446a",
+      "size": 5820
+    },
+    {
+      "path": "skills/character-performance-direction/agents/openai.yaml",
+      "sha256": "c38fcc1cc91435a119f1cd11ed6f2f652bce9f4fa9557970c4b9e06b5b74d12b",
+      "size": 241
+    },
+    {
+      "path": "skills/character-performance-direction/references/E3_Vibe_Character_Performance_Director_Delta_Behavioral_Design_v0.1.md",
+      "sha256": "3686df978a96e3b679dfb3b9de686199e30c2fc11309be3a54be74e191563a3e",
+      "size": 34039
+    },
+    {
+      "path": "skills/character-performance-direction/references/E4.1_Knowledge_A_Character_Design_Visual_Continuity_v0.1.md",
+      "sha256": "f29472d4df9a288c0c78597ca48a22903a3d5eccee006304308a60a922027129",
+      "size": 5683
+    },
+    {
+      "path": "skills/character-performance-direction/references/E4.1_Knowledge_B_Semantic_Speech_Expressive_Performance_v0.1.md",
+      "sha256": "ffe1fc807dc2c51929c4a6da4741022629d86c9d2c4d39bba7e2ba7be41e525b",
+      "size": 7676
+    },
+    {
+      "path": "skills/character-performance-direction/references/E4.1_Knowledge_C_Audiovisual_Performance_Quality_Review_v0.1.md",
+      "sha256": "dd4cea46a9a989f9c940e830beff7fd8ce6ee741a5e5fc1affe7a4fefe29d208",
+      "size": 7501
+    },
+    {
+      "path": "skills/character-performance-direction/references/E4_Vibe_Character_Performance_Director_Delta_Plugin_Design_Specification_v0.2.md",
+      "sha256": "059820429dd50cb8ef5013797663168d8d0b090cc23aabb66ec39c189cc98f14",
+      "size": 59545
+    },
+    {
+      "path": "skills/character-performance-direction/references/E4_Vibe_Character_Performance_Director_Reference_Material_Evaluation_Usage_Map_v0.2.md",
+      "sha256": "0db034ee384104a159ff251b8b4a0b3b965b1d9b08f07eb347d68b853900c177",
+      "size": 39839
+    },
+    {
+      "path": "skills/character-performance-direction/references/E4_Vibe_Character_Performance_Director_Workflow_Blueprint_v0.2.json",
+      "sha256": "d9242000a6525e351cbc02906b0cfbbb2fd6737995806263a5cc0c5114b172b5",
+      "size": 153000
+    },
+    {
+      "path": "skills/character-performance-direction/references/consultation-bindings.json",
+      "sha256": "fbe91b6ae1ff5181c88b60c945f279a19e52e8c0ce429c3a026d5f77de964b90",
+      "size": 45139
     },
     {
       "path": "skills/cinematic-direction-quality/SKILL.md",
@@ -743,8 +876,8 @@
     },
     {
       "path": "skills/director-orchestrator-state/SKILL.md",
-      "sha256": "5ec477bdb70392ba3b4a7024ba18c3da03a5ceb7ca4ad028aa8584fea6ea778d",
-      "size": 7208
+      "sha256": "ec38bff65400679d279ce216a8a423fcc09c670f5c9357d644b76c7cfe848e02",
+      "size": 7987
     },
     {
       "path": "skills/director-orchestrator-state/agents/openai.yaml",
@@ -1005,161 +1138,418 @@
       "path": "skills/target-capability-adaptation/scripts/production_engine.py",
       "sha256": "8e30843103335cc79b6002e0bf43b47fa29b7c13b85f36e4007efd407e15c546",
       "size": 3818
+    },
+    {
+      "path": "tools/cp_checks.py",
+      "sha256": "578a5dbb29902effbbe5d2f6b4dbdbf317eae968d3ceb701b3b5f42f96032732",
+      "size": 12281
     }
   ],
   "operation": "update",
-  "permissions_sha256": "a289421a0fd8010358852b1f4941900a2e8bee3f6653b62ccf9553e3654ffe2a",
-  "plan_sha256": "55878c7765c523c5bac6df2c17917b87040cddae5aaaabb69c755fbe94f0313e",
-  "preflight_evidence_sha256": "43144036f15104e530147c31b17ca56d6b6d375bc9c1af2ffb0552ebfda3600e",
+  "permissions_sha256": "100a6052bbf8f430a9558ac77080e4a37a0fe912d9687bf895650eadace1fe7a",
+  "plan_sha256": "114ec91d34a3ed0276f7434878993acd09139b97b380a347202fd688ae79e6e7",
+  "preflight_evidence_sha256": "59883a5ae0e366d653d093ee9a2b04f321117cb587a44382c1f73b97b86b3a62",
   "realizations": [
     {
       "adapter_id": "direct-local",
       "adapter_version": "2",
       "dependency_ids": [
-        "python3"
+        "local-python"
       ],
       "evidence_policy": "DEFERRED_ALLOWED",
       "execution_location": "USER_DEVICE",
-      "exposed_capability": "screenplay-guard-p7",
+      "exposed_capability": "cp-action-authorization",
       "feasibility_state": "FEASIBLE_WITH_SETUP",
       "mechanism": "DIRECT_LOCAL",
-      "operation_id": "screenplay-guard-p7",
+      "operation_id": "cp-action-authorization",
       "permission_ids": [
         "workspace:read"
       ],
       "setup_owner": "OWNER",
       "setup_requirements": [
-        "Run bundled Python 3.10+ helper locally with JSON input."
+        "Select a local project and authorize read access to the test fixture.",
+        "Resolve and invoke Python 3.11 or newer from the installed Skill; return JSON to the same Skill."
       ],
       "target_runtime": "ChatGPT Work Local/Desktop",
-      "tool_id": "screenplay-guard-p7",
+      "tool_id": "cp-action-authorization",
       "transport": "DIRECT_ARGV"
     },
     {
       "adapter_id": "direct-local",
       "adapter_version": "2",
       "dependency_ids": [
-        "python3"
+        "local-python"
       ],
       "evidence_policy": "DEFERRED_ALLOWED",
       "execution_location": "USER_DEVICE",
-      "exposed_capability": "screenplay-guard-p7",
+      "exposed_capability": "cp-action-authorization",
       "feasibility_state": "FEASIBLE_WITH_SETUP",
       "mechanism": "DIRECT_LOCAL",
-      "operation_id": "screenplay-guard-p7",
+      "operation_id": "cp-action-authorization",
       "permission_ids": [
         "workspace:read"
       ],
       "setup_owner": "OWNER",
       "setup_requirements": [
-        "Run bundled Python 3.10+ helper locally with JSON input."
+        "Select a local project and authorize read access to the test fixture.",
+        "Resolve and invoke Python 3.11 or newer from the installed Skill; return JSON to the same Skill."
       ],
       "target_runtime": "Codex",
-      "tool_id": "screenplay-guard-p7",
+      "tool_id": "cp-action-authorization",
       "transport": "DIRECT_ARGV"
     },
     {
       "adapter_id": "direct-local",
       "adapter_version": "2",
       "dependency_ids": [
-        "python3"
+        "local-python"
       ],
       "evidence_policy": "DEFERRED_ALLOWED",
       "execution_location": "USER_DEVICE",
-      "exposed_capability": "screenplay-guard-p8-draft",
+      "exposed_capability": "cp-character-basis",
       "feasibility_state": "FEASIBLE_WITH_SETUP",
       "mechanism": "DIRECT_LOCAL",
-      "operation_id": "screenplay-guard-p8-draft",
+      "operation_id": "cp-character-basis",
       "permission_ids": [
         "workspace:read"
       ],
       "setup_owner": "OWNER",
       "setup_requirements": [
-        "Run bundled Python 3.10+ helper locally with JSON input."
+        "Select a local project and authorize read access to the test fixture.",
+        "Resolve and invoke Python 3.11 or newer from the installed Skill; return JSON to the same Skill."
       ],
       "target_runtime": "ChatGPT Work Local/Desktop",
-      "tool_id": "screenplay-guard-p8-draft",
+      "tool_id": "cp-character-basis",
       "transport": "DIRECT_ARGV"
     },
     {
       "adapter_id": "direct-local",
       "adapter_version": "2",
       "dependency_ids": [
-        "python3"
+        "local-python"
       ],
       "evidence_policy": "DEFERRED_ALLOWED",
       "execution_location": "USER_DEVICE",
-      "exposed_capability": "screenplay-guard-p8-draft",
+      "exposed_capability": "cp-character-basis",
       "feasibility_state": "FEASIBLE_WITH_SETUP",
       "mechanism": "DIRECT_LOCAL",
-      "operation_id": "screenplay-guard-p8-draft",
+      "operation_id": "cp-character-basis",
       "permission_ids": [
         "workspace:read"
       ],
       "setup_owner": "OWNER",
       "setup_requirements": [
-        "Run bundled Python 3.10+ helper locally with JSON input."
+        "Select a local project and authorize read access to the test fixture.",
+        "Resolve and invoke Python 3.11 or newer from the installed Skill; return JSON to the same Skill."
       ],
       "target_runtime": "Codex",
-      "tool_id": "screenplay-guard-p8-draft",
+      "tool_id": "cp-character-basis",
       "transport": "DIRECT_ARGV"
     },
     {
       "adapter_id": "direct-local",
       "adapter_version": "2",
       "dependency_ids": [
-        "python3"
+        "local-python"
       ],
       "evidence_policy": "DEFERRED_ALLOWED",
       "execution_location": "USER_DEVICE",
-      "exposed_capability": "screenplay-guard-p8-entry",
+      "exposed_capability": "cp-dependency-staleness",
       "feasibility_state": "FEASIBLE_WITH_SETUP",
       "mechanism": "DIRECT_LOCAL",
-      "operation_id": "screenplay-guard-p8-entry",
+      "operation_id": "cp-dependency-staleness",
       "permission_ids": [
         "workspace:read"
       ],
       "setup_owner": "OWNER",
       "setup_requirements": [
-        "Run bundled Python 3.10+ helper locally with JSON input."
+        "Select a local project and authorize read access to the test fixture.",
+        "Resolve and invoke Python 3.11 or newer from the installed Skill; return JSON to the same Skill."
       ],
       "target_runtime": "ChatGPT Work Local/Desktop",
-      "tool_id": "screenplay-guard-p8-entry",
+      "tool_id": "cp-dependency-staleness",
       "transport": "DIRECT_ARGV"
     },
     {
       "adapter_id": "direct-local",
       "adapter_version": "2",
       "dependency_ids": [
-        "python3"
+        "local-python"
       ],
       "evidence_policy": "DEFERRED_ALLOWED",
       "execution_location": "USER_DEVICE",
-      "exposed_capability": "screenplay-guard-p8-entry",
+      "exposed_capability": "cp-dependency-staleness",
       "feasibility_state": "FEASIBLE_WITH_SETUP",
       "mechanism": "DIRECT_LOCAL",
-      "operation_id": "screenplay-guard-p8-entry",
+      "operation_id": "cp-dependency-staleness",
       "permission_ids": [
         "workspace:read"
       ],
       "setup_owner": "OWNER",
       "setup_requirements": [
-        "Run bundled Python 3.10+ helper locally with JSON input."
+        "Select a local project and authorize read access to the test fixture.",
+        "Resolve and invoke Python 3.11 or newer from the installed Skill; return JSON to the same Skill."
       ],
       "target_runtime": "Codex",
-      "tool_id": "screenplay-guard-p8-entry",
+      "tool_id": "cp-dependency-staleness",
+      "transport": "DIRECT_ARGV"
+    },
+    {
+      "adapter_id": "direct-local",
+      "adapter_version": "2",
+      "dependency_ids": [
+        "local-python"
+      ],
+      "evidence_policy": "DEFERRED_ALLOWED",
+      "execution_location": "USER_DEVICE",
+      "exposed_capability": "cp-exact-source",
+      "feasibility_state": "FEASIBLE_WITH_SETUP",
+      "mechanism": "DIRECT_LOCAL",
+      "operation_id": "cp-exact-source",
+      "permission_ids": [
+        "workspace:read"
+      ],
+      "setup_owner": "OWNER",
+      "setup_requirements": [
+        "Select a local project and authorize read access to the test fixture.",
+        "Resolve and invoke Python 3.11 or newer from the installed Skill; return JSON to the same Skill."
+      ],
+      "target_runtime": "ChatGPT Work Local/Desktop",
+      "tool_id": "cp-exact-source",
+      "transport": "DIRECT_ARGV"
+    },
+    {
+      "adapter_id": "direct-local",
+      "adapter_version": "2",
+      "dependency_ids": [
+        "local-python"
+      ],
+      "evidence_policy": "DEFERRED_ALLOWED",
+      "execution_location": "USER_DEVICE",
+      "exposed_capability": "cp-exact-source",
+      "feasibility_state": "FEASIBLE_WITH_SETUP",
+      "mechanism": "DIRECT_LOCAL",
+      "operation_id": "cp-exact-source",
+      "permission_ids": [
+        "workspace:read"
+      ],
+      "setup_owner": "OWNER",
+      "setup_requirements": [
+        "Select a local project and authorize read access to the test fixture.",
+        "Resolve and invoke Python 3.11 or newer from the installed Skill; return JSON to the same Skill."
+      ],
+      "target_runtime": "Codex",
+      "tool_id": "cp-exact-source",
+      "transport": "DIRECT_ARGV"
+    },
+    {
+      "adapter_id": "direct-local",
+      "adapter_version": "2",
+      "dependency_ids": [
+        "local-python",
+        "local-pyav"
+      ],
+      "evidence_policy": "DEFERRED_ALLOWED",
+      "execution_location": "USER_DEVICE",
+      "exposed_capability": "cp-media-evidence",
+      "feasibility_state": "FEASIBLE_WITH_SETUP",
+      "mechanism": "DIRECT_LOCAL",
+      "operation_id": "cp-media-evidence",
+      "permission_ids": [
+        "workspace:read"
+      ],
+      "setup_owner": "OWNER",
+      "setup_requirements": [
+        "Select a local project and authorize read access to the test fixture.",
+        "Resolve and invoke Python 3.11 or newer from the installed Skill; return JSON to the same Skill.",
+        "Use a Python environment with PyAV installed in its environment site-packages so that it imports with the user site disabled.",
+        "Verify the selected interpreter decodes the synthetic MP4."
+      ],
+      "target_runtime": "ChatGPT Work Local/Desktop",
+      "tool_id": "cp-media-evidence",
+      "transport": "DIRECT_ARGV"
+    },
+    {
+      "adapter_id": "direct-local",
+      "adapter_version": "2",
+      "dependency_ids": [
+        "local-python",
+        "local-pyav"
+      ],
+      "evidence_policy": "DEFERRED_ALLOWED",
+      "execution_location": "USER_DEVICE",
+      "exposed_capability": "cp-media-evidence",
+      "feasibility_state": "FEASIBLE_WITH_SETUP",
+      "mechanism": "DIRECT_LOCAL",
+      "operation_id": "cp-media-evidence",
+      "permission_ids": [
+        "workspace:read"
+      ],
+      "setup_owner": "OWNER",
+      "setup_requirements": [
+        "Select a local project and authorize read access to the test fixture.",
+        "Resolve and invoke Python 3.11 or newer from the installed Skill; return JSON to the same Skill.",
+        "Use a Python environment with PyAV installed in its environment site-packages so that it imports with the user site disabled.",
+        "Verify the selected interpreter decodes the synthetic MP4."
+      ],
+      "target_runtime": "Codex",
+      "tool_id": "cp-media-evidence",
+      "transport": "DIRECT_ARGV"
+    },
+    {
+      "adapter_id": "direct-local",
+      "adapter_version": "2",
+      "dependency_ids": [
+        "local-python"
+      ],
+      "evidence_policy": "DEFERRED_ALLOWED",
+      "execution_location": "USER_DEVICE",
+      "exposed_capability": "cp-portable-package",
+      "feasibility_state": "FEASIBLE_WITH_SETUP",
+      "mechanism": "DIRECT_LOCAL",
+      "operation_id": "cp-portable-package",
+      "permission_ids": [
+        "workspace:read"
+      ],
+      "setup_owner": "OWNER",
+      "setup_requirements": [
+        "Select a local project and authorize read access to the test fixture.",
+        "Resolve and invoke Python 3.11 or newer from the installed Skill; return JSON to the same Skill."
+      ],
+      "target_runtime": "ChatGPT Work Local/Desktop",
+      "tool_id": "cp-portable-package",
+      "transport": "DIRECT_ARGV"
+    },
+    {
+      "adapter_id": "direct-local",
+      "adapter_version": "2",
+      "dependency_ids": [
+        "local-python"
+      ],
+      "evidence_policy": "DEFERRED_ALLOWED",
+      "execution_location": "USER_DEVICE",
+      "exposed_capability": "cp-portable-package",
+      "feasibility_state": "FEASIBLE_WITH_SETUP",
+      "mechanism": "DIRECT_LOCAL",
+      "operation_id": "cp-portable-package",
+      "permission_ids": [
+        "workspace:read"
+      ],
+      "setup_owner": "OWNER",
+      "setup_requirements": [
+        "Select a local project and authorize read access to the test fixture.",
+        "Resolve and invoke Python 3.11 or newer from the installed Skill; return JSON to the same Skill."
+      ],
+      "target_runtime": "Codex",
+      "tool_id": "cp-portable-package",
+      "transport": "DIRECT_ARGV"
+    },
+    {
+      "adapter_id": "direct-local",
+      "adapter_version": "2",
+      "dependency_ids": [
+        "local-python"
+      ],
+      "evidence_policy": "DEFERRED_ALLOWED",
+      "execution_location": "USER_DEVICE",
+      "exposed_capability": "cp-stage-transition",
+      "feasibility_state": "FEASIBLE_WITH_SETUP",
+      "mechanism": "DIRECT_LOCAL",
+      "operation_id": "cp-stage-transition",
+      "permission_ids": [
+        "workspace:read"
+      ],
+      "setup_owner": "OWNER",
+      "setup_requirements": [
+        "Select a local project and authorize read access to the test fixture.",
+        "Resolve and invoke Python 3.11 or newer from the installed Skill; return JSON to the same Skill."
+      ],
+      "target_runtime": "ChatGPT Work Local/Desktop",
+      "tool_id": "cp-stage-transition",
+      "transport": "DIRECT_ARGV"
+    },
+    {
+      "adapter_id": "direct-local",
+      "adapter_version": "2",
+      "dependency_ids": [
+        "local-python"
+      ],
+      "evidence_policy": "DEFERRED_ALLOWED",
+      "execution_location": "USER_DEVICE",
+      "exposed_capability": "cp-stage-transition",
+      "feasibility_state": "FEASIBLE_WITH_SETUP",
+      "mechanism": "DIRECT_LOCAL",
+      "operation_id": "cp-stage-transition",
+      "permission_ids": [
+        "workspace:read"
+      ],
+      "setup_owner": "OWNER",
+      "setup_requirements": [
+        "Select a local project and authorize read access to the test fixture.",
+        "Resolve and invoke Python 3.11 or newer from the installed Skill; return JSON to the same Skill."
+      ],
+      "target_runtime": "Codex",
+      "tool_id": "cp-stage-transition",
+      "transport": "DIRECT_ARGV"
+    },
+    {
+      "adapter_id": "direct-local",
+      "adapter_version": "2",
+      "dependency_ids": [
+        "local-python"
+      ],
+      "evidence_policy": "DEFERRED_ALLOWED",
+      "execution_location": "USER_DEVICE",
+      "exposed_capability": "cp-target-adaptation",
+      "feasibility_state": "FEASIBLE_WITH_SETUP",
+      "mechanism": "DIRECT_LOCAL",
+      "operation_id": "cp-target-adaptation",
+      "permission_ids": [
+        "workspace:read"
+      ],
+      "setup_owner": "OWNER",
+      "setup_requirements": [
+        "Select a local project and authorize read access to the test fixture.",
+        "Resolve and invoke Python 3.11 or newer from the installed Skill; return JSON to the same Skill."
+      ],
+      "target_runtime": "ChatGPT Work Local/Desktop",
+      "tool_id": "cp-target-adaptation",
+      "transport": "DIRECT_ARGV"
+    },
+    {
+      "adapter_id": "direct-local",
+      "adapter_version": "2",
+      "dependency_ids": [
+        "local-python"
+      ],
+      "evidence_policy": "DEFERRED_ALLOWED",
+      "execution_location": "USER_DEVICE",
+      "exposed_capability": "cp-target-adaptation",
+      "feasibility_state": "FEASIBLE_WITH_SETUP",
+      "mechanism": "DIRECT_LOCAL",
+      "operation_id": "cp-target-adaptation",
+      "permission_ids": [
+        "workspace:read"
+      ],
+      "setup_owner": "OWNER",
+      "setup_requirements": [
+        "Select a local project and authorize read access to the test fixture.",
+        "Resolve and invoke Python 3.11 or newer from the installed Skill; return JSON to the same Skill."
+      ],
+      "target_runtime": "Codex",
+      "tool_id": "cp-target-adaptation",
       "transport": "DIRECT_ARGV"
     }
   ],
-  "realizations_sha256": "f526e1fbb8386bcd4cb6ea46fea15374ecdea5bdee50722e80baf4c5114da8f3",
+  "realizations_sha256": "eb868adeacb3f049e3f9c439cd10eca71fdea3950582416206a5c8c1389ec299",
   "schema": "plugin-builder-candidate-manifest-v3",
   "tool_bindings": [
     {
-      "contract_sha256": "e70dfb80227623f6856b96506e43dc2d936e71c1b6de8beed6239b929dd8a18f",
+      "contract_sha256": "456f9d514696a82e18461eaadbec4a5a4bc5db6cb6c5d8ce525508b1dd412de3",
       "dependencies": [
         {
           "absence_policy": "BLOCK",
-          "id": "python3",
+          "id": "local-python",
           "provider": "OWNER_CONFIGURED",
           "required": true,
           "runtime_targets": [
@@ -1169,55 +1559,54 @@
           "setup_owner": "OWNER",
           "sha256": null,
           "type": "EXECUTABLE",
-          "version": "3.10+"
+          "version": "3.11+"
         }
       ],
       "files": [
-        "scripts/screenplay_guard.py"
+        "tools/cp_checks.py"
       ],
       "implementation_kind": "BUNDLED_LOCAL",
       "permissions": [
         {
           "grant_source": "RUNTIME",
           "id": "workspace:read",
-          "purpose": "Read local structured script and approval evidence.",
+          "purpose": "Read only the explicitly scoped local records or media.",
           "required": true,
           "target_runtime": "ChatGPT Work Local/Desktop",
-          "verification": "Installed exact artifact invocation evidence."
+          "verification": "Observe installed Skill-to-tool call and structured result on a consented fixture."
         },
         {
           "grant_source": "RUNTIME",
           "id": "workspace:read",
-          "purpose": "Read local structured script and approval evidence.",
+          "purpose": "Read only the explicitly scoped local records or media.",
           "required": true,
           "target_runtime": "Codex",
-          "verification": "Installed exact artifact invocation evidence."
+          "verification": "Observe installed Skill-to-tool call and structured result on a consented fixture."
         }
       ],
       "requirements": [
-        "SW-REQ-06",
-        "SW-REQ-24",
-        "SW-REQ-27",
-        "SW-REQ-30",
-        "SW-REQ-31",
-        "SW-REQ-32"
+        "CP-REQ-12",
+        "CP-REQ-13",
+        "CP-REQ-14",
+        "CP-REQ-15",
+        "CP-REQ-20",
+        "CP-REQ-22"
       ],
       "runtime_targets": [
         "ChatGPT Work Local/Desktop",
         "Codex"
       ],
       "skills": [
-        "professional-screenwriting",
-        "director-orchestrator-state"
+        "character-performance-direction"
       ],
-      "tool_id": "screenplay-guard-p7"
+      "tool_id": "cp-action-authorization"
     },
     {
-      "contract_sha256": "f9e7c8adf85b87c10aa7d0617d43225662da91e6a5265a5d400345068fe8d336",
+      "contract_sha256": "eae4f13314b94090e4f48ba6384690cfe758a47390d6a6fbb73081a289f1dd45",
       "dependencies": [
         {
           "absence_policy": "BLOCK",
-          "id": "python3",
+          "id": "local-python",
           "provider": "OWNER_CONFIGURED",
           "required": true,
           "runtime_targets": [
@@ -1227,55 +1616,52 @@
           "setup_owner": "OWNER",
           "sha256": null,
           "type": "EXECUTABLE",
-          "version": "3.10+"
+          "version": "3.11+"
         }
       ],
       "files": [
-        "scripts/screenplay_guard.py"
+        "tools/cp_checks.py"
       ],
       "implementation_kind": "BUNDLED_LOCAL",
       "permissions": [
         {
           "grant_source": "RUNTIME",
           "id": "workspace:read",
-          "purpose": "Read local structured script and approval evidence.",
+          "purpose": "Read only the explicitly scoped local records or media.",
           "required": true,
           "target_runtime": "ChatGPT Work Local/Desktop",
-          "verification": "Installed exact artifact invocation evidence."
+          "verification": "Observe installed Skill-to-tool call and structured result on a consented fixture."
         },
         {
           "grant_source": "RUNTIME",
           "id": "workspace:read",
-          "purpose": "Read local structured script and approval evidence.",
+          "purpose": "Read only the explicitly scoped local records or media.",
           "required": true,
           "target_runtime": "Codex",
-          "verification": "Installed exact artifact invocation evidence."
+          "verification": "Observe installed Skill-to-tool call and structured result on a consented fixture."
         }
       ],
       "requirements": [
-        "SW-REQ-06",
-        "SW-REQ-24",
-        "SW-REQ-27",
-        "SW-REQ-30",
-        "SW-REQ-31",
-        "SW-REQ-32"
+        "CP-REQ-03",
+        "CP-REQ-04",
+        "CP-REQ-05",
+        "CP-REQ-22"
       ],
       "runtime_targets": [
         "ChatGPT Work Local/Desktop",
         "Codex"
       ],
       "skills": [
-        "professional-screenwriting",
-        "director-orchestrator-state"
+        "character-performance-direction"
       ],
-      "tool_id": "screenplay-guard-p8-draft"
+      "tool_id": "cp-character-basis"
     },
     {
-      "contract_sha256": "e7f510674d9c454087178e423df3bbce0a1e8302a80d6878e2d376ac844f8780",
+      "contract_sha256": "357fa6d9c386eb7ac16dc89155b01b98cb081bd3adf4122416597b5d2617c8ef",
       "dependencies": [
         {
           "absence_policy": "BLOCK",
-          "id": "python3",
+          "id": "local-python",
           "provider": "OWNER_CONFIGURED",
           "required": true,
           "runtime_targets": [
@@ -1285,64 +1671,354 @@
           "setup_owner": "OWNER",
           "sha256": null,
           "type": "EXECUTABLE",
-          "version": "3.10+"
+          "version": "3.11+"
         }
       ],
       "files": [
-        "scripts/screenplay_guard.py"
+        "tools/cp_checks.py"
       ],
       "implementation_kind": "BUNDLED_LOCAL",
       "permissions": [
         {
           "grant_source": "RUNTIME",
           "id": "workspace:read",
-          "purpose": "Read local structured script and approval evidence.",
+          "purpose": "Read only the explicitly scoped local records or media.",
           "required": true,
           "target_runtime": "ChatGPT Work Local/Desktop",
-          "verification": "Installed exact artifact invocation evidence."
+          "verification": "Observe installed Skill-to-tool call and structured result on a consented fixture."
         },
         {
           "grant_source": "RUNTIME",
           "id": "workspace:read",
-          "purpose": "Read local structured script and approval evidence.",
+          "purpose": "Read only the explicitly scoped local records or media.",
           "required": true,
           "target_runtime": "Codex",
-          "verification": "Installed exact artifact invocation evidence."
+          "verification": "Observe installed Skill-to-tool call and structured result on a consented fixture."
         }
       ],
       "requirements": [
-        "SW-REQ-06",
-        "SW-REQ-24",
-        "SW-REQ-27",
-        "SW-REQ-30",
-        "SW-REQ-31",
-        "SW-REQ-32"
+        "CP-REQ-09",
+        "CP-REQ-19",
+        "CP-REQ-20",
+        "CP-REQ-23"
       ],
       "runtime_targets": [
         "ChatGPT Work Local/Desktop",
         "Codex"
       ],
       "skills": [
-        "professional-screenwriting",
-        "director-orchestrator-state"
+        "character-performance-direction"
       ],
-      "tool_id": "screenplay-guard-p8-entry"
+      "tool_id": "cp-dependency-staleness"
+    },
+    {
+      "contract_sha256": "c8828e4434abd181cda78927b14ada49ff8042718a99bc1227150ee05b6c6b9a",
+      "dependencies": [
+        {
+          "absence_policy": "BLOCK",
+          "id": "local-python",
+          "provider": "OWNER_CONFIGURED",
+          "required": true,
+          "runtime_targets": [
+            "ChatGPT Work Local/Desktop",
+            "Codex"
+          ],
+          "setup_owner": "OWNER",
+          "sha256": null,
+          "type": "EXECUTABLE",
+          "version": "3.11+"
+        }
+      ],
+      "files": [
+        "tools/cp_checks.py"
+      ],
+      "implementation_kind": "BUNDLED_LOCAL",
+      "permissions": [
+        {
+          "grant_source": "RUNTIME",
+          "id": "workspace:read",
+          "purpose": "Read only the explicitly scoped local records or media.",
+          "required": true,
+          "target_runtime": "ChatGPT Work Local/Desktop",
+          "verification": "Observe installed Skill-to-tool call and structured result on a consented fixture."
+        },
+        {
+          "grant_source": "RUNTIME",
+          "id": "workspace:read",
+          "purpose": "Read only the explicitly scoped local records or media.",
+          "required": true,
+          "target_runtime": "Codex",
+          "verification": "Observe installed Skill-to-tool call and structured result on a consented fixture."
+        }
+      ],
+      "requirements": [
+        "CP-REQ-02",
+        "CP-REQ-06",
+        "CP-REQ-07"
+      ],
+      "runtime_targets": [
+        "ChatGPT Work Local/Desktop",
+        "Codex"
+      ],
+      "skills": [
+        "character-performance-direction"
+      ],
+      "tool_id": "cp-exact-source"
+    },
+    {
+      "contract_sha256": "fe62f3ec5364c58797f60458c49c715b100f56bc8527f86d54ae1cf5581c3bea",
+      "dependencies": [
+        {
+          "absence_policy": "BLOCK",
+          "id": "local-python",
+          "provider": "OWNER_CONFIGURED",
+          "required": true,
+          "runtime_targets": [
+            "ChatGPT Work Local/Desktop",
+            "Codex"
+          ],
+          "setup_owner": "OWNER",
+          "sha256": null,
+          "type": "EXECUTABLE",
+          "version": "3.11+"
+        },
+        {
+          "absence_policy": "BLOCK",
+          "id": "local-pyav",
+          "provider": "OWNER_CONFIGURED",
+          "required": true,
+          "runtime_targets": [
+            "ChatGPT Work Local/Desktop",
+            "Codex"
+          ],
+          "setup_owner": "OWNER",
+          "sha256": null,
+          "type": "PYTHON_PACKAGE",
+          "version": "18.1.1"
+        }
+      ],
+      "files": [
+        "tools/cp_checks.py",
+        "assets/verification/e5-silent-test.mp4"
+      ],
+      "implementation_kind": "BUNDLED_LOCAL",
+      "permissions": [
+        {
+          "grant_source": "RUNTIME",
+          "id": "workspace:read",
+          "purpose": "Read only the explicitly scoped local records or media.",
+          "required": true,
+          "target_runtime": "ChatGPT Work Local/Desktop",
+          "verification": "Observe installed Skill-to-tool call and structured result on a consented fixture."
+        },
+        {
+          "grant_source": "RUNTIME",
+          "id": "workspace:read",
+          "purpose": "Read only the explicitly scoped local records or media.",
+          "required": true,
+          "target_runtime": "Codex",
+          "verification": "Observe installed Skill-to-tool call and structured result on a consented fixture."
+        }
+      ],
+      "requirements": [
+        "CP-REQ-14",
+        "CP-REQ-16",
+        "CP-REQ-17",
+        "CP-REQ-18"
+      ],
+      "runtime_targets": [
+        "ChatGPT Work Local/Desktop",
+        "Codex"
+      ],
+      "skills": [
+        "character-performance-direction"
+      ],
+      "tool_id": "cp-media-evidence"
+    },
+    {
+      "contract_sha256": "f175cf3854e5df403a608706aea5bc6d6d827b1ab6a30508d0ff3376a55bdf4a",
+      "dependencies": [
+        {
+          "absence_policy": "BLOCK",
+          "id": "local-python",
+          "provider": "OWNER_CONFIGURED",
+          "required": true,
+          "runtime_targets": [
+            "ChatGPT Work Local/Desktop",
+            "Codex"
+          ],
+          "setup_owner": "OWNER",
+          "sha256": null,
+          "type": "EXECUTABLE",
+          "version": "3.11+"
+        }
+      ],
+      "files": [
+        "tools/cp_checks.py"
+      ],
+      "implementation_kind": "BUNDLED_LOCAL",
+      "permissions": [
+        {
+          "grant_source": "RUNTIME",
+          "id": "workspace:read",
+          "purpose": "Read only the explicitly scoped local records or media.",
+          "required": true,
+          "target_runtime": "ChatGPT Work Local/Desktop",
+          "verification": "Observe installed Skill-to-tool call and structured result on a consented fixture."
+        },
+        {
+          "grant_source": "RUNTIME",
+          "id": "workspace:read",
+          "purpose": "Read only the explicitly scoped local records or media.",
+          "required": true,
+          "target_runtime": "Codex",
+          "verification": "Observe installed Skill-to-tool call and structured result on a consented fixture."
+        }
+      ],
+      "requirements": [
+        "CP-REQ-09",
+        "CP-REQ-15",
+        "CP-REQ-23",
+        "CP-REQ-24"
+      ],
+      "runtime_targets": [
+        "ChatGPT Work Local/Desktop",
+        "Codex"
+      ],
+      "skills": [
+        "character-performance-direction"
+      ],
+      "tool_id": "cp-portable-package"
+    },
+    {
+      "contract_sha256": "c432b658d797e37e9799873aa456792b3a7d87d43afb98d27350a530424f6914",
+      "dependencies": [
+        {
+          "absence_policy": "BLOCK",
+          "id": "local-python",
+          "provider": "OWNER_CONFIGURED",
+          "required": true,
+          "runtime_targets": [
+            "ChatGPT Work Local/Desktop",
+            "Codex"
+          ],
+          "setup_owner": "OWNER",
+          "sha256": null,
+          "type": "EXECUTABLE",
+          "version": "3.11+"
+        }
+      ],
+      "files": [
+        "tools/cp_checks.py"
+      ],
+      "implementation_kind": "BUNDLED_LOCAL",
+      "permissions": [
+        {
+          "grant_source": "RUNTIME",
+          "id": "workspace:read",
+          "purpose": "Read only the explicitly scoped local records or media.",
+          "required": true,
+          "target_runtime": "ChatGPT Work Local/Desktop",
+          "verification": "Observe installed Skill-to-tool call and structured result on a consented fixture."
+        },
+        {
+          "grant_source": "RUNTIME",
+          "id": "workspace:read",
+          "purpose": "Read only the explicitly scoped local records or media.",
+          "required": true,
+          "target_runtime": "Codex",
+          "verification": "Observe installed Skill-to-tool call and structured result on a consented fixture."
+        }
+      ],
+      "requirements": [
+        "CP-REQ-01",
+        "CP-REQ-05",
+        "CP-REQ-08",
+        "CP-REQ-12",
+        "CP-REQ-13",
+        "CP-REQ-18",
+        "CP-REQ-20",
+        "CP-REQ-21",
+        "CP-REQ-23"
+      ],
+      "runtime_targets": [
+        "ChatGPT Work Local/Desktop",
+        "Codex"
+      ],
+      "skills": [
+        "character-performance-direction"
+      ],
+      "tool_id": "cp-stage-transition"
+    },
+    {
+      "contract_sha256": "05dd242c8d7052ae4e9b08db2518ddbcf5354ce95259c1e7fc9bc883f3e8e23b",
+      "dependencies": [
+        {
+          "absence_policy": "BLOCK",
+          "id": "local-python",
+          "provider": "OWNER_CONFIGURED",
+          "required": true,
+          "runtime_targets": [
+            "ChatGPT Work Local/Desktop",
+            "Codex"
+          ],
+          "setup_owner": "OWNER",
+          "sha256": null,
+          "type": "EXECUTABLE",
+          "version": "3.11+"
+        }
+      ],
+      "files": [
+        "tools/cp_checks.py"
+      ],
+      "implementation_kind": "BUNDLED_LOCAL",
+      "permissions": [
+        {
+          "grant_source": "RUNTIME",
+          "id": "workspace:read",
+          "purpose": "Read only the explicitly scoped local records or media.",
+          "required": true,
+          "target_runtime": "ChatGPT Work Local/Desktop",
+          "verification": "Observe installed Skill-to-tool call and structured result on a consented fixture."
+        },
+        {
+          "grant_source": "RUNTIME",
+          "id": "workspace:read",
+          "purpose": "Read only the explicitly scoped local records or media.",
+          "required": true,
+          "target_runtime": "Codex",
+          "verification": "Observe installed Skill-to-tool call and structured result on a consented fixture."
+        }
+      ],
+      "requirements": [
+        "CP-REQ-10",
+        "CP-REQ-11",
+        "CP-REQ-15"
+      ],
+      "runtime_targets": [
+        "ChatGPT Work Local/Desktop",
+        "Codex"
+      ],
+      "skills": [
+        "character-performance-direction"
+      ],
+      "tool_id": "cp-target-adaptation"
     }
   ],
   "tool_contracts": [
     {
       "adapter": null,
       "capability_ids": [
-        "screenplay-contract-p7"
+        "cp-do07"
       ],
       "configuration": {
         "authentication": "NOT_REQUIRED",
-        "setup": "LOCAL_PYTHON"
+        "setup": "OWNER"
       },
       "dependencies": [
         {
           "absence_policy": "BLOCK",
-          "id": "python3",
+          "id": "local-python",
           "provider": "OWNER_CONFIGURED",
           "required": true,
           "runtime_targets": [
@@ -1352,14 +2028,14 @@
           "setup_owner": "OWNER",
           "sha256": null,
           "type": "EXECUTABLE",
-          "version": "3.10+"
+          "version": "3.11+"
         }
       ],
       "execution": {
         "argv": [
           "{python}",
-          "scripts/screenplay_guard.py",
-          "p7-check"
+          "tools/cp_checks.py",
+          "action-authorization"
         ],
         "clean_environment": true,
         "timeout_seconds": 30
@@ -1367,82 +2043,278 @@
       "fallback": {
         "alternative_operation_id": null,
         "degraded_requirement_ids": [
-          "SW-REQ-06",
-          "SW-REQ-24",
-          "SW-REQ-27",
-          "SW-REQ-30",
-          "SW-REQ-31",
-          "SW-REQ-32"
+          "CP-REQ-12",
+          "CP-REQ-13",
+          "CP-REQ-14",
+          "CP-REQ-15",
+          "CP-REQ-20",
+          "CP-REQ-22"
         ],
         "policy": "BLOCK",
         "preserved_requirement_ids": [],
         "trigger_conditions": [
-          "Python or installed direct execution unavailable."
+          "Required deterministic evidence is unavailable."
         ]
       },
       "files": [
-        "scripts/screenplay_guard.py"
+        "tools/cp_checks.py"
       ],
       "fixtures": {
         "input": {
-          "previous_stage": "PF",
-          "route": "PROFESSIONAL",
-          "stage": "P8"
+          "action": {
+            "ceiling_minor": 0,
+            "count": 1,
+            "currency": "USD",
+            "id": "a1",
+            "quoted_minor": 0,
+            "retry": false,
+            "revision": "r1",
+            "target": "test",
+            "upload_ids": []
+          },
+          "actual_spend_minor": null,
+          "approval": {
+            "ceiling_minor": 0,
+            "count": 1,
+            "currency": "USD",
+            "id": "a1",
+            "quoted_minor": 0,
+            "retry": false,
+            "revision": "r1",
+            "target": "test",
+            "upload_ids": []
+          },
+          "blocked_assets": [],
+          "prior_job_id": null,
+          "prior_job_state": "NONE"
         },
         "output": {
-          "self_test": "PASS"
+          "details": {
+            "action_id": "a1",
+            "actual_spend_minor": null
+          },
+          "issues": [],
+          "operation": "action-authorization",
+          "status": "PASS"
         }
       },
-      "id": "screenplay-guard-p7",
+      "id": "cp-action-authorization",
       "implementation_kind": "BUNDLED_LOCAL",
       "input_schema": {
+        "additionalProperties": false,
+        "description": "Action scope, approvals, spend bound and previous job evidence",
         "properties": {
-          "approval": {
+          "action": {
+            "additionalProperties": false,
+            "properties": {
+              "ceiling_minor": {
+                "type": "integer"
+              },
+              "count": {
+                "type": "integer"
+              },
+              "currency": {
+                "type": "string"
+              },
+              "id": {
+                "type": "string"
+              },
+              "quoted_minor": {
+                "type": "integer"
+              },
+              "retry": {
+                "type": "boolean"
+              },
+              "revision": {
+                "type": "string"
+              },
+              "target": {
+                "type": "string"
+              },
+              "upload_ids": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "id",
+              "revision",
+              "target",
+              "upload_ids",
+              "quoted_minor",
+              "ceiling_minor",
+              "currency",
+              "count",
+              "retry"
+            ],
             "type": "object"
           },
-          "mapping": {
+          "actual_spend_minor": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "approval": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "ceiling_minor": {
+                    "type": "integer"
+                  },
+                  "count": {
+                    "type": "integer"
+                  },
+                  "currency": {
+                    "type": "string"
+                  },
+                  "id": {
+                    "type": "string"
+                  },
+                  "quoted_minor": {
+                    "type": "integer"
+                  },
+                  "retry": {
+                    "type": "boolean"
+                  },
+                  "revision": {
+                    "type": "string"
+                  },
+                  "target": {
+                    "type": "string"
+                  },
+                  "upload_ids": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "id",
+                  "revision",
+                  "target",
+                  "upload_ids",
+                  "quoted_minor",
+                  "ceiling_minor",
+                  "currency",
+                  "count",
+                  "retry"
+                ],
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "blocked_assets": {
+            "items": {
+              "type": "string"
+            },
             "type": "array"
           },
-          "route": {
-            "type": "string"
+          "prior_job_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
-          "screenplay": {
-            "type": "object"
+          "prior_job_state": {
+            "type": "string"
           }
         },
         "required": [
-          "route"
+          "action",
+          "approval",
+          "blocked_assets",
+          "prior_job_state",
+          "prior_job_id",
+          "actual_spend_minor"
         ],
         "type": "object"
       },
       "mcp": null,
       "operation": {
         "capability_ids": [
-          "screenplay-contract-p7"
+          "cp-do07"
         ],
-        "id": "screenplay-guard-p7",
+        "id": "cp-action-authorization",
         "idempotent": true,
-        "input_schema_sha256": "61351a671b7d467b173e41004feda09baca49aff689c83d9fe9c609cf8969219",
-        "output_schema_sha256": "77afdfb069e23a3b1ae8fdbf1c05149062a3dd339c8bbb0b0ed048444d9cf0f7",
+        "input_schema_sha256": "d3b91ab2eb3f89c4c9005b44dad51034ae7ab934f7e5b579f420b73ff6942b1b",
+        "output_schema_sha256": "69c7b9254777fac42c273f38b0ac035890c2166fec1d3da7bed8293a25dbb4fe",
         "protocol": "JSON_STDIN_STDOUT",
-        "side_effect_class": "NONE"
+        "side_effect_class": "READ_ONLY"
       },
       "output_schema": {
+        "additionalProperties": false,
+        "description": "Authorization and recovery preconditions",
         "properties": {
+          "details": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "action_id": {
+                    "type": "string"
+                  },
+                  "actual_spend_minor": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "action_id",
+                  "actual_spend_minor"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {},
+                "required": [],
+                "type": "object"
+              }
+            ]
+          },
           "issues": {
+            "items": {
+              "type": "string"
+            },
             "type": "array"
           },
           "operation": {
-            "type": "string"
+            "const": "action-authorization"
           },
           "status": {
-            "type": "string"
+            "enum": [
+              "PASS",
+              "HOLD"
+            ]
           }
         },
         "required": [
           "operation",
           "status",
-          "issues"
+          "issues",
+          "details"
         ],
         "type": "object"
       },
@@ -1450,18 +2322,18 @@
         {
           "grant_source": "RUNTIME",
           "id": "workspace:read",
-          "purpose": "Read local structured script and approval evidence.",
+          "purpose": "Read only the explicitly scoped local records or media.",
           "required": true,
           "target_runtime": "ChatGPT Work Local/Desktop",
-          "verification": "Installed exact artifact invocation evidence."
+          "verification": "Observe installed Skill-to-tool call and structured result on a consented fixture."
         },
         {
           "grant_source": "RUNTIME",
           "id": "workspace:read",
-          "purpose": "Read local structured script and approval evidence.",
+          "purpose": "Read only the explicitly scoped local records or media.",
           "required": true,
           "target_runtime": "Codex",
-          "verification": "Installed exact artifact invocation evidence."
+          "verification": "Observe installed Skill-to-tool call and structured result on a consented fixture."
         }
       ],
       "realizations": [
@@ -1469,20 +2341,21 @@
           "adapter_id": "direct-local",
           "adapter_version": "2",
           "dependency_ids": [
-            "python3"
+            "local-python"
           ],
           "evidence_policy": "DEFERRED_ALLOWED",
           "execution_location": "USER_DEVICE",
-          "exposed_capability": "screenplay-guard-p7",
+          "exposed_capability": "cp-action-authorization",
           "feasibility_state": "FEASIBLE_WITH_SETUP",
           "mechanism": "DIRECT_LOCAL",
-          "operation_id": "screenplay-guard-p7",
+          "operation_id": "cp-action-authorization",
           "permission_ids": [
             "workspace:read"
           ],
           "setup_owner": "OWNER",
           "setup_requirements": [
-            "Run bundled Python 3.10+ helper locally with JSON input."
+            "Select a local project and authorize read access to the test fixture.",
+            "Resolve and invoke Python 3.11 or newer from the installed Skill; return JSON to the same Skill."
           ],
           "target_runtime": "ChatGPT Work Local/Desktop",
           "transport": "DIRECT_ARGV"
@@ -1491,37 +2364,38 @@
           "adapter_id": "direct-local",
           "adapter_version": "2",
           "dependency_ids": [
-            "python3"
+            "local-python"
           ],
           "evidence_policy": "DEFERRED_ALLOWED",
           "execution_location": "USER_DEVICE",
-          "exposed_capability": "screenplay-guard-p7",
+          "exposed_capability": "cp-action-authorization",
           "feasibility_state": "FEASIBLE_WITH_SETUP",
           "mechanism": "DIRECT_LOCAL",
-          "operation_id": "screenplay-guard-p7",
+          "operation_id": "cp-action-authorization",
           "permission_ids": [
             "workspace:read"
           ],
           "setup_owner": "OWNER",
           "setup_requirements": [
-            "Run bundled Python 3.10+ helper locally with JSON input."
+            "Select a local project and authorize read access to the test fixture.",
+            "Resolve and invoke Python 3.11 or newer from the installed Skill; return JSON to the same Skill."
           ],
           "target_runtime": "Codex",
           "transport": "DIRECT_ARGV"
         }
       ],
       "redistribution": {
-        "evidence": "Owner-approved W1 implementation; original generated local script",
+        "evidence": "DEC-E5 private update scope for the approved character-performance delta.",
         "state": "APPROVED"
       },
       "required": true,
       "requirement_ids": [
-        "SW-REQ-06",
-        "SW-REQ-24",
-        "SW-REQ-27",
-        "SW-REQ-30",
-        "SW-REQ-31",
-        "SW-REQ-32"
+        "CP-REQ-12",
+        "CP-REQ-13",
+        "CP-REQ-14",
+        "CP-REQ-15",
+        "CP-REQ-20",
+        "CP-REQ-22"
       ],
       "runtime_capability": null,
       "runtime_targets": [
@@ -1531,14 +2405,13 @@
       "schema": "plugin-builder-application-tool-v2",
       "side_effects": [],
       "skill_bindings": [
-        "professional-screenwriting",
-        "director-orchestrator-state"
+        "character-performance-direction"
       ],
       "verification": {
         "argv": [
           "{python}",
-          "scripts/screenplay_guard.py",
-          "self-test"
+          "tools/cp_checks.py",
+          "action-authorization"
         ],
         "kind": "PYTHON_ARGV",
         "network": false
@@ -1547,16 +2420,16 @@
     {
       "adapter": null,
       "capability_ids": [
-        "screenplay-contract-p8-draft"
+        "cp-do02"
       ],
       "configuration": {
         "authentication": "NOT_REQUIRED",
-        "setup": "LOCAL_PYTHON"
+        "setup": "OWNER"
       },
       "dependencies": [
         {
           "absence_policy": "BLOCK",
-          "id": "python3",
+          "id": "local-python",
           "provider": "OWNER_CONFIGURED",
           "required": true,
           "runtime_targets": [
@@ -1566,14 +2439,14 @@
           "setup_owner": "OWNER",
           "sha256": null,
           "type": "EXECUTABLE",
-          "version": "3.10+"
+          "version": "3.11+"
         }
       ],
       "execution": {
         "argv": [
           "{python}",
-          "scripts/screenplay_guard.py",
-          "p8-draft-check"
+          "tools/cp_checks.py",
+          "character-basis"
         ],
         "clean_environment": true,
         "timeout_seconds": 30
@@ -1581,82 +2454,216 @@
       "fallback": {
         "alternative_operation_id": null,
         "degraded_requirement_ids": [
-          "SW-REQ-06",
-          "SW-REQ-24",
-          "SW-REQ-27",
-          "SW-REQ-30",
-          "SW-REQ-31",
-          "SW-REQ-32"
+          "CP-REQ-03",
+          "CP-REQ-04",
+          "CP-REQ-05",
+          "CP-REQ-22"
         ],
         "policy": "BLOCK",
         "preserved_requirement_ids": [],
         "trigger_conditions": [
-          "Python or installed direct execution unavailable."
+          "Required deterministic evidence is unavailable."
         ]
       },
       "files": [
-        "scripts/screenplay_guard.py"
+        "tools/cp_checks.py"
       ],
       "fixtures": {
         "input": {
-          "previous_stage": "PF",
-          "route": "PROFESSIONAL",
-          "stage": "P8"
+          "allowed_purposes": [
+            "design"
+          ],
+          "approval": {
+            "asset_id": null,
+            "basis": "text",
+            "profile_id": "p1",
+            "revision": "r1"
+          },
+          "asset_available": false,
+          "asset_id": null,
+          "basis": "text",
+          "profile_id": "p1",
+          "purpose": "design",
+          "revision": "r1",
+          "source": "fictional",
+          "source_evidence": null
         },
         "output": {
-          "self_test": "PASS"
+          "details": {
+            "basis": "text",
+            "profile_id": "p1"
+          },
+          "issues": [],
+          "operation": "character-basis",
+          "status": "PASS"
         }
       },
-      "id": "screenplay-guard-p8-draft",
+      "id": "cp-character-basis",
       "implementation_kind": "BUNDLED_LOCAL",
       "input_schema": {
+        "additionalProperties": false,
+        "description": "Character Profile, scoped rights and actual asset record",
         "properties": {
-          "approval": {
-            "type": "object"
-          },
-          "mapping": {
+          "allowed_purposes": {
+            "items": {
+              "type": "string"
+            },
             "type": "array"
           },
-          "route": {
+          "approval": {
+            "additionalProperties": false,
+            "properties": {
+              "asset_id": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "basis": {
+                "type": "string"
+              },
+              "profile_id": {
+                "type": "string"
+              },
+              "revision": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "profile_id",
+              "revision",
+              "basis",
+              "asset_id"
+            ],
+            "type": "object"
+          },
+          "asset_available": {
+            "type": "boolean"
+          },
+          "asset_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "basis": {
+            "enum": [
+              "text",
+              "image"
+            ]
+          },
+          "profile_id": {
             "type": "string"
           },
-          "screenplay": {
-            "type": "object"
+          "purpose": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "string"
+          },
+          "source": {
+            "enum": [
+              "fictional",
+              "authorized_photo",
+              "existing_approved"
+            ]
+          },
+          "source_evidence": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": [
-          "route"
+          "profile_id",
+          "revision",
+          "basis",
+          "asset_id",
+          "source",
+          "source_evidence",
+          "asset_available",
+          "approval",
+          "purpose",
+          "allowed_purposes"
         ],
         "type": "object"
       },
       "mcp": null,
       "operation": {
         "capability_ids": [
-          "screenplay-contract-p8-draft"
+          "cp-do02"
         ],
-        "id": "screenplay-guard-p8-draft",
+        "id": "cp-character-basis",
         "idempotent": true,
-        "input_schema_sha256": "61351a671b7d467b173e41004feda09baca49aff689c83d9fe9c609cf8969219",
-        "output_schema_sha256": "77afdfb069e23a3b1ae8fdbf1c05149062a3dd339c8bbb0b0ed048444d9cf0f7",
+        "input_schema_sha256": "7a91c5b23877d25d8c8273e421bf4de3269dbb4d1c1b34f285d92a3bf11c4af8",
+        "output_schema_sha256": "d6a425b2e1d661d7290ffb7b88181fb21fcd51f7f59b76962d500ad67ab02458",
         "protocol": "JSON_STDIN_STDOUT",
-        "side_effect_class": "NONE"
+        "side_effect_class": "READ_ONLY"
       },
       "output_schema": {
+        "additionalProperties": false,
+        "description": "Source, asset and visual-basis consistency",
         "properties": {
+          "details": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "basis": {
+                    "type": "string"
+                  },
+                  "profile_id": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "profile_id",
+                  "basis"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {},
+                "required": [],
+                "type": "object"
+              }
+            ]
+          },
           "issues": {
+            "items": {
+              "type": "string"
+            },
             "type": "array"
           },
           "operation": {
-            "type": "string"
+            "const": "character-basis"
           },
           "status": {
-            "type": "string"
+            "enum": [
+              "PASS",
+              "HOLD"
+            ]
           }
         },
         "required": [
           "operation",
           "status",
-          "issues"
+          "issues",
+          "details"
         ],
         "type": "object"
       },
@@ -1664,18 +2671,18 @@
         {
           "grant_source": "RUNTIME",
           "id": "workspace:read",
-          "purpose": "Read local structured script and approval evidence.",
+          "purpose": "Read only the explicitly scoped local records or media.",
           "required": true,
           "target_runtime": "ChatGPT Work Local/Desktop",
-          "verification": "Installed exact artifact invocation evidence."
+          "verification": "Observe installed Skill-to-tool call and structured result on a consented fixture."
         },
         {
           "grant_source": "RUNTIME",
           "id": "workspace:read",
-          "purpose": "Read local structured script and approval evidence.",
+          "purpose": "Read only the explicitly scoped local records or media.",
           "required": true,
           "target_runtime": "Codex",
-          "verification": "Installed exact artifact invocation evidence."
+          "verification": "Observe installed Skill-to-tool call and structured result on a consented fixture."
         }
       ],
       "realizations": [
@@ -1683,20 +2690,21 @@
           "adapter_id": "direct-local",
           "adapter_version": "2",
           "dependency_ids": [
-            "python3"
+            "local-python"
           ],
           "evidence_policy": "DEFERRED_ALLOWED",
           "execution_location": "USER_DEVICE",
-          "exposed_capability": "screenplay-guard-p8-draft",
+          "exposed_capability": "cp-character-basis",
           "feasibility_state": "FEASIBLE_WITH_SETUP",
           "mechanism": "DIRECT_LOCAL",
-          "operation_id": "screenplay-guard-p8-draft",
+          "operation_id": "cp-character-basis",
           "permission_ids": [
             "workspace:read"
           ],
           "setup_owner": "OWNER",
           "setup_requirements": [
-            "Run bundled Python 3.10+ helper locally with JSON input."
+            "Select a local project and authorize read access to the test fixture.",
+            "Resolve and invoke Python 3.11 or newer from the installed Skill; return JSON to the same Skill."
           ],
           "target_runtime": "ChatGPT Work Local/Desktop",
           "transport": "DIRECT_ARGV"
@@ -1705,37 +2713,36 @@
           "adapter_id": "direct-local",
           "adapter_version": "2",
           "dependency_ids": [
-            "python3"
+            "local-python"
           ],
           "evidence_policy": "DEFERRED_ALLOWED",
           "execution_location": "USER_DEVICE",
-          "exposed_capability": "screenplay-guard-p8-draft",
+          "exposed_capability": "cp-character-basis",
           "feasibility_state": "FEASIBLE_WITH_SETUP",
           "mechanism": "DIRECT_LOCAL",
-          "operation_id": "screenplay-guard-p8-draft",
+          "operation_id": "cp-character-basis",
           "permission_ids": [
             "workspace:read"
           ],
           "setup_owner": "OWNER",
           "setup_requirements": [
-            "Run bundled Python 3.10+ helper locally with JSON input."
+            "Select a local project and authorize read access to the test fixture.",
+            "Resolve and invoke Python 3.11 or newer from the installed Skill; return JSON to the same Skill."
           ],
           "target_runtime": "Codex",
           "transport": "DIRECT_ARGV"
         }
       ],
       "redistribution": {
-        "evidence": "Owner-approved W1 implementation; original generated local script",
+        "evidence": "DEC-E5 private update scope for the approved character-performance delta.",
         "state": "APPROVED"
       },
       "required": true,
       "requirement_ids": [
-        "SW-REQ-06",
-        "SW-REQ-24",
-        "SW-REQ-27",
-        "SW-REQ-30",
-        "SW-REQ-31",
-        "SW-REQ-32"
+        "CP-REQ-03",
+        "CP-REQ-04",
+        "CP-REQ-05",
+        "CP-REQ-22"
       ],
       "runtime_capability": null,
       "runtime_targets": [
@@ -1745,14 +2752,13 @@
       "schema": "plugin-builder-application-tool-v2",
       "side_effects": [],
       "skill_bindings": [
-        "professional-screenwriting",
-        "director-orchestrator-state"
+        "character-performance-direction"
       ],
       "verification": {
         "argv": [
           "{python}",
-          "scripts/screenplay_guard.py",
-          "self-test"
+          "tools/cp_checks.py",
+          "character-basis"
         ],
         "kind": "PYTHON_ARGV",
         "network": false
@@ -1761,16 +2767,16 @@
     {
       "adapter": null,
       "capability_ids": [
-        "screenplay-contract-p8-entry"
+        "cp-do04"
       ],
       "configuration": {
         "authentication": "NOT_REQUIRED",
-        "setup": "LOCAL_PYTHON"
+        "setup": "OWNER"
       },
       "dependencies": [
         {
           "absence_policy": "BLOCK",
-          "id": "python3",
+          "id": "local-python",
           "provider": "OWNER_CONFIGURED",
           "required": true,
           "runtime_targets": [
@@ -1780,14 +2786,14 @@
           "setup_owner": "OWNER",
           "sha256": null,
           "type": "EXECUTABLE",
-          "version": "3.10+"
+          "version": "3.11+"
         }
       ],
       "execution": {
         "argv": [
           "{python}",
-          "scripts/screenplay_guard.py",
-          "p8-entry-check"
+          "tools/cp_checks.py",
+          "dependency-staleness"
         ],
         "clean_environment": true,
         "timeout_seconds": 30
@@ -1795,82 +2801,166 @@
       "fallback": {
         "alternative_operation_id": null,
         "degraded_requirement_ids": [
-          "SW-REQ-06",
-          "SW-REQ-24",
-          "SW-REQ-27",
-          "SW-REQ-30",
-          "SW-REQ-31",
-          "SW-REQ-32"
+          "CP-REQ-09",
+          "CP-REQ-19",
+          "CP-REQ-20",
+          "CP-REQ-23"
         ],
         "policy": "BLOCK",
         "preserved_requirement_ids": [],
         "trigger_conditions": [
-          "Python or installed direct execution unavailable."
+          "Required deterministic evidence is unavailable."
         ]
       },
       "files": [
-        "scripts/screenplay_guard.py"
+        "tools/cp_checks.py"
       ],
       "fixtures": {
         "input": {
-          "previous_stage": "PF",
-          "route": "PROFESSIONAL",
-          "stage": "P8"
+          "current": {
+            "character": "c1",
+            "script": "s2"
+          },
+          "derived": {
+            "cue": {
+              "dependencies": {
+                "script": "s1"
+              },
+              "revision": "q1"
+            },
+            "export": {
+              "dependencies": {
+                "cue": "q1"
+              },
+              "revision": "e1"
+            },
+            "profile": {
+              "dependencies": {
+                "character": "c1"
+              },
+              "revision": "p1"
+            }
+          }
         },
         "output": {
-          "self_test": "PASS"
+          "details": {
+            "states": {
+              "cue": "STALE",
+              "export": "STALE",
+              "profile": "CURRENT"
+            }
+          },
+          "issues": [],
+          "operation": "dependency-staleness",
+          "status": "PASS"
         }
       },
-      "id": "screenplay-guard-p8-entry",
+      "id": "cp-dependency-staleness",
       "implementation_kind": "BUNDLED_LOCAL",
       "input_schema": {
+        "additionalProperties": false,
+        "description": "Old and current dependency revisions and artifact graph",
         "properties": {
-          "approval": {
+          "current": {
+            "additionalProperties": {
+              "type": "string"
+            },
             "type": "object"
           },
-          "mapping": {
-            "type": "array"
-          },
-          "route": {
-            "type": "string"
-          },
-          "screenplay": {
+          "derived": {
+            "additionalProperties": {
+              "additionalProperties": false,
+              "properties": {
+                "dependencies": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": "object"
+                },
+                "revision": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "revision",
+                "dependencies"
+              ],
+              "type": "object"
+            },
             "type": "object"
           }
         },
         "required": [
-          "route"
+          "current",
+          "derived"
         ],
         "type": "object"
       },
       "mcp": null,
       "operation": {
         "capability_ids": [
-          "screenplay-contract-p8-entry"
+          "cp-do04"
         ],
-        "id": "screenplay-guard-p8-entry",
+        "id": "cp-dependency-staleness",
         "idempotent": true,
-        "input_schema_sha256": "61351a671b7d467b173e41004feda09baca49aff689c83d9fe9c609cf8969219",
-        "output_schema_sha256": "77afdfb069e23a3b1ae8fdbf1c05149062a3dd339c8bbb0b0ed048444d9cf0f7",
+        "input_schema_sha256": "e85dd319ab9696413d31642dd1f1d2dd9e8a9dd55ad1a0dbb92a9a04e80322d3",
+        "output_schema_sha256": "f8a4f98e92b75bdcc3980ddbe58395ce3b308b6b754a0188f5718f858cdab526",
         "protocol": "JSON_STDIN_STDOUT",
-        "side_effect_class": "NONE"
+        "side_effect_class": "READ_ONLY"
       },
       "output_schema": {
+        "additionalProperties": false,
+        "description": "Only affected derived revisions marked stale",
         "properties": {
+          "details": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "states": {
+                    "additionalProperties": {
+                      "enum": [
+                        "CURRENT",
+                        "STALE"
+                      ]
+                    },
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "states"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {},
+                "required": [],
+                "type": "object"
+              }
+            ]
+          },
           "issues": {
+            "items": {
+              "type": "string"
+            },
             "type": "array"
           },
           "operation": {
-            "type": "string"
+            "const": "dependency-staleness"
           },
           "status": {
-            "type": "string"
+            "enum": [
+              "PASS",
+              "HOLD"
+            ]
           }
         },
         "required": [
           "operation",
           "status",
-          "issues"
+          "issues",
+          "details"
         ],
         "type": "object"
       },
@@ -1878,18 +2968,18 @@
         {
           "grant_source": "RUNTIME",
           "id": "workspace:read",
-          "purpose": "Read local structured script and approval evidence.",
+          "purpose": "Read only the explicitly scoped local records or media.",
           "required": true,
           "target_runtime": "ChatGPT Work Local/Desktop",
-          "verification": "Installed exact artifact invocation evidence."
+          "verification": "Observe installed Skill-to-tool call and structured result on a consented fixture."
         },
         {
           "grant_source": "RUNTIME",
           "id": "workspace:read",
-          "purpose": "Read local structured script and approval evidence.",
+          "purpose": "Read only the explicitly scoped local records or media.",
           "required": true,
           "target_runtime": "Codex",
-          "verification": "Installed exact artifact invocation evidence."
+          "verification": "Observe installed Skill-to-tool call and structured result on a consented fixture."
         }
       ],
       "realizations": [
@@ -1897,20 +2987,21 @@
           "adapter_id": "direct-local",
           "adapter_version": "2",
           "dependency_ids": [
-            "python3"
+            "local-python"
           ],
           "evidence_policy": "DEFERRED_ALLOWED",
           "execution_location": "USER_DEVICE",
-          "exposed_capability": "screenplay-guard-p8-entry",
+          "exposed_capability": "cp-dependency-staleness",
           "feasibility_state": "FEASIBLE_WITH_SETUP",
           "mechanism": "DIRECT_LOCAL",
-          "operation_id": "screenplay-guard-p8-entry",
+          "operation_id": "cp-dependency-staleness",
           "permission_ids": [
             "workspace:read"
           ],
           "setup_owner": "OWNER",
           "setup_requirements": [
-            "Run bundled Python 3.10+ helper locally with JSON input."
+            "Select a local project and authorize read access to the test fixture.",
+            "Resolve and invoke Python 3.11 or newer from the installed Skill; return JSON to the same Skill."
           ],
           "target_runtime": "ChatGPT Work Local/Desktop",
           "transport": "DIRECT_ARGV"
@@ -1919,37 +3010,36 @@
           "adapter_id": "direct-local",
           "adapter_version": "2",
           "dependency_ids": [
-            "python3"
+            "local-python"
           ],
           "evidence_policy": "DEFERRED_ALLOWED",
           "execution_location": "USER_DEVICE",
-          "exposed_capability": "screenplay-guard-p8-entry",
+          "exposed_capability": "cp-dependency-staleness",
           "feasibility_state": "FEASIBLE_WITH_SETUP",
           "mechanism": "DIRECT_LOCAL",
-          "operation_id": "screenplay-guard-p8-entry",
+          "operation_id": "cp-dependency-staleness",
           "permission_ids": [
             "workspace:read"
           ],
           "setup_owner": "OWNER",
           "setup_requirements": [
-            "Run bundled Python 3.10+ helper locally with JSON input."
+            "Select a local project and authorize read access to the test fixture.",
+            "Resolve and invoke Python 3.11 or newer from the installed Skill; return JSON to the same Skill."
           ],
           "target_runtime": "Codex",
           "transport": "DIRECT_ARGV"
         }
       ],
       "redistribution": {
-        "evidence": "Owner-approved W1 implementation; original generated local script",
+        "evidence": "DEC-E5 private update scope for the approved character-performance delta.",
         "state": "APPROVED"
       },
       "required": true,
       "requirement_ids": [
-        "SW-REQ-06",
-        "SW-REQ-24",
-        "SW-REQ-27",
-        "SW-REQ-30",
-        "SW-REQ-31",
-        "SW-REQ-32"
+        "CP-REQ-09",
+        "CP-REQ-19",
+        "CP-REQ-20",
+        "CP-REQ-23"
       ],
       "runtime_capability": null,
       "runtime_targets": [
@@ -1959,19 +3049,1533 @@
       "schema": "plugin-builder-application-tool-v2",
       "side_effects": [],
       "skill_bindings": [
-        "professional-screenwriting",
-        "director-orchestrator-state"
+        "character-performance-direction"
       ],
       "verification": {
         "argv": [
           "{python}",
-          "scripts/screenplay_guard.py",
-          "self-test"
+          "tools/cp_checks.py",
+          "dependency-staleness"
+        ],
+        "kind": "PYTHON_ARGV",
+        "network": false
+      }
+    },
+    {
+      "adapter": null,
+      "capability_ids": [
+        "cp-do01"
+      ],
+      "configuration": {
+        "authentication": "NOT_REQUIRED",
+        "setup": "OWNER"
+      },
+      "dependencies": [
+        {
+          "absence_policy": "BLOCK",
+          "id": "local-python",
+          "provider": "OWNER_CONFIGURED",
+          "required": true,
+          "runtime_targets": [
+            "ChatGPT Work Local/Desktop",
+            "Codex"
+          ],
+          "setup_owner": "OWNER",
+          "sha256": null,
+          "type": "EXECUTABLE",
+          "version": "3.11+"
+        }
+      ],
+      "execution": {
+        "argv": [
+          "{python}",
+          "tools/cp_checks.py",
+          "exact-source"
+        ],
+        "clean_environment": true,
+        "timeout_seconds": 30
+      },
+      "fallback": {
+        "alternative_operation_id": null,
+        "degraded_requirement_ids": [
+          "CP-REQ-02",
+          "CP-REQ-06",
+          "CP-REQ-07"
+        ],
+        "policy": "BLOCK",
+        "preserved_requirement_ids": [],
+        "trigger_conditions": [
+          "Required deterministic evidence is unavailable."
+        ]
+      },
+      "files": [
+        "tools/cp_checks.py"
+      ],
+      "fixtures": {
+        "input": {
+          "cue_texts": [
+            "Ah.",
+            "Yes"
+          ],
+          "original": "Ah. [Pause]\nYes",
+          "segments": [
+            {
+              "end": 3,
+              "kind": "spoken",
+              "start": 0,
+              "text": "Ah."
+            },
+            {
+              "end": 12,
+              "kind": "nonspoken",
+              "start": 3,
+              "text": " [Pause]\n"
+            },
+            {
+              "end": 15,
+              "kind": "spoken",
+              "start": 12,
+              "text": "Yes"
+            }
+          ]
+        },
+        "output": {
+          "details": {
+            "source_sha256": "17d62b07244eacc91a7ad78fdd87bf25fd11efdd1fbbee7c8e8098f925d90f32",
+            "spoken_spans": 2
+          },
+          "issues": [],
+          "operation": "exact-source",
+          "status": "PASS"
+        }
+      },
+      "id": "cp-exact-source",
+      "implementation_kind": "BUNDLED_LOCAL",
+      "input_schema": {
+        "additionalProperties": false,
+        "description": "Locked source, exact spoken spans and cue order",
+        "properties": {
+          "cue_texts": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "original": {
+            "type": "string"
+          },
+          "segments": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "end": {
+                  "type": "integer"
+                },
+                "kind": {
+                  "enum": [
+                    "spoken",
+                    "nonspoken"
+                  ]
+                },
+                "start": {
+                  "type": "integer"
+                },
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "start",
+                "end",
+                "text",
+                "kind"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "original",
+          "segments",
+          "cue_texts"
+        ],
+        "type": "object"
+      },
+      "mcp": null,
+      "operation": {
+        "capability_ids": [
+          "cp-do01"
+        ],
+        "id": "cp-exact-source",
+        "idempotent": true,
+        "input_schema_sha256": "ea28ab1df501563200c05c49845af2ca67d3711bd69f1edc4248e357fdfce937",
+        "output_schema_sha256": "8c86150cb5b773c99f535c317ca55090cd83f1a5a4ee2174e2240a732e9d81bb",
+        "protocol": "JSON_STDIN_STDOUT",
+        "side_effect_class": "READ_ONLY"
+      },
+      "output_schema": {
+        "additionalProperties": false,
+        "description": "Coverage and ordered span comparison",
+        "properties": {
+          "details": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "source_sha256": {
+                    "pattern": "^[a-f0-9]{64}$",
+                    "type": "string"
+                  },
+                  "spoken_spans": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "source_sha256",
+                  "spoken_spans"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {},
+                "required": [],
+                "type": "object"
+              }
+            ]
+          },
+          "issues": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "operation": {
+            "const": "exact-source"
+          },
+          "status": {
+            "enum": [
+              "PASS",
+              "HOLD"
+            ]
+          }
+        },
+        "required": [
+          "operation",
+          "status",
+          "issues",
+          "details"
+        ],
+        "type": "object"
+      },
+      "permissions": [
+        {
+          "grant_source": "RUNTIME",
+          "id": "workspace:read",
+          "purpose": "Read only the explicitly scoped local records or media.",
+          "required": true,
+          "target_runtime": "ChatGPT Work Local/Desktop",
+          "verification": "Observe installed Skill-to-tool call and structured result on a consented fixture."
+        },
+        {
+          "grant_source": "RUNTIME",
+          "id": "workspace:read",
+          "purpose": "Read only the explicitly scoped local records or media.",
+          "required": true,
+          "target_runtime": "Codex",
+          "verification": "Observe installed Skill-to-tool call and structured result on a consented fixture."
+        }
+      ],
+      "realizations": [
+        {
+          "adapter_id": "direct-local",
+          "adapter_version": "2",
+          "dependency_ids": [
+            "local-python"
+          ],
+          "evidence_policy": "DEFERRED_ALLOWED",
+          "execution_location": "USER_DEVICE",
+          "exposed_capability": "cp-exact-source",
+          "feasibility_state": "FEASIBLE_WITH_SETUP",
+          "mechanism": "DIRECT_LOCAL",
+          "operation_id": "cp-exact-source",
+          "permission_ids": [
+            "workspace:read"
+          ],
+          "setup_owner": "OWNER",
+          "setup_requirements": [
+            "Select a local project and authorize read access to the test fixture.",
+            "Resolve and invoke Python 3.11 or newer from the installed Skill; return JSON to the same Skill."
+          ],
+          "target_runtime": "ChatGPT Work Local/Desktop",
+          "transport": "DIRECT_ARGV"
+        },
+        {
+          "adapter_id": "direct-local",
+          "adapter_version": "2",
+          "dependency_ids": [
+            "local-python"
+          ],
+          "evidence_policy": "DEFERRED_ALLOWED",
+          "execution_location": "USER_DEVICE",
+          "exposed_capability": "cp-exact-source",
+          "feasibility_state": "FEASIBLE_WITH_SETUP",
+          "mechanism": "DIRECT_LOCAL",
+          "operation_id": "cp-exact-source",
+          "permission_ids": [
+            "workspace:read"
+          ],
+          "setup_owner": "OWNER",
+          "setup_requirements": [
+            "Select a local project and authorize read access to the test fixture.",
+            "Resolve and invoke Python 3.11 or newer from the installed Skill; return JSON to the same Skill."
+          ],
+          "target_runtime": "Codex",
+          "transport": "DIRECT_ARGV"
+        }
+      ],
+      "redistribution": {
+        "evidence": "DEC-E5 private update scope for the approved character-performance delta.",
+        "state": "APPROVED"
+      },
+      "required": true,
+      "requirement_ids": [
+        "CP-REQ-02",
+        "CP-REQ-06",
+        "CP-REQ-07"
+      ],
+      "runtime_capability": null,
+      "runtime_targets": [
+        "ChatGPT Work Local/Desktop",
+        "Codex"
+      ],
+      "schema": "plugin-builder-application-tool-v2",
+      "side_effects": [],
+      "skill_bindings": [
+        "character-performance-direction"
+      ],
+      "verification": {
+        "argv": [
+          "{python}",
+          "tools/cp_checks.py",
+          "exact-source"
+        ],
+        "kind": "PYTHON_ARGV",
+        "network": false
+      }
+    },
+    {
+      "adapter": null,
+      "capability_ids": [
+        "cp-do08"
+      ],
+      "configuration": {
+        "authentication": "NOT_REQUIRED",
+        "setup": "OWNER"
+      },
+      "dependencies": [
+        {
+          "absence_policy": "BLOCK",
+          "id": "local-python",
+          "provider": "OWNER_CONFIGURED",
+          "required": true,
+          "runtime_targets": [
+            "ChatGPT Work Local/Desktop",
+            "Codex"
+          ],
+          "setup_owner": "OWNER",
+          "sha256": null,
+          "type": "EXECUTABLE",
+          "version": "3.11+"
+        },
+        {
+          "absence_policy": "BLOCK",
+          "id": "local-pyav",
+          "provider": "OWNER_CONFIGURED",
+          "required": true,
+          "runtime_targets": [
+            "ChatGPT Work Local/Desktop",
+            "Codex"
+          ],
+          "setup_owner": "OWNER",
+          "sha256": null,
+          "type": "PYTHON_PACKAGE",
+          "version": "18.1.1"
+        }
+      ],
+      "execution": {
+        "argv": [
+          "{python}",
+          "tools/cp_checks.py",
+          "media-evidence"
+        ],
+        "clean_environment": true,
+        "timeout_seconds": 120
+      },
+      "fallback": {
+        "alternative_operation_id": null,
+        "degraded_requirement_ids": [
+          "CP-REQ-14",
+          "CP-REQ-16",
+          "CP-REQ-17",
+          "CP-REQ-18"
+        ],
+        "policy": "BLOCK",
+        "preserved_requirement_ids": [],
+        "trigger_conditions": [
+          "Required deterministic evidence is unavailable."
+        ]
+      },
+      "files": [
+        "tools/cp_checks.py",
+        "assets/verification/e5-silent-test.mp4"
+      ],
+      "fixtures": {
+        "input": {
+          "expected_result_revision": "m1",
+          "expected_sha256": "bfa3e0eb623a7c6f893c5da439df5bfc4784b46365715fea91c515af9ebcffb1",
+          "observed_result_revision": "m1",
+          "path": "assets/verification/e5-silent-test.mp4"
+        },
+        "output": {
+          "details": {
+            "aspect_ratio": "16/9",
+            "audio_present": false,
+            "codec": "h264",
+            "decoded_frames": 16,
+            "duration_seconds": 2.0,
+            "height": 180,
+            "sha256": "bfa3e0eb623a7c6f893c5da439df5bfc4784b46365715fea91c515af9ebcffb1",
+            "width": 320
+          },
+          "issues": [],
+          "operation": "media-evidence",
+          "status": "PASS"
+        }
+      },
+      "id": "cp-media-evidence",
+      "implementation_kind": "BUNDLED_LOCAL",
+      "input_schema": {
+        "additionalProperties": false,
+        "description": "Local media and expected result linkage",
+        "properties": {
+          "expected_result_revision": {
+            "type": "string"
+          },
+          "expected_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "type": "string"
+          },
+          "observed_result_revision": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "expected_sha256",
+          "expected_result_revision",
+          "observed_result_revision"
+        ],
+        "type": "object"
+      },
+      "mcp": null,
+      "operation": {
+        "capability_ids": [
+          "cp-do08"
+        ],
+        "id": "cp-media-evidence",
+        "idempotent": true,
+        "input_schema_sha256": "045bdb2e369965089a0fb8d0c7d9c6cc587f74fb266797a0a964547b2dd454f2",
+        "output_schema_sha256": "4c66a71b8ed60212eae767403097d0332f067efe65468bc2ef20ceb0304ec58a",
+        "protocol": "JSON_STDIN_STDOUT",
+        "side_effect_class": "READ_ONLY"
+      },
+      "output_schema": {
+        "additionalProperties": false,
+        "description": "File, playback, duration, dimensions and linkage evidence",
+        "properties": {
+          "details": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "aspect_ratio": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "audio_present": {
+                    "type": "boolean"
+                  },
+                  "codec": {
+                    "type": "string"
+                  },
+                  "decoded_frames": {
+                    "type": "integer"
+                  },
+                  "duration_seconds": {
+                    "anyOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "height": {
+                    "type": "integer"
+                  },
+                  "sha256": {
+                    "pattern": "^[a-f0-9]{64}$",
+                    "type": "string"
+                  },
+                  "width": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "sha256",
+                  "codec",
+                  "width",
+                  "height",
+                  "aspect_ratio",
+                  "duration_seconds",
+                  "decoded_frames",
+                  "audio_present"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {},
+                "required": [],
+                "type": "object"
+              }
+            ]
+          },
+          "issues": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "operation": {
+            "const": "media-evidence"
+          },
+          "status": {
+            "enum": [
+              "PASS",
+              "HOLD"
+            ]
+          }
+        },
+        "required": [
+          "operation",
+          "status",
+          "issues",
+          "details"
+        ],
+        "type": "object"
+      },
+      "permissions": [
+        {
+          "grant_source": "RUNTIME",
+          "id": "workspace:read",
+          "purpose": "Read only the explicitly scoped local records or media.",
+          "required": true,
+          "target_runtime": "ChatGPT Work Local/Desktop",
+          "verification": "Observe installed Skill-to-tool call and structured result on a consented fixture."
+        },
+        {
+          "grant_source": "RUNTIME",
+          "id": "workspace:read",
+          "purpose": "Read only the explicitly scoped local records or media.",
+          "required": true,
+          "target_runtime": "Codex",
+          "verification": "Observe installed Skill-to-tool call and structured result on a consented fixture."
+        }
+      ],
+      "realizations": [
+        {
+          "adapter_id": "direct-local",
+          "adapter_version": "2",
+          "dependency_ids": [
+            "local-python",
+            "local-pyav"
+          ],
+          "evidence_policy": "DEFERRED_ALLOWED",
+          "execution_location": "USER_DEVICE",
+          "exposed_capability": "cp-media-evidence",
+          "feasibility_state": "FEASIBLE_WITH_SETUP",
+          "mechanism": "DIRECT_LOCAL",
+          "operation_id": "cp-media-evidence",
+          "permission_ids": [
+            "workspace:read"
+          ],
+          "setup_owner": "OWNER",
+          "setup_requirements": [
+            "Select a local project and authorize read access to the test fixture.",
+            "Resolve and invoke Python 3.11 or newer from the installed Skill; return JSON to the same Skill.",
+            "Use a Python environment with PyAV installed in its environment site-packages so that it imports with the user site disabled.",
+            "Verify the selected interpreter decodes the synthetic MP4."
+          ],
+          "target_runtime": "ChatGPT Work Local/Desktop",
+          "transport": "DIRECT_ARGV"
+        },
+        {
+          "adapter_id": "direct-local",
+          "adapter_version": "2",
+          "dependency_ids": [
+            "local-python",
+            "local-pyav"
+          ],
+          "evidence_policy": "DEFERRED_ALLOWED",
+          "execution_location": "USER_DEVICE",
+          "exposed_capability": "cp-media-evidence",
+          "feasibility_state": "FEASIBLE_WITH_SETUP",
+          "mechanism": "DIRECT_LOCAL",
+          "operation_id": "cp-media-evidence",
+          "permission_ids": [
+            "workspace:read"
+          ],
+          "setup_owner": "OWNER",
+          "setup_requirements": [
+            "Select a local project and authorize read access to the test fixture.",
+            "Resolve and invoke Python 3.11 or newer from the installed Skill; return JSON to the same Skill.",
+            "Use a Python environment with PyAV installed in its environment site-packages so that it imports with the user site disabled.",
+            "Verify the selected interpreter decodes the synthetic MP4."
+          ],
+          "target_runtime": "Codex",
+          "transport": "DIRECT_ARGV"
+        }
+      ],
+      "redistribution": {
+        "evidence": "DEC-E5 private update scope for the approved character-performance delta.",
+        "state": "APPROVED"
+      },
+      "required": true,
+      "requirement_ids": [
+        "CP-REQ-14",
+        "CP-REQ-16",
+        "CP-REQ-17",
+        "CP-REQ-18"
+      ],
+      "runtime_capability": null,
+      "runtime_targets": [
+        "ChatGPT Work Local/Desktop",
+        "Codex"
+      ],
+      "schema": "plugin-builder-application-tool-v2",
+      "side_effects": [],
+      "skill_bindings": [
+        "character-performance-direction"
+      ],
+      "verification": {
+        "argv": [
+          "{python}",
+          "tools/cp_checks.py",
+          "media-evidence"
+        ],
+        "kind": "PYTHON_ARGV",
+        "network": false
+      }
+    },
+    {
+      "adapter": null,
+      "capability_ids": [
+        "cp-do05"
+      ],
+      "configuration": {
+        "authentication": "NOT_REQUIRED",
+        "setup": "OWNER"
+      },
+      "dependencies": [
+        {
+          "absence_policy": "BLOCK",
+          "id": "local-python",
+          "provider": "OWNER_CONFIGURED",
+          "required": true,
+          "runtime_targets": [
+            "ChatGPT Work Local/Desktop",
+            "Codex"
+          ],
+          "setup_owner": "OWNER",
+          "sha256": null,
+          "type": "EXECUTABLE",
+          "version": "3.11+"
+        }
+      ],
+      "execution": {
+        "argv": [
+          "{python}",
+          "tools/cp_checks.py",
+          "portable-package"
+        ],
+        "clean_environment": true,
+        "timeout_seconds": 30
+      },
+      "fallback": {
+        "alternative_operation_id": null,
+        "degraded_requirement_ids": [
+          "CP-REQ-09",
+          "CP-REQ-15",
+          "CP-REQ-23",
+          "CP-REQ-24"
+        ],
+        "policy": "BLOCK",
+        "preserved_requirement_ids": [],
+        "trigger_conditions": [
+          "Required deterministic evidence is unavailable."
+        ]
+      },
+      "files": [
+        "tools/cp_checks.py"
+      ],
+      "fixtures": {
+        "input": {
+          "canonical_revision": "c1",
+          "observed": {
+            "media": "bfa3e0eb623a7c6f893c5da439df5bfc4784b46365715fea91c515af9ebcffb1"
+          },
+          "package_revision": "c1",
+          "required": {
+            "media": "bfa3e0eb623a7c6f893c5da439df5bfc4784b46365715fea91c515af9ebcffb1"
+          }
+        },
+        "output": {
+          "details": {
+            "mismatched": [],
+            "missing": []
+          },
+          "issues": [],
+          "operation": "portable-package",
+          "status": "PASS"
+        }
+      },
+      "id": "cp-portable-package",
+      "implementation_kind": "BUNDLED_LOCAL",
+      "input_schema": {
+        "additionalProperties": false,
+        "description": "Canonical and delivery manifests, current assets and inventory",
+        "properties": {
+          "canonical_revision": {
+            "type": "string"
+          },
+          "observed": {
+            "additionalProperties": {
+              "pattern": "^[a-f0-9]{64}$",
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "package_revision": {
+            "type": "string"
+          },
+          "required": {
+            "additionalProperties": {
+              "pattern": "^[a-f0-9]{64}$",
+              "type": "string"
+            },
+            "type": "object"
+          }
+        },
+        "required": [
+          "canonical_revision",
+          "package_revision",
+          "required",
+          "observed"
+        ],
+        "type": "object"
+      },
+      "mcp": null,
+      "operation": {
+        "capability_ids": [
+          "cp-do05"
+        ],
+        "id": "cp-portable-package",
+        "idempotent": true,
+        "input_schema_sha256": "52ef4dcc285edbd9c7fae8ac6d8886a36bb4d132d55ca8cbb1e8d65d1fcde138",
+        "output_schema_sha256": "af0a27ab4dc29b61e1c78d91794a45f19a4654f82d6e902f35ccdbe3f6da901a",
+        "protocol": "JSON_STDIN_STDOUT",
+        "side_effect_class": "READ_ONLY"
+      },
+      "output_schema": {
+        "additionalProperties": false,
+        "description": "Coverage, content identity and gaps",
+        "properties": {
+          "details": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "mismatched": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "missing": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "missing",
+                  "mismatched"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {},
+                "required": [],
+                "type": "object"
+              }
+            ]
+          },
+          "issues": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "operation": {
+            "const": "portable-package"
+          },
+          "status": {
+            "enum": [
+              "PASS",
+              "HOLD"
+            ]
+          }
+        },
+        "required": [
+          "operation",
+          "status",
+          "issues",
+          "details"
+        ],
+        "type": "object"
+      },
+      "permissions": [
+        {
+          "grant_source": "RUNTIME",
+          "id": "workspace:read",
+          "purpose": "Read only the explicitly scoped local records or media.",
+          "required": true,
+          "target_runtime": "ChatGPT Work Local/Desktop",
+          "verification": "Observe installed Skill-to-tool call and structured result on a consented fixture."
+        },
+        {
+          "grant_source": "RUNTIME",
+          "id": "workspace:read",
+          "purpose": "Read only the explicitly scoped local records or media.",
+          "required": true,
+          "target_runtime": "Codex",
+          "verification": "Observe installed Skill-to-tool call and structured result on a consented fixture."
+        }
+      ],
+      "realizations": [
+        {
+          "adapter_id": "direct-local",
+          "adapter_version": "2",
+          "dependency_ids": [
+            "local-python"
+          ],
+          "evidence_policy": "DEFERRED_ALLOWED",
+          "execution_location": "USER_DEVICE",
+          "exposed_capability": "cp-portable-package",
+          "feasibility_state": "FEASIBLE_WITH_SETUP",
+          "mechanism": "DIRECT_LOCAL",
+          "operation_id": "cp-portable-package",
+          "permission_ids": [
+            "workspace:read"
+          ],
+          "setup_owner": "OWNER",
+          "setup_requirements": [
+            "Select a local project and authorize read access to the test fixture.",
+            "Resolve and invoke Python 3.11 or newer from the installed Skill; return JSON to the same Skill."
+          ],
+          "target_runtime": "ChatGPT Work Local/Desktop",
+          "transport": "DIRECT_ARGV"
+        },
+        {
+          "adapter_id": "direct-local",
+          "adapter_version": "2",
+          "dependency_ids": [
+            "local-python"
+          ],
+          "evidence_policy": "DEFERRED_ALLOWED",
+          "execution_location": "USER_DEVICE",
+          "exposed_capability": "cp-portable-package",
+          "feasibility_state": "FEASIBLE_WITH_SETUP",
+          "mechanism": "DIRECT_LOCAL",
+          "operation_id": "cp-portable-package",
+          "permission_ids": [
+            "workspace:read"
+          ],
+          "setup_owner": "OWNER",
+          "setup_requirements": [
+            "Select a local project and authorize read access to the test fixture.",
+            "Resolve and invoke Python 3.11 or newer from the installed Skill; return JSON to the same Skill."
+          ],
+          "target_runtime": "Codex",
+          "transport": "DIRECT_ARGV"
+        }
+      ],
+      "redistribution": {
+        "evidence": "DEC-E5 private update scope for the approved character-performance delta.",
+        "state": "APPROVED"
+      },
+      "required": true,
+      "requirement_ids": [
+        "CP-REQ-09",
+        "CP-REQ-15",
+        "CP-REQ-23",
+        "CP-REQ-24"
+      ],
+      "runtime_capability": null,
+      "runtime_targets": [
+        "ChatGPT Work Local/Desktop",
+        "Codex"
+      ],
+      "schema": "plugin-builder-application-tool-v2",
+      "side_effects": [],
+      "skill_bindings": [
+        "character-performance-direction"
+      ],
+      "verification": {
+        "argv": [
+          "{python}",
+          "tools/cp_checks.py",
+          "portable-package"
+        ],
+        "kind": "PYTHON_ARGV",
+        "network": false
+      }
+    },
+    {
+      "adapter": null,
+      "capability_ids": [
+        "cp-do03"
+      ],
+      "configuration": {
+        "authentication": "NOT_REQUIRED",
+        "setup": "OWNER"
+      },
+      "dependencies": [
+        {
+          "absence_policy": "BLOCK",
+          "id": "local-python",
+          "provider": "OWNER_CONFIGURED",
+          "required": true,
+          "runtime_targets": [
+            "ChatGPT Work Local/Desktop",
+            "Codex"
+          ],
+          "setup_owner": "OWNER",
+          "sha256": null,
+          "type": "EXECUTABLE",
+          "version": "3.11+"
+        }
+      ],
+      "execution": {
+        "argv": [
+          "{python}",
+          "tools/cp_checks.py",
+          "stage-transition"
+        ],
+        "clean_environment": true,
+        "timeout_seconds": 30
+      },
+      "fallback": {
+        "alternative_operation_id": null,
+        "degraded_requirement_ids": [
+          "CP-REQ-01",
+          "CP-REQ-05",
+          "CP-REQ-08",
+          "CP-REQ-12",
+          "CP-REQ-13",
+          "CP-REQ-18",
+          "CP-REQ-20",
+          "CP-REQ-21",
+          "CP-REQ-23"
+        ],
+        "policy": "BLOCK",
+        "preserved_requirement_ids": [],
+        "trigger_conditions": [
+          "Required deterministic evidence is unavailable."
+        ]
+      },
+      "files": [
+        "tools/cp_checks.py"
+      ],
+      "fixtures": {
+        "input": {
+          "action_verified": false,
+          "approvals": {
+            "SOURCE_REVIEW": "s1:r1:full"
+          },
+          "bindings": {
+            "SOURCE_REVIEW": "s1:r1:full"
+          },
+          "destination": "CHAR_INPUT",
+          "event": "exact_source_confirmed",
+          "full_result_verified": false,
+          "scope": "full",
+          "state": "SOURCE_REVIEW"
+        },
+        "output": {
+          "details": {
+            "destination": "CHAR_INPUT",
+            "required_approvals": [
+              "SOURCE_REVIEW"
+            ]
+          },
+          "issues": [],
+          "operation": "stage-transition",
+          "status": "PASS"
+        }
+      },
+      "id": "cp-stage-transition",
+      "implementation_kind": "BUNDLED_LOCAL",
+      "input_schema": {
+        "additionalProperties": false,
+        "description": "Current scope, state, proposed transition and bound approvals",
+        "properties": {
+          "action_verified": {
+            "type": "boolean"
+          },
+          "approvals": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "bindings": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "destination": {
+            "type": "string"
+          },
+          "event": {
+            "type": "string"
+          },
+          "full_result_verified": {
+            "type": "boolean"
+          },
+          "scope": {
+            "enum": [
+              "full",
+              "character-only",
+              "review-only",
+              "design-only"
+            ]
+          },
+          "state": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "scope",
+          "state",
+          "event",
+          "destination",
+          "bindings",
+          "approvals",
+          "action_verified",
+          "full_result_verified"
+        ],
+        "type": "object"
+      },
+      "mcp": null,
+      "operation": {
+        "capability_ids": [
+          "cp-do03"
+        ],
+        "id": "cp-stage-transition",
+        "idempotent": true,
+        "input_schema_sha256": "442690244eaea28660e25941aabdf8ed1af0e80506a8a7411bb47cf0c62a04d6",
+        "output_schema_sha256": "e0d8a58193cfcf2bde2c88871f19b2f7ef72fe23c524f73484fae9d7949f07d6",
+        "protocol": "JSON_STDIN_STDOUT",
+        "side_effect_class": "READ_ONLY"
+      },
+      "output_schema": {
+        "additionalProperties": false,
+        "description": "Decision and unmet preconditions",
+        "properties": {
+          "details": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "destination": {
+                    "type": "string"
+                  },
+                  "required_approvals": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "destination",
+                  "required_approvals"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {},
+                "required": [],
+                "type": "object"
+              }
+            ]
+          },
+          "issues": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "operation": {
+            "const": "stage-transition"
+          },
+          "status": {
+            "enum": [
+              "PASS",
+              "HOLD"
+            ]
+          }
+        },
+        "required": [
+          "operation",
+          "status",
+          "issues",
+          "details"
+        ],
+        "type": "object"
+      },
+      "permissions": [
+        {
+          "grant_source": "RUNTIME",
+          "id": "workspace:read",
+          "purpose": "Read only the explicitly scoped local records or media.",
+          "required": true,
+          "target_runtime": "ChatGPT Work Local/Desktop",
+          "verification": "Observe installed Skill-to-tool call and structured result on a consented fixture."
+        },
+        {
+          "grant_source": "RUNTIME",
+          "id": "workspace:read",
+          "purpose": "Read only the explicitly scoped local records or media.",
+          "required": true,
+          "target_runtime": "Codex",
+          "verification": "Observe installed Skill-to-tool call and structured result on a consented fixture."
+        }
+      ],
+      "realizations": [
+        {
+          "adapter_id": "direct-local",
+          "adapter_version": "2",
+          "dependency_ids": [
+            "local-python"
+          ],
+          "evidence_policy": "DEFERRED_ALLOWED",
+          "execution_location": "USER_DEVICE",
+          "exposed_capability": "cp-stage-transition",
+          "feasibility_state": "FEASIBLE_WITH_SETUP",
+          "mechanism": "DIRECT_LOCAL",
+          "operation_id": "cp-stage-transition",
+          "permission_ids": [
+            "workspace:read"
+          ],
+          "setup_owner": "OWNER",
+          "setup_requirements": [
+            "Select a local project and authorize read access to the test fixture.",
+            "Resolve and invoke Python 3.11 or newer from the installed Skill; return JSON to the same Skill."
+          ],
+          "target_runtime": "ChatGPT Work Local/Desktop",
+          "transport": "DIRECT_ARGV"
+        },
+        {
+          "adapter_id": "direct-local",
+          "adapter_version": "2",
+          "dependency_ids": [
+            "local-python"
+          ],
+          "evidence_policy": "DEFERRED_ALLOWED",
+          "execution_location": "USER_DEVICE",
+          "exposed_capability": "cp-stage-transition",
+          "feasibility_state": "FEASIBLE_WITH_SETUP",
+          "mechanism": "DIRECT_LOCAL",
+          "operation_id": "cp-stage-transition",
+          "permission_ids": [
+            "workspace:read"
+          ],
+          "setup_owner": "OWNER",
+          "setup_requirements": [
+            "Select a local project and authorize read access to the test fixture.",
+            "Resolve and invoke Python 3.11 or newer from the installed Skill; return JSON to the same Skill."
+          ],
+          "target_runtime": "Codex",
+          "transport": "DIRECT_ARGV"
+        }
+      ],
+      "redistribution": {
+        "evidence": "DEC-E5 private update scope for the approved character-performance delta.",
+        "state": "APPROVED"
+      },
+      "required": true,
+      "requirement_ids": [
+        "CP-REQ-01",
+        "CP-REQ-05",
+        "CP-REQ-08",
+        "CP-REQ-12",
+        "CP-REQ-13",
+        "CP-REQ-18",
+        "CP-REQ-20",
+        "CP-REQ-21",
+        "CP-REQ-23"
+      ],
+      "runtime_capability": null,
+      "runtime_targets": [
+        "ChatGPT Work Local/Desktop",
+        "Codex"
+      ],
+      "schema": "plugin-builder-application-tool-v2",
+      "side_effects": [],
+      "skill_bindings": [
+        "character-performance-direction"
+      ],
+      "verification": {
+        "argv": [
+          "{python}",
+          "tools/cp_checks.py",
+          "stage-transition"
+        ],
+        "kind": "PYTHON_ARGV",
+        "network": false
+      }
+    },
+    {
+      "adapter": null,
+      "capability_ids": [
+        "cp-do06"
+      ],
+      "configuration": {
+        "authentication": "NOT_REQUIRED",
+        "setup": "OWNER"
+      },
+      "dependencies": [
+        {
+          "absence_policy": "BLOCK",
+          "id": "local-python",
+          "provider": "OWNER_CONFIGURED",
+          "required": true,
+          "runtime_targets": [
+            "ChatGPT Work Local/Desktop",
+            "Codex"
+          ],
+          "setup_owner": "OWNER",
+          "sha256": null,
+          "type": "EXECUTABLE",
+          "version": "3.11+"
+        }
+      ],
+      "execution": {
+        "argv": [
+          "{python}",
+          "tools/cp_checks.py",
+          "target-adaptation"
+        ],
+        "clean_environment": true,
+        "timeout_seconds": 30
+      },
+      "fallback": {
+        "alternative_operation_id": null,
+        "degraded_requirement_ids": [
+          "CP-REQ-10",
+          "CP-REQ-11",
+          "CP-REQ-15"
+        ],
+        "policy": "BLOCK",
+        "preserved_requirement_ids": [],
+        "trigger_conditions": [
+          "Required deterministic evidence is unavailable."
+        ]
+      },
+      "files": [
+        "tools/cp_checks.py"
+      ],
+      "fixtures": {
+        "input": {
+          "as_of": "2026-12-26",
+          "controls": {
+            "spoken_text": true
+          },
+          "evidence": {
+            "spoken_text": {
+              "observed_on": "2026-12-26",
+              "source": "fixture",
+              "status": "SUPPORTED",
+              "target": "synthetic-target",
+              "valid_through": "2026-12-26"
+            }
+          },
+          "target": "synthetic-target"
+        },
+        "output": {
+          "details": {
+            "classifications": {
+              "spoken_text": "SUPPORTED"
+            }
+          },
+          "issues": [],
+          "operation": "target-adaptation",
+          "status": "PASS"
+        }
+      },
+      "id": "cp-target-adaptation",
+      "implementation_kind": "BUNDLED_LOCAL",
+      "input_schema": {
+        "additionalProperties": false,
+        "description": "Canonical controls and current dated target evidence",
+        "properties": {
+          "as_of": {
+            "type": "string"
+          },
+          "controls": {
+            "additionalProperties": {
+              "type": "boolean"
+            },
+            "type": "object"
+          },
+          "evidence": {
+            "additionalProperties": {
+              "additionalProperties": false,
+              "properties": {
+                "observed_on": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string"
+                },
+                "status": {
+                  "enum": [
+                    "SUPPORTED",
+                    "PARTIAL",
+                    "UNSUPPORTED",
+                    "UNKNOWN"
+                  ]
+                },
+                "target": {
+                  "type": "string"
+                },
+                "valid_through": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "source",
+                "target",
+                "observed_on",
+                "valid_through",
+                "status"
+              ],
+              "type": "object"
+            },
+            "type": "object"
+          },
+          "target": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "as_of",
+          "target",
+          "controls",
+          "evidence"
+        ],
+        "type": "object"
+      },
+      "mcp": null,
+      "operation": {
+        "capability_ids": [
+          "cp-do06"
+        ],
+        "id": "cp-target-adaptation",
+        "idempotent": true,
+        "input_schema_sha256": "76a3caaf4b2f0184db78ecafa29110cae46014bd4ffb12ad4c536222e39e0bca",
+        "output_schema_sha256": "be82fcbcc0ca310903b3b7fda0fc97ee2fbcd2e605f946892b726483b5f95e3f",
+        "protocol": "JSON_STDIN_STDOUT",
+        "side_effect_class": "READ_ONLY"
+      },
+      "output_schema": {
+        "additionalProperties": false,
+        "description": "L2 compatibility, gaps and evidence status",
+        "properties": {
+          "details": {
+            "anyOf": [
+              {
+                "additionalProperties": false,
+                "properties": {
+                  "classifications": {
+                    "additionalProperties": {
+                      "type": "string"
+                    },
+                    "type": "object"
+                  }
+                },
+                "required": [
+                  "classifications"
+                ],
+                "type": "object"
+              },
+              {
+                "additionalProperties": false,
+                "properties": {},
+                "required": [],
+                "type": "object"
+              }
+            ]
+          },
+          "issues": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "operation": {
+            "const": "target-adaptation"
+          },
+          "status": {
+            "enum": [
+              "PASS",
+              "HOLD"
+            ]
+          }
+        },
+        "required": [
+          "operation",
+          "status",
+          "issues",
+          "details"
+        ],
+        "type": "object"
+      },
+      "permissions": [
+        {
+          "grant_source": "RUNTIME",
+          "id": "workspace:read",
+          "purpose": "Read only the explicitly scoped local records or media.",
+          "required": true,
+          "target_runtime": "ChatGPT Work Local/Desktop",
+          "verification": "Observe installed Skill-to-tool call and structured result on a consented fixture."
+        },
+        {
+          "grant_source": "RUNTIME",
+          "id": "workspace:read",
+          "purpose": "Read only the explicitly scoped local records or media.",
+          "required": true,
+          "target_runtime": "Codex",
+          "verification": "Observe installed Skill-to-tool call and structured result on a consented fixture."
+        }
+      ],
+      "realizations": [
+        {
+          "adapter_id": "direct-local",
+          "adapter_version": "2",
+          "dependency_ids": [
+            "local-python"
+          ],
+          "evidence_policy": "DEFERRED_ALLOWED",
+          "execution_location": "USER_DEVICE",
+          "exposed_capability": "cp-target-adaptation",
+          "feasibility_state": "FEASIBLE_WITH_SETUP",
+          "mechanism": "DIRECT_LOCAL",
+          "operation_id": "cp-target-adaptation",
+          "permission_ids": [
+            "workspace:read"
+          ],
+          "setup_owner": "OWNER",
+          "setup_requirements": [
+            "Select a local project and authorize read access to the test fixture.",
+            "Resolve and invoke Python 3.11 or newer from the installed Skill; return JSON to the same Skill."
+          ],
+          "target_runtime": "ChatGPT Work Local/Desktop",
+          "transport": "DIRECT_ARGV"
+        },
+        {
+          "adapter_id": "direct-local",
+          "adapter_version": "2",
+          "dependency_ids": [
+            "local-python"
+          ],
+          "evidence_policy": "DEFERRED_ALLOWED",
+          "execution_location": "USER_DEVICE",
+          "exposed_capability": "cp-target-adaptation",
+          "feasibility_state": "FEASIBLE_WITH_SETUP",
+          "mechanism": "DIRECT_LOCAL",
+          "operation_id": "cp-target-adaptation",
+          "permission_ids": [
+            "workspace:read"
+          ],
+          "setup_owner": "OWNER",
+          "setup_requirements": [
+            "Select a local project and authorize read access to the test fixture.",
+            "Resolve and invoke Python 3.11 or newer from the installed Skill; return JSON to the same Skill."
+          ],
+          "target_runtime": "Codex",
+          "transport": "DIRECT_ARGV"
+        }
+      ],
+      "redistribution": {
+        "evidence": "DEC-E5 private update scope for the approved character-performance delta.",
+        "state": "APPROVED"
+      },
+      "required": true,
+      "requirement_ids": [
+        "CP-REQ-10",
+        "CP-REQ-11",
+        "CP-REQ-15"
+      ],
+      "runtime_capability": null,
+      "runtime_targets": [
+        "ChatGPT Work Local/Desktop",
+        "Codex"
+      ],
+      "schema": "plugin-builder-application-tool-v2",
+      "side_effects": [],
+      "skill_bindings": [
+        "character-performance-direction"
+      ],
+      "verification": {
+        "argv": [
+          "{python}",
+          "tools/cp_checks.py",
+          "target-adaptation"
         ],
         "kind": "PYTHON_ARGV",
         "network": false
       }
     }
   ],
-  "tools_sha256": "a132ace88dc00860f09a271612762647a4272cc199b01c009af30538b6185d48"
+  "tools_sha256": "994201a3b79ebc0bea959ae15bfb7aa589903544cd160330ea2dab8f101196fd"
 }

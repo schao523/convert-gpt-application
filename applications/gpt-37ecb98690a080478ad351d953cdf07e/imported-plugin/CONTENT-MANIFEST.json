@@ -1,15 +1,20 @@
 {
-  "file_count_excluding_manifest": 110,
+  "file_count_excluding_manifest": 122,
   "files": [
     {
       "path": ".codex-plugin/plugin.json",
-      "sha256": "d7bae0c94f82a5b71b73207b2feb8339dc7b2e57fe687a85562accf560832157",
+      "sha256": "0b12d183c50396a8af43bb3d1143d9646009749b0912de5be6d83e96851fa453",
       "size": 2135
     },
     {
       "path": "assets/gpt-icon.png",
       "sha256": "dd705cb5d209da1d5e0f3f9e5057d4d69bdc0f85e28764002de0dd1c09135259",
       "size": 554398
+    },
+    {
+      "path": "assets/verification/e5-silent-test.mp4",
+      "sha256": "bfa3e0eb623a7c6f893c5da439df5bfc4784b46365715fea91c515af9ebcffb1",
+      "size": 5039
     },
     {
       "path": "docs/acceptance-tests.md",
@@ -203,7 +208,7 @@
     },
     {
       "path": "plugin.json",
-      "sha256": "33c26ae59b6124f6a216236b26cba0cb0bcaa83524b4b5f345a64d449f10691b",
+      "sha256": "3caf8749948c192e525638cb6aff54ed8e7fdbe827b4deddb319e3a6a1d9f495",
       "size": 2415
     },
     {
@@ -220,6 +225,56 @@
       "path": "scripts/screenplay_guard.py",
       "sha256": "0121e5b217c5f3dca9a129433e99e30555681e211e5ce14a9db479c8913e251c",
       "size": 14326
+    },
+    {
+      "path": "skills/character-performance-direction/SKILL.md",
+      "sha256": "6ac2c514c5e9073191f82a95a8bae5f2b9258afca1802864ef43b09cd3cf446a",
+      "size": 5820
+    },
+    {
+      "path": "skills/character-performance-direction/agents/openai.yaml",
+      "sha256": "c38fcc1cc91435a119f1cd11ed6f2f652bce9f4fa9557970c4b9e06b5b74d12b",
+      "size": 241
+    },
+    {
+      "path": "skills/character-performance-direction/references/E3_Vibe_Character_Performance_Director_Delta_Behavioral_Design_v0.1.md",
+      "sha256": "3686df978a96e3b679dfb3b9de686199e30c2fc11309be3a54be74e191563a3e",
+      "size": 34039
+    },
+    {
+      "path": "skills/character-performance-direction/references/E4.1_Knowledge_A_Character_Design_Visual_Continuity_v0.1.md",
+      "sha256": "f29472d4df9a288c0c78597ca48a22903a3d5eccee006304308a60a922027129",
+      "size": 5683
+    },
+    {
+      "path": "skills/character-performance-direction/references/E4.1_Knowledge_B_Semantic_Speech_Expressive_Performance_v0.1.md",
+      "sha256": "ffe1fc807dc2c51929c4a6da4741022629d86c9d2c4d39bba7e2ba7be41e525b",
+      "size": 7676
+    },
+    {
+      "path": "skills/character-performance-direction/references/E4.1_Knowledge_C_Audiovisual_Performance_Quality_Review_v0.1.md",
+      "sha256": "dd4cea46a9a989f9c940e830beff7fd8ce6ee741a5e5fc1affe7a4fefe29d208",
+      "size": 7501
+    },
+    {
+      "path": "skills/character-performance-direction/references/E4_Vibe_Character_Performance_Director_Delta_Plugin_Design_Specification_v0.2.md",
+      "sha256": "059820429dd50cb8ef5013797663168d8d0b090cc23aabb66ec39c189cc98f14",
+      "size": 59545
+    },
+    {
+      "path": "skills/character-performance-direction/references/E4_Vibe_Character_Performance_Director_Reference_Material_Evaluation_Usage_Map_v0.2.md",
+      "sha256": "0db034ee384104a159ff251b8b4a0b3b965b1d9b08f07eb347d68b853900c177",
+      "size": 39839
+    },
+    {
+      "path": "skills/character-performance-direction/references/E4_Vibe_Character_Performance_Director_Workflow_Blueprint_v0.2.json",
+      "sha256": "d9242000a6525e351cbc02906b0cfbbb2fd6737995806263a5cc0c5114b172b5",
+      "size": 153000
+    },
+    {
+      "path": "skills/character-performance-direction/references/consultation-bindings.json",
+      "sha256": "fbe91b6ae1ff5181c88b60c945f279a19e52e8c0ce429c3a026d5f77de964b90",
+      "size": 45139
     },
     {
       "path": "skills/cinematic-direction-quality/SKILL.md",
@@ -288,8 +343,8 @@
     },
     {
       "path": "skills/director-orchestrator-state/SKILL.md",
-      "sha256": "5ec477bdb70392ba3b4a7024ba18c3da03a5ceb7ca4ad028aa8584fea6ea778d",
-      "size": 7208
+      "sha256": "ec38bff65400679d279ce216a8a423fcc09c670f5c9357d644b76c7cfe848e02",
+      "size": 7987
     },
     {
       "path": "skills/director-orchestrator-state/agents/openai.yaml",
@@ -550,9 +605,11 @@
       "path": "skills/target-capability-adaptation/scripts/production_engine.py",
       "sha256": "8e30843103335cc79b6002e0bf43b47fa29b7c13b85f36e4007efd407e15c546",
       "size": 3818
+    },
+    {
+      "path": "tools/cp_checks.py",
+      "sha256": "578a5dbb29902effbbe5d2f6b4dbdbf317eae968d3ceb701b3b5f42f96032732",
+      "size": 12281
     }
-  ],
-  "format": "deterministic-content-manifest-v2",
-  "plugin": "gpt-37ecb98690a080478ad351d953cdf07e",
-  "version": "1.0.5"
+  ]
 }

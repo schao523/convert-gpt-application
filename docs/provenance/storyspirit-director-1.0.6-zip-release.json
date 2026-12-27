@@ -1,0 +1,63 @@
+{
+  "archive_sha256": "76a769e04603e7af18d401f5b897faa55e2f2c51846184bd46d1ef06b4e7a76b",
+  "imported_tree_sha256": "e438a495666832da5c8f56eb4f1460905c31d813401b65b0d9e420eb7973c802",
+  "installed_runtime": "NOT VERIFIED",
+  "legacy_executables": [
+    {
+      "path": "docs/guard-stage-acceptance.py",
+      "published_git_blob": "3a595e9718de190f11a55d377af2e3b0d838c946",
+      "sha256": "23148e8c3580fbd04db914f1f900dd9fb162f06ccdbe6d37440757173400ebd8",
+      "size": 6102
+    },
+    {
+      "path": "scripts/production_engine.py",
+      "published_git_blob": "2fb823ccfaed511457e50578dc39a59304561d12",
+      "sha256": "8e30843103335cc79b6002e0bf43b47fa29b7c13b85f36e4007efd407e15c546",
+      "size": 3818
+    },
+    {
+      "path": "scripts/reference_consultation_probe.py",
+      "published_git_blob": "a21010fbac14b0167291c30ab0032df468639304",
+      "sha256": "ff9040a864d00ad7a3cfc734530a02c17e3fc7c8ab154e335eb9fa4cc7384b7d",
+      "size": 2208
+    },
+    {
+      "path": "scripts/screenplay_guard.py",
+      "published_git_blob": "a2e37f1344e23fd0dd0859d798e78a056cb6bae8",
+      "sha256": "0121e5b217c5f3dca9a129433e99e30555681e211e5ce14a9db479c8913e251c",
+      "size": 14326
+    },
+    {
+      "path": "skills/director-orchestrator-state/scripts/production_engine.py",
+      "published_git_blob": "2fb823ccfaed511457e50578dc39a59304561d12",
+      "sha256": "8e30843103335cc79b6002e0bf43b47fa29b7c13b85f36e4007efd407e15c546",
+      "size": 3818
+    },
+    {
+      "path": "skills/production-execution-review/scripts/production_engine.py",
+      "published_git_blob": "2fb823ccfaed511457e50578dc39a59304561d12",
+      "sha256": "8e30843103335cc79b6002e0bf43b47fa29b7c13b85f36e4007efd407e15c546",
+      "size": 3818
+    },
+    {
+      "path": "skills/production-spec-packaging/scripts/production_engine.py",
+      "published_git_blob": "2fb823ccfaed511457e50578dc39a59304561d12",
+      "sha256": "8e30843103335cc79b6002e0bf43b47fa29b7c13b85f36e4007efd407e15c546",
+      "size": 3818
+    },
+    {
+      "path": "skills/target-capability-adaptation/scripts/production_engine.py",
+      "published_git_blob": "2fb823ccfaed511457e50578dc39a59304561d12",
+      "sha256": "8e30843103335cc79b6002e0bf43b47fa29b7c13b85f36e4007efd407e15c546",
+      "size": 3818
+    }
+  ],
+  "marketplace_id": "obvious-one",
+  "new_declared_executable": "tools/cp_checks.py",
+  "owner_confirmed_mit_for_new_content": true,
+  "published_baseline": "1.0.5",
+  "sidecar_sha256": "8e8f5c34f40f709e2849cf56a57346dd0524cf4960a60d61144b09d8d8c8eeda",
+  "status": "APPROVED",
+  "target_runtime": "CODEX",
+  "zip_files": 125
+}

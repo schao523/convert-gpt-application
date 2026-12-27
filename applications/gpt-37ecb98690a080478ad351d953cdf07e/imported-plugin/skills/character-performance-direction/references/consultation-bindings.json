@@ -1,0 +1,747 @@
+{
+  "decision_groups": {
+    "K-CHAR": {
+      "instruction_modules": [
+        "CP-IM02",
+        "CP-IM07"
+      ],
+      "stage_or_decision": "\u9020\u578b\u3001\u4f86\u6e90\u3001Profile\u3001\u9020\u578b\u6279\u51c6",
+      "uses": [
+        {
+          "consultation_condition": "\u8a2d\u8a08\u3001\u6cbf\u7528\u6216\u5be9\u95b1\u89d2\u8272\u9020\u578b",
+          "knowledge_supplied": "\u00a74.1.5/9.1 identity/continuity/allowed variation",
+          "limitations_and_conflicts": "\u4e0d\u8b49\u660e\u6a21\u578b\u8eab\u4efd\u63a7\u5236",
+          "material_id": "RM-P01",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "supported_output_or_decision": "\u56fa\u5b9a\u7279\u5fb5\u53ca\u5141\u8a31\u8b8a\u7570",
+          "use_mode": "exact-structured-retrieval"
+        },
+        {
+          "consultation_condition": "\u6311\u9078\u6216\u4fdd\u7559\u98a8\u683c",
+          "knowledge_supplied": "\u8996\u89ba\u98a8\u683c\u9078\u9805",
+          "limitations_and_conflicts": "\u4e0d\u53ef\u53d6\u4ee3\u9020\u578b\u6279\u51c6",
+          "material_id": "RM-C08",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "supported_output_or_decision": "\u98a8\u683c\u53d6\u6368",
+          "use_mode": "advisory"
+        },
+        {
+          "consultation_condition": "\u8a2d\u8a08\u89d2\u8272\u7684\u8aaa\u8a71\u3001\u60c5\u7dd2\u6216\u59ff\u614b",
+          "knowledge_supplied": "\u8868\u6f14\u7279\u8cea/\u59ff\u614b",
+          "limitations_and_conflicts": "\u4e0d\u8b49\u660e\u771f\u4eba\u7279\u8cea",
+          "material_id": "RM-C05",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "supported_output_or_decision": "\u8868\u6f14\u7279\u8cea",
+          "use_mode": "advisory"
+        },
+        {
+          "consultation_condition": "\u89d2\u8272\u9020\u578b/\u6cbf\u7528/\u6838\u51c6",
+          "knowledge_supplied": "\u00a72\u20135 \u4e09\u9014\u5f91\u3001\u9328\u9ede\u3001\u53ef\u8b8a\u6027\u3001visual basis",
+          "limitations_and_conflicts": "\u4e0d\u4fdd\u8b49\u50cf\u771f\u4eba\u6216\u8de8\u7247\u9396\u5b9a\uff1b\u9700 P05 \u6b0a\u5229/\u7248\u6b21",
+          "material_id": "RM-CP01",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "supported_output_or_decision": "\u53ef\u5be9\u95b1 Profile/\u4f86\u6e90/\u9328\u9ede/\u5be6\u5716\u6216\u6982\u5ff5",
+          "use_mode": "advisory"
+        }
+      ]
+    },
+    "K-CHAR-ACTION": {
+      "instruction_modules": [
+        "CP-IM02",
+        "CP-IM05",
+        "CP-IM06",
+        "CP-IM07"
+      ],
+      "stage_or_decision": "\u5916\u90e8\u89d2\u8272\u5716/\u53c3\u8003\u80fd\u529b\u3001\u8cbb\u7528\u3001\u4e0a\u50b3/\u7d50\u679c",
+      "uses": [
+        {
+          "consultation_condition": "\u9078\u64c7\u9700\u5be6\u969b\u53c3\u8003\u6216\u5916\u90e8\u5716\u50cf\u5de5\u5177\u6642",
+          "knowledge_supplied": "\u80fd\u529b\u3001\u63a7\u5236\u3001\u76f8\u5bb9\u3001\u5dee\u7570",
+          "limitations_and_conflicts": "P03 \u4e3b\u8981\u5f71\u7247\u77e5\u8b58\uff1b\u50c5\u9069\u7528\u4e00\u822c\u80fd\u529b\u5224\u65b7\uff0c\u975e\u5716\u50cf API \u4e8b\u5be6",
+          "material_id": "RM-P03",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "supported_output_or_decision": "\u7576\u524d\u80fd\u529b\u3001unknown\u3001\u53ef\u884c\u66ff\u4ee3",
+          "use_mode": "exact-structured-retrieval"
+        },
+        {
+          "consultation_condition": "\u5916\u90e8/\u4ed8\u8cbb/\u4e0a\u50b3/\u7d50\u679c\u63a5\u6536\u6216 retry",
+          "knowledge_supplied": "\u6388\u6b0a\u3001job\u3001\u5916\u50b3\u3001\u9810\u7b97",
+          "limitations_and_conflicts": "\u7121\u6388\u6b0a\u4e0d\u505a\uff1bP04 \u4e00\u822c\u5916\u90e8\u6cbb\u7406\u8a9e\u610f",
+          "material_id": "RM-P04",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "supported_output_or_decision": "\u5177\u9ad4\u52d5\u4f5c\u8a31\u53ef\u8207\u7d50\u679c lineage",
+          "use_mode": "exact-structured-retrieval"
+        },
+        {
+          "consultation_condition": "\u6d3e\u751f\u9020\u578b\u6216\u9a57\u6536\u56de\u50b3\u53c3\u8003",
+          "knowledge_supplied": "\u6838\u51c6\u89d2\u8272\u53ca\u53c3\u8003\u610f\u5716",
+          "limitations_and_conflicts": "\u5be6\u5716\u548c\u6587\u5b57\u6982\u5ff5\u5206\u958b",
+          "material_id": "RM-P01",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "supported_output_or_decision": "\u4e0d\u8986\u5beb\u89d2\u8272\u6b63\u5178",
+          "use_mode": "exact-structured-retrieval"
+        },
+        {
+          "consultation_condition": "\u8a55\u4f30\u53c3\u8003\u7d20\u6750/\u56de\u50b3\u5716",
+          "knowledge_supplied": "\u00a72/4/5 \u53c3\u8003\u3001\u8996\u89ba\u4f9d\u64da\u8207\u53ef\u6f14\u7e79\u6027",
+          "limitations_and_conflicts": "\u5be6\u969b\u9700\u770b\u5716\uff0c\u4e0d\u4ee5\u63d0\u793a\u7576\u5716",
+          "material_id": "RM-CP01",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "supported_output_or_decision": "visual basis\u3001\u9700\u88dc\u8b49\u4e8b\u9805",
+          "use_mode": "advisory"
+        }
+      ]
+    },
+    "K-CREATIVE": {
+      "instruction_modules": [
+        "CP-IM02",
+        "CP-IM03",
+        "CP-IM05",
+        "CP-IM08"
+      ],
+      "stage_or_decision": "\u76f8\u61c9\u5275\u610f\u6c7a\u7b56\u6216\u5be6\u969b\u8a55\u6838\uff08\u8de8 P2/P3/P5/P7\uff09",
+      "uses": [
+        {
+          "consultation_condition": "material visual pacing design/audit",
+          "knowledge_supplied": "\u8996\u89ba\u7bc0\u594f\u8207 Level 5 \u975c\u9ed8\u8a9e\u7fa9",
+          "limitations_and_conflicts": "\u8207 C06 Level 5 \u885d\u7a81\uff0cC01 \u5b9a\u8996\u89ba\u7bc0\u594f",
+          "material_id": "RM-C01",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "supported_output_or_decision": "\u7bc0\u594f\u9078\u64c7\u53ca\u975c\u9ed8\u7406\u7531",
+          "use_mode": "advisory"
+        },
+        {
+          "consultation_condition": "\u5be6\u969b\u9078 camera motion/viewpoint \u6216\u8a55\u95b1",
+          "knowledge_supplied": "\u93e1\u982d\u904b\u52d5/\u8853\u8a9e",
+          "limitations_and_conflicts": "\u4e0d\u8b49\u660e\u76ee\u6a19\u53ef\u63a7",
+          "material_id": "RM-C02",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "supported_output_or_decision": "\u76f8\u61c9\u93e1\u982d\u8207\u9069\u914d\u7406\u7531",
+          "use_mode": "advisory"
+        },
+        {
+          "consultation_condition": "\u5be6\u969b framing/composition design/audit",
+          "knowledge_supplied": "\u69cb\u5716\u3001\u756b\u5e45\u8207\u7a7a\u9593",
+          "limitations_and_conflicts": "\u4e0d\u5f37\u8feb\u591a\u5e55",
+          "material_id": "RM-C03",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "supported_output_or_decision": "\u81c9/\u5634\u53ef\u8b80\u7684\u69cb\u5716\u53d6\u6368",
+          "use_mode": "advisory"
+        },
+        {
+          "consultation_condition": "\u5be6\u969b lighting/mood design/audit",
+          "knowledge_supplied": "\u5149\u5f71\u8207\u6c23\u6c1b",
+          "limitations_and_conflicts": "\u4e0d\u8986\u84cb\u8a9e\u7fa9",
+          "material_id": "RM-C04",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "supported_output_or_decision": "\u6709\u5229\u6f14\u7e79\u3001\u9762\u90e8\u53ef\u8b80\u4e4b\u5149\u5f71",
+          "use_mode": "advisory"
+        },
+        {
+          "consultation_condition": "\u5be6\u969b\u8072\u97f3/\u97f3\u6a02\u8f49\u8b6f\u6216\u8a55\u95b1",
+          "knowledge_supplied": "Voice cues/\u97f3\u5c64",
+          "limitations_and_conflicts": "\u4e0d\u76f2\u5957 Level 5 \u97f3\u6a02",
+          "material_id": "RM-C06",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "supported_output_or_decision": "\u8072\u97f3\u5c64\u53ca\u53e3\u64ad\u53ef\u61c2\u5ea6",
+          "use_mode": "advisory"
+        },
+        {
+          "consultation_condition": "\u5c0d\u767d\u5448\u73fe/\u8f38\u51fa\u6216\u5be9\u6838",
+          "knowledge_supplied": "\u5c0d\u767d\u5f62\u5f0f",
+          "limitations_and_conflicts": "\u539f\u6587\u4e0d\u8b8a",
+          "material_id": "RM-C07",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "supported_output_or_decision": "\u53e3\u64ad/\u5b57\u5e55/\u8a3b\u8a18\u5206\u9694",
+          "use_mode": "advisory"
+        },
+        {
+          "consultation_condition": "\u5be6\u969b\u6f14\u7e79\u8f49\u8b6f\u6216\u8a55\u6838",
+          "knowledge_supplied": "\u8868\u6f14\u8868\u60c5\u3001\u52d5\u4f5c",
+          "limitations_and_conflicts": "\u7d50\u679c\u9808\u5be6\u7247",
+          "material_id": "RM-C05",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "supported_output_or_decision": "\u5c0d\u6279\u51c6 cues \u7684\u8868\u6f14\u5224\u65b7",
+          "use_mode": "advisory"
+        },
+        {
+          "consultation_condition": "\u5be6\u969b\u9078\u64c7/\u6cbf\u7528/\u8f49\u8b6f/\u8a55\u6838\u98a8\u683c",
+          "knowledge_supplied": "\u8996\u89ba\u98a8\u683c",
+          "limitations_and_conflicts": "\u53c3\u8003\u975e\u786c\u5957",
+          "material_id": "RM-C08",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "supported_output_or_decision": "\u4fdd\u6301\u6279\u51c6 style",
+          "use_mode": "advisory"
+        }
+      ]
+    },
+    "K-INTAKE": {
+      "instruction_modules": [
+        "CP-IM01",
+        "CP-IM03"
+      ],
+      "stage_or_decision": "\u539f\u6587\u3001\u7bc4\u570d\u3001\u7cbe\u78ba\u53e3\u64ad",
+      "uses": [
+        {
+          "consultation_condition": "\u6709\u53e3\u64ad\uff0c\u6c7a\u5b9a\u539f\u6587/\u8a3b\u8a18\u5206\u9694",
+          "knowledge_supplied": "\u5c0d\u767d\u8207\u8868\u6f14 cues \u683c\u5f0f",
+          "limitations_and_conflicts": "\u4e0d\u5957\u96d9\u8a9e\u7bc4\u4f8b\u4f5c\u984d\u5916\u53e3\u64ad\uff1b\u820a alias \u4e0d\u7576\u771f\u5be6\u6a94",
+          "material_id": "RM-C07",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "supported_output_or_decision": "\u53e3\u64ad\u3001\u5b57\u5e55\u3001\u975e\u53e3\u64ad\u5206\u6b04",
+          "use_mode": "advisory"
+        },
+        {
+          "consultation_condition": "\u5be6\u969b\u78ba\u5b9a\u53e3\u64ad\u53ca\u8981\u6c42",
+          "knowledge_supplied": "\u00a76.7 exact spoken text \u8207\u5b57\u5e55/\u8a3b\u8a18\u5206\u96e2",
+          "limitations_and_conflicts": "\u4e0d\u5f97\u6f64\u8272\u8986\u5beb",
+          "material_id": "RM-P01",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "supported_output_or_decision": "\u7cbe\u78ba\u539f\u6587 scope",
+          "use_mode": "exact-structured-retrieval"
+        }
+      ]
+    },
+    "K-L1": {
+      "instruction_modules": [
+        "CP-IM04",
+        "CP-IM07"
+      ],
+      "stage_or_decision": "Canonical/L1 \u53ca\u4ea4\u63a5\u5b8c\u6574\u6027",
+      "uses": [
+        {
+          "consultation_condition": "\u5efa\u7acb canonical \u53ca L1",
+          "knowledge_supplied": "\u6b63\u5178 intent\u3001constraint\u3001readiness",
+          "limitations_and_conflicts": "\u4e0d\u4ee5\u6d3e\u751f\u8986\u5beb",
+          "material_id": "RM-P01",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "supported_output_or_decision": "\u89d2\u8272/\u6f14\u7e79/\u4f86\u6e90\u76f8\u4f9d/\u9650\u5236",
+          "use_mode": "exact-structured-retrieval"
+        },
+        {
+          "consultation_condition": "\u5efa\u7acb\u6216\u9a57\u8b49 L1 package",
+          "knowledge_supplied": "\u00a74/6/8/30 \u4ea4\u4ed8\u89d2\u8272\u3001asset/dependency",
+          "limitations_and_conflicts": "\u4e0d\u542b\u4e0d\u660e\u6b0a\u5229\u7d20\u6750",
+          "material_id": "RM-P02",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "supported_output_or_decision": "\u7f3a\u4ef6\u3001asset manifest\u3001\u53ef\u651c\u6027",
+          "use_mode": "exact-structured-retrieval"
+        },
+        {
+          "consultation_condition": "L1 \u5be6\u969b\u78ba\u8a8d\u98a8\u683c",
+          "knowledge_supplied": "\u4fdd\u7559\u98a8\u683c",
+          "limitations_and_conflicts": "\u975e\u6240\u6709\u4efb\u52d9\u9700\u8981\u65b0\u98a8\u683c",
+          "material_id": "RM-C08",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "supported_output_or_decision": "approved style preservation",
+          "use_mode": "advisory"
+        }
+      ]
+    },
+    "K-PERF": {
+      "instruction_modules": [
+        "CP-IM03"
+      ],
+      "stage_or_decision": "\u8a9e\u7fa9\u7bc0\u62cd\u3001\u8072\u97f3\u3001\u8868\u6f14\u53ca\u9a57\u6536\u610f\u5716",
+      "uses": [
+        {
+          "consultation_condition": "\u8a2d\u8a08/\u4fee\u8a02\u6f14\u7e79 cues",
+          "knowledge_supplied": "\u00a76.6\u20136.8 exact performance/dialogue/audio intent",
+          "limitations_and_conflicts": "\u4e0d\u53ef\u6539\u539f\u6587\uff1bE3 \u907a\u6f0f\u6062\u5fa9",
+          "material_id": "RM-P01",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "supported_output_or_decision": "\u53e3\u64ad\u9806\u5e8f\u3001\u8a9e\u7fa9/\u8072\u97f3/\u9650\u5236",
+          "use_mode": "exact-structured-retrieval"
+        },
+        {
+          "consultation_condition": "\u6838\u5b9a\u6f14\u7e79\u6642",
+          "knowledge_supplied": "\u539f\u6587\u89d2\u8272/\u6f14\u7e79\u7248\u6b21\u76f8\u4f9d",
+          "limitations_and_conflicts": "\u9700\u7cbe\u78ba\u6279\u51c6",
+          "material_id": "RM-P05",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "supported_output_or_decision": "cue/source/profile provenance",
+          "use_mode": "exact-structured-retrieval"
+        },
+        {
+          "consultation_condition": "\u8a2d\u8a08\u6f14\u7e79",
+          "knowledge_supplied": "\u60c5\u7dd2\u3001\u8868\u60c5\u3001\u5fae\u52d5\u4f5c\u3001\u59ff\u614b\u3001\u8072\u97f3/tempo",
+          "limitations_and_conflicts": "\u514b\u5236\u800c\u9069\u60c5\u5883",
+          "material_id": "RM-C05",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "supported_output_or_decision": "\u5177\u9ad4\u8868\u6f14",
+          "use_mode": "advisory"
+        },
+        {
+          "consultation_condition": "\u8a2d\u8a08\u53e3\u64ad cues",
+          "knowledge_supplied": "\u53e3\u64ad\uff0f\u5c0d\u767d\u683c\u5f0f\u8207 cues",
+          "limitations_and_conflicts": "P01 \u7cbe\u78ba\u539f\u6587\u512a\u5148",
+          "material_id": "RM-C07",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "supported_output_or_decision": "\u5206\u96e2\u539f\u6587\u8207\u8a3b\u8a18",
+          "use_mode": "advisory"
+        },
+        {
+          "consultation_condition": "\u6709\u53e3\u64ad\u6216\u8072\u97f3\u8a2d\u8a08\uff0c\u5373\u4f7f\u7d14\u4eba\u8072",
+          "knowledge_supplied": "Voice cues/\u8072\u97f3\u5c64\u53ca\u97f3\u6a02\u53d6\u6368",
+          "limitations_and_conflicts": "Level 5 \u4e0d\u5f37\u5957\u5feb\u7bc0\u594f\uff1b\u4e0d\u8981\u6c42\u914d\u6a02",
+          "material_id": "RM-C06",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "supported_output_or_decision": "\u8a9e\u97f3\u6e05\u6670\u8207\u8072\u97f3\u7d04\u675f",
+          "use_mode": "advisory"
+        },
+        {
+          "consultation_condition": "\u6bcf\u6b21\u8a9e\u7fa9\u6f14\u7e79\u8a2d\u8a08",
+          "knowledge_supplied": "\u00a72\u20137 \u8a9e\u7fa9\u2192\u8072\u97f3\u3001\u8868\u60c5\u3001\u773c\u795e\u3001\u52d5\u4f5c\uff1b\u8a9e\u8a00\u53d6\u5411",
+          "limitations_and_conflicts": "\u6307\u5f15\u975e\u767c\u97f3\u5b57\u5178\u6216\u6a21\u578b\u63a7\u5236",
+          "material_id": "RM-CP02",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "supported_output_or_decision": "\u9010\u6bb5\u8a9e\u7fa9\u9328\u9ede\u3001\u8a9e\u97f3/\u8868\u60c5/\u52d5\u4f5c\u3001\u767c\u97f3\u5f85\u78ba\u8a8d",
+          "use_mode": "advisory"
+        },
+        {
+          "consultation_condition": "\u5f62\u6210\u9a57\u6536\u610f\u5716",
+          "knowledge_supplied": "\u00a72/4/7 \u53ef\u89c0\u5bdf\u54c1\u8cea\u8207 evidence limits",
+          "limitations_and_conflicts": "\u4e0d\u80fd\u4ee5\u8a2d\u8a08\u4ee3\u66ff\u5be6\u7247",
+          "material_id": "RM-CP03",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "supported_output_or_decision": "\u53ef\u6838\u5c0d\u6838\u5fc3\u54c1\u8cea\u689d\u4ef6",
+          "use_mode": "advisory"
+        }
+      ]
+    },
+    "K-PRODUCTION": {
+      "instruction_modules": [
+        "CP-IM06",
+        "CP-IM07"
+      ],
+      "stage_or_decision": "\u5c0f\u6a23/\u5168\u7247\u3001\u6388\u6b0a\u53ca\u5be6\u969b\u4f5c\u696d",
+      "uses": [
+        {
+          "consultation_condition": "\u8a66\u6f14/\u5168\u7247/\u5916\u90e8\u4ea4\u63a5\u6216\u7d50\u679c/retry",
+          "knowledge_supplied": "\u00a79/20/23/27/31/35\u201336 approval/job/\u6210\u672c/\u5916\u50b3",
+          "limitations_and_conflicts": "\u9810\u8a08 vs \u5be6\u6263\uff0c\u4e0d\u76f2\u91cd\u8a66",
+          "material_id": "RM-P04",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "supported_output_or_decision": "\u6bcf\u6b21\u7bc4\u570d/\u5be6\u969b\u72c0\u614b\u8207\u6210\u672c",
+          "use_mode": "exact-structured-retrieval"
+        },
+        {
+          "consultation_condition": "\u8a66\u7247\u8207\u5168\u7247\u5340\u9694",
+          "knowledge_supplied": "exact approved scope",
+          "limitations_and_conflicts": "\u4e0d\u5f97\u6539\u5b57\u3001\u6838\u51c6\u4e0d\u53ef\u8de8\u7bc4\u570d",
+          "material_id": "RM-P01",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "supported_output_or_decision": "\u8f38\u5165/\u539f\u6587/\u89d2\u8272/\u8981\u6c42\u4e00\u81f4",
+          "use_mode": "exact-structured-retrieval"
+        },
+        {
+          "consultation_condition": "\u78ba\u8a8d/\u91cd\u65b0\u78ba\u8a8d\u76ee\u6a19\u53ca\u884c\u52d5\u80fd\u529b",
+          "knowledge_supplied": "\u7576\u671f\u80fd\u529b\u53ca currentness",
+          "limitations_and_conflicts": "\u9700\u7576\u671f\u8b49\u64da",
+          "material_id": "RM-P03",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "supported_output_or_decision": "verified/unknown",
+          "use_mode": "exact-structured-retrieval"
+        },
+        {
+          "consultation_condition": "\u8a66\u6a23\u6216\u5168\u7247\u8a08\u756b\u53ca\u56de\u50b3\u8b49\u64da",
+          "knowledge_supplied": "\u00a72/4/7 \u53d6\u6a23\u8207\u54c1\u8cea\u8b49\u64da",
+          "limitations_and_conflicts": "\u6a23\u7247\u4e0d\u662f\u5168\u7247",
+          "material_id": "RM-CP03",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "supported_output_or_decision": "\u5be6\u969b\u8981\u8a55\u4f55\u9805\u3001\u5b8c\u6574 vs \u5c0f\u6a23",
+          "use_mode": "advisory"
+        }
+      ]
+    },
+    "K-REVIEW": {
+      "instruction_modules": [
+        "CP-IM08",
+        "CP-IM07"
+      ],
+      "stage_or_decision": "\u5c0f\u6a23/\u5b8c\u6574/\u7368\u7acb review-only \u8207\u8b49\u64da",
+      "uses": [
+        {
+          "consultation_condition": "\u8a55\u5be6\u7247\u53ca\u53ef\u5f97\u6279\u51c6\u57fa\u6e96",
+          "knowledge_supplied": "\u00a76.6\u20136.8/9.1/15 fidelity \u8207\u7d50\u679c\u908a\u754c",
+          "limitations_and_conflicts": "\u7f3a\u57fa\u6e96\u6a19 NOT VERIFIED",
+          "material_id": "RM-P01",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "supported_output_or_decision": "\u539f\u6587/\u9020\u578b/\u8a9e\u7fa9\u4e4b\u6bd4\u5c0d",
+          "use_mode": "exact-structured-retrieval"
+        },
+        {
+          "consultation_condition": "\u8a55\u5be6\u969b\u5a92\u9ad4\u53ca\u7d50\u679c",
+          "knowledge_supplied": "\u00a728\u201329/31 technical success vs acceptance",
+          "limitations_and_conflicts": "review-only \u4e0d\u5047\u9020 job",
+          "material_id": "RM-P04",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "supported_output_or_decision": "review evidence/\u975e\u751f\u6210\u6210\u529f",
+          "use_mode": "exact-structured-retrieval"
+        },
+        {
+          "consultation_condition": "\u56de\u5be9\u53ca\u7d50\u8ad6",
+          "knowledge_supplied": "\u5be6\u969b\u7d50\u679c\u8207\u6279\u51c6\u7248\u6b21 lineage",
+          "limitations_and_conflicts": "\u672a\u77e5\u660e\u793a",
+          "material_id": "RM-P05",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "supported_output_or_decision": "\u6bcf\u9805\u5be6\u8b49\u8207 exact revision",
+          "use_mode": "exact-structured-retrieval"
+        },
+        {
+          "consultation_condition": "\u8a55\u8a9e\u7fa9/\u8868\u60c5",
+          "knowledge_supplied": "\u89d2\u8272\u6f14\u7e79",
+          "limitations_and_conflicts": "\u9700\u5be6\u7247",
+          "material_id": "RM-C05",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "supported_output_or_decision": "\u8a9e\u7fa9\u53ca\u52d5\u4f5c\u9069\u5207",
+          "use_mode": "advisory"
+        },
+        {
+          "consultation_condition": "\u8a55\u8072\u97f3/\u53e3\u64ad",
+          "knowledge_supplied": "\u8a9e\u97f3\u8207\u8072\u97f3\u5c64",
+          "limitations_and_conflicts": "\u4e0d\u7b49\u65bc lip sync",
+          "material_id": "RM-C06",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "supported_output_or_decision": "\u97f3\u8cea/\u53ef\u61c2\u5ea6/\u5e72\u64fe",
+          "use_mode": "advisory"
+        },
+        {
+          "consultation_condition": "\u8a55\u6587\u672c\u5fe0\u5be6\uff08\u6709\u57fa\u6e96\uff09",
+          "knowledge_supplied": "\u5c0d\u767d\u7d50\u69cb",
+          "limitations_and_conflicts": "\u5b57\u5e55\u4e0d\u80fd\u8b49\u660e\u5be6\u8072",
+          "material_id": "RM-C07",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "supported_output_or_decision": "\u7cbe\u78ba\u53e3\u64ad\u8207\u8a3b\u8a18\u5340\u9694",
+          "use_mode": "advisory"
+        },
+        {
+          "consultation_condition": "\u8a55\u9020\u578b\u6216\u98a8\u683c",
+          "knowledge_supplied": "\u89d2\u8272\u8996\u89ba\u98a8\u683c",
+          "limitations_and_conflicts": "\u7121\u57fa\u6e96\u4e0d\u5ba3\u7a31\u7b26\u5408",
+          "material_id": "RM-C08",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "supported_output_or_decision": "\u9069\u5207\u8207\u6279\u51c6\u4f9d\u64da",
+          "use_mode": "advisory"
+        },
+        {
+          "consultation_condition": "\u8a55\u89d2\u8272\u9020\u578b\u3001\u4e00\u81f4\u6027",
+          "knowledge_supplied": "\u00a75 \u89d2\u8272\u9328\u9ede\u8207 drift",
+          "limitations_and_conflicts": "\u4e0d\u5916\u63a8\u8de8\u7247\u8eab\u4efd\u9396\u5b9a",
+          "material_id": "RM-CP01",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "supported_output_or_decision": "\u56fa\u5b9a\u7279\u5fb5\u3001\u5141\u8a31\u8b8a\u5316/\u7f3a\u53e3",
+          "use_mode": "advisory"
+        },
+        {
+          "consultation_condition": "\u8a55\u8a9e\u97f3/\u8868\u6f14",
+          "knowledge_supplied": "\u00a74\u20137 \u8a9e\u97f3\u8a9e\u7fa9\u6f14\u7e79",
+          "limitations_and_conflicts": "\u9700\u771f\u5be6\u807d\u770b",
+          "material_id": "RM-CP02",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "supported_output_or_decision": "\u5b9a\u6027\u8a9e\u97f3\u3001\u60c5\u7dd2\u3001\u8f49\u6298\u8207\u8a9e\u7fa9",
+          "use_mode": "advisory"
+        },
+        {
+          "consultation_condition": "\u4efb\u4e00\u771f\u5be6\u5f71\u7247\u8a55\u95b1\uff08\u542b\u5c40\u90e8\uff09",
+          "knowledge_supplied": "\u00a72\u20136 review rubric\u3001\u8b49\u64da\u8207\u6700\u5c0f\u4fee\u5fa9",
+          "limitations_and_conflicts": "\u7121\u97f3\u8a0a/\u539f\u6587/\u5be6\u7247\u7b49\u4e0d\u5f97\u5047\u5224\uff1breview-only \u7121 G7",
+          "material_id": "RM-CP03",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "supported_output_or_decision": "\u9010\u9805 PASS/FAIL/NOT VERIFIED\u3001\u8b49\u64da\u53ca\u7bc4\u570d",
+          "use_mode": "advisory"
+        }
+      ]
+    },
+    "K-STATE": {
+      "instruction_modules": [
+        "CP-IM07"
+      ],
+      "stage_or_decision": "\u6240\u6709\u72c0\u614b/\u8eab\u4efd/\u4f86\u6e90\u3001\u6838\u51c6/\u76f8\u4f9d\u3001resume/failure/terminal \u6c7a\u7b56",
+      "uses": [
+        {
+          "consultation_condition": "\u4efb\u4f55\u5be6\u969b\u72c0\u614b/\u6838\u51c6/\u4f86\u6e90\u6216\u8cc7\u7522\u6c7a\u7b56\uff0c\u5305\u62ec\u56de\u5fa9\u3001\u5931\u6557\u3001\u7d42\u6b62",
+          "knowledge_supplied": "\u00a722\u201326/53\u201354/62 \u7248\u672c\u3001\u76f8\u4f9d\u3001\u6b0a\u5229\u3001provenance\u3001currentness",
+          "limitations_and_conflicts": "\u4e0d\u8b49\u660e\u6b0a\u5229\u672c\u8eab\u3001\u5be6\u969b job \u6216\u4eba\u985e\u6279\u51c6",
+          "material_id": "RM-P05",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "supported_output_or_decision": "exact revision/\u6279\u51c6\u3001\u9078\u64c7\u6027 stale\u3001\u4e0b\u4e00\u6c7a\u7b56",
+          "use_mode": "exact-structured-retrieval"
+        },
+        {
+          "consultation_condition": "\u5275\u5efa/\u4fee\u6539/\u6aa2\u67e5 canonical requirement",
+          "knowledge_supplied": "\u6b63\u5178\u8a9e\u610f\u3001\u63a7\u5236\u5f37\u5ea6",
+          "limitations_and_conflicts": "\u4e0d\u53ef\u7531\u6d3e\u751f\u8986\u5beb",
+          "material_id": "RM-P01",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "supported_output_or_decision": "\u4fdd\u7559\u539f\u610f\u3001\u7248\u6b21",
+          "use_mode": "exact-structured-retrieval"
+        },
+        {
+          "consultation_condition": "\u5916\u90e8\u4f5c\u696d\u3001\u6210\u672c\u3001\u53d6\u6d88/\u4e0d\u660e\u72c0\u614b",
+          "knowledge_supplied": "job/retry/recovery/cancel",
+          "limitations_and_conflicts": "\u4e0d\u63a8\u5b9a\u5df2\u53d6\u6d88\u6216\u6263\u9ede",
+          "material_id": "RM-P04",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "supported_output_or_decision": "\u78ba\u8a8d job\u3001\u6388\u6b0a\u3001\u9632\u76f2\u91cd\u8a66",
+          "use_mode": "exact-structured-retrieval"
+        },
+        {
+          "consultation_condition": "\u80fd\u529b\u8b8a\u66f4\u6216\u76ee\u6a19\u91cd\u65b0\u78ba\u8a8d",
+          "knowledge_supplied": "\u80fd\u529b\u6642\u6548",
+          "limitations_and_conflicts": "\u9700\u771f\u5be6\u7576\u671f\u8b49\u64da",
+          "material_id": "RM-P03",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "supported_output_or_decision": "currentness/unknown",
+          "use_mode": "exact-structured-retrieval"
+        },
+        {
+          "consultation_condition": "\u5be6\u969b\u5efa\u7acb\u6216\u66f4\u65b0\u53ef\u651c\u4ea4\u63a5\u5305",
+          "knowledge_supplied": "\u5305\u89d2\u8272\u53ca manifest",
+          "limitations_and_conflicts": "\u7121\u7d20\u6750\u4e0d\u5047\u7a31\u5b8c\u6574",
+          "material_id": "RM-P02",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "supported_output_or_decision": "\u4f9d\u8cf4\u8207\u8cc7\u7522/\u7f3a\u4ef6",
+          "use_mode": "exact-structured-retrieval"
+        }
+      ]
+    },
+    "K-TARGET": {
+      "instruction_modules": [
+        "CP-IM05",
+        "CP-IM07"
+      ],
+      "stage_or_decision": "L2 capability/compatibility/\u5dee\u7570",
+      "uses": [
+        {
+          "consultation_condition": "\u76ee\u6a19\u6216\u9069\u914d\u6c7a\u7b56",
+          "knowledge_supplied": "\u00a77\u20139/11\u201316/41 capability strength\u3001semantic loss",
+          "limitations_and_conflicts": "\u975e\u5e73\u53f0\u6c38\u4e45\u4e8b\u5be6",
+          "material_id": "RM-P03",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "supported_output_or_decision": "\u7576\u671f\u8b49\u64da\u3001unknown\u3001\u5dee\u7570\u8a18\u9304",
+          "use_mode": "exact-structured-retrieval"
+        },
+        {
+          "consultation_condition": "\u6d3e\u751f\u76ee\u6a19",
+          "knowledge_supplied": "\u539f\u610f\u8207 constraint strength",
+          "limitations_and_conflicts": "\u6838\u5fc3\u4e0d\u53ef\u9ed8\u8a8d\u964d\u7d1a",
+          "material_id": "RM-P01",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "supported_output_or_decision": "\u4fdd\u7559 exact \u539f\u6587\u53ca canonical",
+          "use_mode": "exact-structured-retrieval"
+        },
+        {
+          "consultation_condition": "\u6d89\u5916\u90e8\u57f7\u884c\u8a08\u756b",
+          "knowledge_supplied": "\u57f7\u884c\u53ca action eligibility",
+          "limitations_and_conflicts": "\u4e0d\u5ba3\u7a31\u751f\u6210",
+          "material_id": "RM-P04",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "supported_output_or_decision": "\u524d\u7f6e\u689d\u4ef6\u8207\u6279\u51c6",
+          "use_mode": "exact-structured-retrieval"
+        },
+        {
+          "consultation_condition": "\u54c1\u8cea\u8981\u6c42\u6620\u5c04\u5230\u76ee\u6a19\u80fd\u529b",
+          "knowledge_supplied": "\u00a74/7 \u6838\u5fc3\u54c1\u8cea\u7684\u53ef\u9a57\u6027",
+          "limitations_and_conflicts": "\u4e0d\u80fd\u4fdd\u8b49\u54c1\u8cea\uff1b\u8b49\u64da\u53e6\u67e5",
+          "material_id": "RM-CP03",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "supported_output_or_decision": "\u8a9e\u97f3/\u540c\u6b65/\u89d2\u8272\u7b49\u7f3a\u53e3",
+          "use_mode": "advisory"
+        }
+      ]
+    }
+  },
+  "materials": {
+    "RM-C01": {
+      "owner_skill": "cinematic-direction-quality",
+      "plugin_path": "skills/cinematic-direction-quality/references/RM-C01_visual_rhythm_support_module.md",
+      "route": "CP",
+      "sha256": "89369beb529ad933e4f8e66181a06054f82aeaf12825b56586f6acf284c703be"
+    },
+    "RM-C02": {
+      "owner_skill": "cinematic-direction-quality",
+      "plugin_path": "skills/cinematic-direction-quality/references/RM-C02_camera_techniques_glossary.md",
+      "route": "CP",
+      "sha256": "553fc28b1bb5b431ddabe889872efe270e21bf255f35c96b9fb1ef0d4c8187ca"
+    },
+    "RM-C03": {
+      "owner_skill": "cinematic-direction-quality",
+      "plugin_path": "skills/cinematic-direction-quality/references/RM-C03_storyboard_composition_reference.md",
+      "route": "CP",
+      "sha256": "d8eab29365fe3652ea27104399038e2969402e392174e0281f6d387057bbd958"
+    },
+    "RM-C04": {
+      "owner_skill": "cinematic-direction-quality",
+      "plugin_path": "skills/cinematic-direction-quality/references/RM-C04_cinematic_lighting_mood_reference.md",
+      "route": "CP",
+      "sha256": "acead014b4a802ff69a347bf446362db07d3d26c2e629cfa5186a917b522ae2e"
+    },
+    "RM-C05": {
+      "owner_skill": "cinematic-direction-quality",
+      "plugin_path": "skills/cinematic-direction-quality/references/RM-C05_character_acting_reference.md",
+      "route": "CP",
+      "sha256": "388cf093698265ab8a6d44d74cbf35314d2f2bec0bedefe753f14c40d80ce918"
+    },
+    "RM-C06": {
+      "owner_skill": "cinematic-direction-quality",
+      "plugin_path": "skills/cinematic-direction-quality/references/RM-C06_sound_music_cues_reference.md",
+      "route": "CP",
+      "sha256": "c0bd0fd2243dffe0e5304d32d68be25c55f4442f7806e10a1f580693b58246cd"
+    },
+    "RM-C07": {
+      "owner_skill": "cinematic-direction-quality",
+      "plugin_path": "skills/cinematic-direction-quality/references/RM-C07_dialogue_script_support_guide.md",
+      "route": "CP",
+      "sha256": "911a88aa9a4d6b594b97c4233cb53ef5e10c9498fa541ba15f2f38ccbc389495"
+    },
+    "RM-C08": {
+      "owner_skill": "cinematic-direction-quality",
+      "plugin_path": "skills/cinematic-direction-quality/references/RM-C08_visual_style_options_reference.md",
+      "route": "CP",
+      "sha256": "6447a81443b0e35492b2d313bf9135a1639e38831d24a308eb4df35bd0cfe02f"
+    },
+    "RM-CP01": {
+      "owner_skill": "character-performance-direction",
+      "plugin_path": "skills/character-performance-direction/references/E4.1_Knowledge_A_Character_Design_Visual_Continuity_v0.1.md",
+      "route": "CP",
+      "sha256": "f29472d4df9a288c0c78597ca48a22903a3d5eccee006304308a60a922027129"
+    },
+    "RM-CP02": {
+      "owner_skill": "character-performance-direction",
+      "plugin_path": "skills/character-performance-direction/references/E4.1_Knowledge_B_Semantic_Speech_Expressive_Performance_v0.1.md",
+      "route": "CP",
+      "sha256": "ffe1fc807dc2c51929c4a6da4741022629d86c9d2c4d39bba7e2ba7be41e525b"
+    },
+    "RM-CP03": {
+      "owner_skill": "character-performance-direction",
+      "plugin_path": "skills/character-performance-direction/references/E4.1_Knowledge_C_Audiovisual_Performance_Quality_Review_v0.1.md",
+      "route": "CP",
+      "sha256": "dd4cea46a9a989f9c940e830beff7fd8ce6ee741a5e5fc1affe7a4fefe29d208"
+    },
+    "RM-P01": {
+      "owner_skill": "production-spec-packaging",
+      "plugin_path": "skills/production-spec-packaging/references/RM-P01_canonical_production_specification_standard.md",
+      "route": "CP",
+      "sha256": "3a9c270ebbed207475a1943fb44db302726f56749d30cf68cc428bdaf6a0f428"
+    },
+    "RM-P02": {
+      "owner_skill": "production-spec-packaging",
+      "plugin_path": "skills/production-spec-packaging/references/RM-P02_portable_production_package_standard.md",
+      "route": "CP",
+      "sha256": "62b0e900be8fee0013d7db4476521bcb5cd800a270491faed438377c55bfbd45"
+    },
+    "RM-P03": {
+      "owner_skill": "target-capability-adaptation",
+      "plugin_path": "skills/target-capability-adaptation/references/RM-P03_target_capability_adaptation_standard.md",
+      "route": "CP",
+      "sha256": "55cb17de9295d99824d5843fc821a93c3e9431781f05b02639ffac469390aad2"
+    },
+    "RM-P04": {
+      "owner_skill": "production-execution-review",
+      "plugin_path": "skills/production-execution-review/references/RM-P04_production_execution_result_contract.md",
+      "route": "CP",
+      "sha256": "e3925c8b799b35a6762f609e691de401f5d05b1b4af7c4abb341b2db402e9a75"
+    },
+    "RM-P05": {
+      "owner_skill": "director-orchestrator-state",
+      "plugin_path": "skills/director-orchestrator-state/references/RM-P05_project_state_asset_provenance_standard.md",
+      "route": "CP",
+      "sha256": "1b73fa6896374f7226fed13ced8fa26779914578de2c39d13b34c14ebee681d7"
+    },
+    "RM-S01": {
+      "owner_skill": "story-and-creative-development",
+      "plugin_path": "skills/story-and-creative-development/references/RM-S01_bible_story_templates_list.md",
+      "route": "LEGACY",
+      "sha256": "2c2c0f84e86dd6c2c6ced31dd926e686fb7b6f325576eeb26d59ffe9aa902259"
+    },
+    "RM-S02": {
+      "owner_skill": "story-and-creative-development",
+      "plugin_path": "skills/story-and-creative-development/references/RM-S02_bible_story_template_rubric.md",
+      "route": "LEGACY",
+      "sha256": "bba95fb28d6bb8536d2907e4acbb6ec5cbb7d0187e0d4c57ba131c28eedff2c8"
+    },
+    "RM-S03": {
+      "owner_skill": "story-and-creative-development",
+      "plugin_path": "skills/story-and-creative-development/references/RM-S03_inspirational_story_templates_list.md",
+      "route": "LEGACY",
+      "sha256": "c3016d5a0d5f3bff093fd6972efe2824cf0966031da3026845f3acdfbea84416"
+    },
+    "RM-S04": {
+      "owner_skill": "story-and-creative-development",
+      "plugin_path": "skills/story-and-creative-development/references/RM-S04_inspirational_story_rubric.md",
+      "route": "LEGACY",
+      "sha256": "3eb9494827e82e7341032ca8a82c31114a7c37dbe2d7805a4194c3894dd2222b"
+    },
+    "RM-W01": {
+      "owner_skill": "professional-screenwriting",
+      "plugin_path": "skills/professional-screenwriting/references/RM-W01_Professional_Screenwriting_Fundamentals_v0.3.1_FDR-01_DRAFT.md",
+      "route": "LEGACY",
+      "sha256": "bcc19b4fb62f6c82196e9b31cb8063f6cae193552e80cc40fd46090106c50b4c"
+    },
+    "RM-W02": {
+      "owner_skill": "professional-screenwriting",
+      "plugin_path": "skills/professional-screenwriting/references/RM-W02_Dramatic_Storytelling_and_Dialogue_v0.3.2_RIC-01_DRAFT.md",
+      "route": "LEGACY",
+      "sha256": "4703476af7435fabfe0577d4bf28c6a2cddca47f2d736af346e8040e58b401d1"
+    },
+    "RM-W03": {
+      "owner_skill": "professional-screenwriting",
+      "plugin_path": "skills/professional-screenwriting/references/RM-W03_Screenplay_Evaluation_and_Controlled_Revision_v0.3.2_RIC-01_DRAFT.md",
+      "route": "LEGACY",
+      "sha256": "3c6ebd9f6574b9a47ccb3b1d0633e66e1bd4eef669a89e26384cbda620f1596b"
+    }
+  },
+  "schema_version": 1
+}
