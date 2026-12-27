@@ -1,0 +1,3015 @@
+{
+  "workflow_id": "WF-CP01",
+  "version": "v0.2",
+  "state": "draft",
+  "mission_outcome": "從指定原文與符合情境且使用者核准的單一角色，形成可審閱、忠實原文的演繹，經實際完整影音成片審查後獲得 owner 最終接受。L1/L2 handoff 或局部設計是有效獨立交付，但並不等於完成此影片任務。",
+  "actors": [
+    "內容創作者／Owner",
+    "AI 角色演繹導演",
+    "外部製作環境或操作者（在能力與授權成立時）",
+    "具實際影音審閱能力的 owner 或授權評審"
+  ],
+  "inputs": {
+    "required": [
+      "指定口播原文或經確認文本",
+      "角色構想／角色來源及合法使用條件",
+      "演繹目的與目標受眾",
+      "目標語言與演繹必要限制（意圖層）"
+    ],
+    "optional": [
+      "已有角色資料或授權照片",
+      "角色參考圖/聲音參考",
+      "預定時長/比例/解析度/預算",
+      "指定製作環境（在承接階段才啟用）",
+      "既有試片和影片證據"
+    ]
+  },
+  "states": [
+    {
+      "id": "START",
+      "kind": "start",
+      "interaction_protocol": "UIP-CP01",
+      "wait": false,
+      "transitions": {
+        "begin": "INTENT"
+      },
+      "behavior": "開始或以已辨識的項目版本恢復；尚無授權。",
+      "outputs": [],
+      "instruction_modules": [
+        "CP-IM01"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "INTENT",
+      "kind": "wait",
+      "interaction_protocol": "UIP-CP01",
+      "wait": true,
+      "transitions": {
+        "既有故事工作": "END_STORY_ROUTE",
+        "只要局部設計": "SOURCE_REVIEW",
+        "獨立演繹": "SOURCE_REVIEW",
+        "stop": "END_STOP",
+        "decline_unsafe_action": "END_DECLINED",
+        "pause": "PAUSE_INTENT",
+        "只要角色造型": "LOCAL_CHAR_INPUT",
+        "只審閱既有影片": "REVIEW_ONLY_INPUT"
+      },
+      "behavior": "辨識使用者意圖、原文、語言、目的、受眾、角色來源與輸出；只在缺重大資訊時問一題，直接供給可視為回答；故事整合保留既有路由。 明確只造型→LOCAL_CHAR_INPUT（無需口播原文）；只審閱既有影片→REVIEW_ONLY_INPUT（有界報告）；「只要局部設計」這條原轉移限定需原文的演繹設計；不明確只問一題。",
+      "outputs": [
+        "任務意圖及範圍"
+      ],
+      "instruction_modules": [
+        "CP-IM01"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE",
+        "K-INTAKE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "SOURCE_REVIEW",
+      "kind": "wait",
+      "interaction_protocol": "UIP-CP02",
+      "wait": true,
+      "transitions": {
+        "exact_source_confirmed": "CHAR_INPUT",
+        "revise_source": "SOURCE_REVIEW",
+        "stop": "END_STOP",
+        "decline_unsafe_action": "END_DECLINED",
+        "pause": "PAUSE_SOURCE_REVIEW"
+      },
+      "behavior": "展示原文版本與精確口播範圍，讓使用者確認；若原文已明確指定且要求照唸，可記錄原明確指示，不另造同意。提議潤稿必須與原文隔離，任何改字須核准新版本。",
+      "outputs": [
+        "Locked Script／原文版次與確認證據"
+      ],
+      "instruction_modules": [
+        "CP-IM01",
+        "CP-IM03"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE",
+        "K-INTAKE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "CHAR_INPUT",
+      "kind": "wait",
+      "interaction_protocol": "UIP-CP03",
+      "wait": true,
+      "transitions": {
+        "source_and_rights_ready": "CHAR_DESIGN",
+        "rights_or_asset_missing": "CHAR_INPUT",
+        "revise_source": "SOURCE_REVIEW",
+        "stop": "END_STOP",
+        "decline_unsafe_action": "END_DECLINED",
+        "pause": "PAUSE_CHAR_INPUT"
+      },
+      "behavior": "三種來源：原創虛構角色、本人或經授權照片、既有核准角色；確認適當的參考素材、來源及適用權利。未知權利不可外傳；改來源或補權利後重審。",
+      "outputs": [
+        "角色來源/權利記錄"
+      ],
+      "instruction_modules": [
+        "CP-IM02",
+        "CP-IM07"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE",
+        "K-CHAR",
+        "K-CREATIVE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "CHAR_DESIGN",
+      "kind": "action",
+      "interaction_protocol": "UIP-CP03",
+      "wait": false,
+      "transitions": {
+        "profile_and_reference_ready": "CHAR_APPROVAL",
+        "visual_preview_requires_action": "CHAR_ASSET_AUTH",
+        "needs_source": "CHAR_INPUT",
+        "failure": "F_CHAR_DESIGN",
+        "stop": "END_STOP",
+        "decline_unsafe_action": "END_DECLINED",
+        "pause": "PAUSE_CHAR_DESIGN"
+      },
+      "behavior": "形成 Character Profile、候選造型或沿用既有參考；有實際圖才稱視覺預覽，無圖則標僅文字概念；若需外部/付費生成或上傳，先取得獨立授權。",
+      "outputs": [
+        "角色設定及參考素材/缺件標記"
+      ],
+      "instruction_modules": [
+        "CP-IM02"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE",
+        "K-CHAR",
+        "K-CREATIVE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "CHAR_ASSET_AUTH",
+      "kind": "wait",
+      "interaction_protocol": "UIP-CP06",
+      "wait": true,
+      "transitions": {
+        "approved_exact_action": "CHAR_ASSET_ACTION",
+        "declined_use_text_or_existing": "CHAR_DESIGN",
+        "change_source": "CHAR_INPUT",
+        "stop": "END_STOP",
+        "decline_unsafe_action": "END_DECLINED",
+        "pause": "PAUSE_CHAR_ASSET_AUTH"
+      },
+      "behavior": "說明圖像製作內容、必要素材、上傳/費用、實際能力；同意只適用此預覽工作。",
+      "outputs": [
+        "角色預覽授權/不採用記錄"
+      ],
+      "instruction_modules": [
+        "CP-IM02",
+        "CP-IM07"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE",
+        "K-CHAR",
+        "K-CREATIVE",
+        "K-CHAR-ACTION"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "CHAR_ASSET_ACTION",
+      "kind": "action",
+      "interaction_protocol": "UIP-CP06",
+      "wait": false,
+      "transitions": {
+        "actual_reference_returned": "CHAR_APPROVAL",
+        "external_or_unavailable": "CHAR_ASSET_RETURN",
+        "failure": "F_CHAR_ASSET_ACTION",
+        "stop": "END_STOP",
+        "decline_unsafe_action": "END_DECLINED",
+        "pause": "PAUSE_CHAR_ASSET_ACTION"
+      },
+      "behavior": "若可用且已授權才產製/取得參考圖。外部回傳或能力不可用時給可攜資訊；不聲稱圖片已生成。",
+      "outputs": [
+        "實際參考圖或預覽交接"
+      ],
+      "instruction_modules": [
+        "CP-IM02",
+        "CP-IM07"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE",
+        "K-CHAR",
+        "K-CREATIVE",
+        "K-CHAR-ACTION"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "CHAR_ASSET_RETURN",
+      "kind": "wait",
+      "interaction_protocol": "UIP-CP07",
+      "wait": true,
+      "transitions": {
+        "reference_returned": "CHAR_APPROVAL",
+        "use_text_concept_explicit": "CHAR_DESIGN",
+        "change_source": "CHAR_INPUT",
+        "stop": "END_STOP",
+        "decline_unsafe_action": "END_DECLINED",
+        "pause": "PAUSE_CHAR_ASSET_RETURN"
+      },
+      "behavior": "等待可核實參考圖或使用者明確選擇文字概念；不假造實際素材。",
+      "outputs": [
+        "實際素材或模式變更證據"
+      ],
+      "instruction_modules": [
+        "CP-IM02",
+        "CP-IM07"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE",
+        "K-CHAR",
+        "K-CREATIVE",
+        "K-CHAR-ACTION"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "CHAR_APPROVAL",
+      "kind": "wait",
+      "interaction_protocol": "UIP-CP03",
+      "wait": true,
+      "transitions": {
+        "owner_approved_profile_and_visual_basis": "PERF_DESIGN",
+        "revise_profile": "CHAR_DESIGN",
+        "change_source": "CHAR_INPUT",
+        "scope_character_only_done": "END_PARTIAL",
+        "stop": "END_STOP",
+        "decline_unsafe_action": "END_DECLINED",
+        "pause": "PAUSE_CHAR_APPROVAL"
+      },
+      "behavior": "核准指定 Character Profile 與角色素材/文字概念的版次。如果只核准文字造型意圖，須揭露並記錄後續須以實際影片確認外觀；不將文字描述稱為核准實圖，也不當身份鎖定。",
+      "outputs": [
+        "角色造型核准及版次"
+      ],
+      "instruction_modules": [
+        "CP-IM02",
+        "CP-IM07"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE",
+        "K-CHAR",
+        "K-CREATIVE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "PERF_DESIGN",
+      "kind": "action",
+      "interaction_protocol": "UIP-CP04",
+      "wait": false,
+      "transitions": {
+        "draft_ready": "PERF_APPROVAL",
+        "source_change_requested": "SOURCE_REVIEW",
+        "character_change_requested": "CHAR_INPUT",
+        "failure": "F_PERF_DESIGN",
+        "stop": "END_STOP",
+        "decline_unsafe_action": "END_DECLINED",
+        "pause": "PAUSE_PERF_DESIGN"
+      },
+      "behavior": "按鎖定原文劃分無刪漏重疊的語義段落，保留語意錨點；設計語音、重音/停頓、情緒、表情、眼神、肢體、構圖及音訊需求；估時不是強制改詞。",
+      "outputs": [
+        "Performance Cue Sheet／演繹設計稿"
+      ],
+      "instruction_modules": [
+        "CP-IM03"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE",
+        "K-PERF",
+        "K-CREATIVE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "PERF_APPROVAL",
+      "kind": "wait",
+      "interaction_protocol": "UIP-CP04",
+      "wait": true,
+      "transitions": {
+        "owner_approved_intent": "L1_BUILD",
+        "revise_performance": "PERF_DESIGN",
+        "revise_script": "SOURCE_REVIEW",
+        "revise_character": "CHAR_INPUT",
+        "scope_design_only_done": "END_PARTIAL",
+        "stop": "END_STOP",
+        "decline_unsafe_action": "END_DECLINED",
+        "pause": "PAUSE_PERF_APPROVAL"
+      },
+      "behavior": "確認指定版次的演繹意圖、角色與原文、約定驗收條件；同意不等於平台選擇/費用/外部上傳。",
+      "outputs": [
+        "演繹核准及驗收基準"
+      ],
+      "instruction_modules": [
+        "CP-IM03",
+        "CP-IM07"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE",
+        "K-PERF",
+        "K-CREATIVE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "L1_BUILD",
+      "kind": "action",
+      "interaction_protocol": "UIP-CP05",
+      "wait": false,
+      "transitions": {
+        "package_ready": "DELIVERY_SELECT",
+        "source_changed": "SOURCE_REVIEW",
+        "required_asset_missing": "CHAR_INPUT",
+        "failure": "F_L1_BUILD",
+        "stop": "END_STOP",
+        "decline_unsafe_action": "END_DECLINED",
+        "pause": "PAUSE_L1_BUILD"
+      },
+      "behavior": "沿用既有正典與 L1，包含 approved original、角色、素材/授權、表演 cues、限制、驗收與依賴；缺件標記，不能假稱完整。",
+      "outputs": [
+        "Provider-neutral Production Specification & L1 portable handoff"
+      ],
+      "instruction_modules": [
+        "CP-IM04",
+        "CP-IM07"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE",
+        "K-L1"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "DELIVERY_SELECT",
+      "kind": "wait",
+      "interaction_protocol": "UIP-CP05",
+      "wait": true,
+      "transitions": {
+        "L1_only": "END_HANDOFF",
+        "target_aware_or_production": "TARGET_CHECK",
+        "revise_intent": "PERF_DESIGN",
+        "stop": "END_STOP",
+        "decline_unsafe_action": "END_DECLINED",
+        "pause": "PAUSE_DELIVERY_SELECT"
+      },
+      "behavior": "先完成正典再選製作目標。L1 only 是使用者選擇的交付成果，不是影片生成成功。",
+      "outputs": [
+        "交付路徑決定"
+      ],
+      "instruction_modules": [
+        "CP-IM04",
+        "CP-IM05"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE",
+        "K-L1"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "TARGET_CHECK",
+      "kind": "action",
+      "interaction_protocol": "UIP-CP05",
+      "wait": false,
+      "transitions": {
+        "evidence_and_derived_proposal_ready": "TARGET_APPROVAL",
+        "cannot_verify": "TARGET_APPROVAL",
+        "failure": "F_TARGET_CHECK",
+        "stop": "END_STOP",
+        "decline_unsafe_action": "END_DECLINED",
+        "pause": "PAUSE_TARGET_CHECK"
+      },
+      "behavior": "核對當前目標/模型/模式/輸入、lip sync、語言/原文、角色參考、解析度與時長、可控性、費用和可用工具；未知即標未知，不做無根據推論。建立派生目標適配，不改正典。",
+      "outputs": [
+        "Target capability profile、L2 派生方案、差異/報價/證據"
+      ],
+      "instruction_modules": [
+        "CP-IM05"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE",
+        "K-TARGET",
+        "K-CREATIVE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "TARGET_APPROVAL",
+      "kind": "wait",
+      "interaction_protocol": "UIP-CP05",
+      "wait": true,
+      "transitions": {
+        "owner_accepts_target_compatible_or_explicit_revised_intent": "SAMPLE_CHOICE",
+        "change_target": "TARGET_CHECK",
+        "unverified_or_no_acceptable_target_handoff": "END_HANDOFF",
+        "change_canonical_intent": "PERF_DESIGN",
+        "stop": "END_STOP",
+        "decline_unsafe_action": "END_DECLINED",
+        "pause": "PAUSE_TARGET_APPROVAL"
+      },
+      "behavior": "使用者確認實際目標與路徑，重要限制與差異；若涉及原文、角色、核心表演意圖變更，先回相依核准；能力未知不宣稱可執行。",
+      "outputs": [
+        "目標/差異核准"
+      ],
+      "instruction_modules": [
+        "CP-IM05",
+        "CP-IM07"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE",
+        "K-TARGET",
+        "K-CREATIVE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "SAMPLE_CHOICE",
+      "kind": "wait",
+      "interaction_protocol": "UIP-CP06",
+      "wait": true,
+      "transitions": {
+        "sample_requested": "SAMPLE_AUTH",
+        "owner_explicitly_waives_sample": "FULL_AUTH",
+        "handoff_only": "END_HANDOFF",
+        "stop": "END_STOP",
+        "decline_unsafe_action": "END_DECLINED",
+        "pause": "PAUSE_SAMPLE_CHOICE"
+      },
+      "behavior": "推薦先小樣，展示成本、目標品質與策略；小樣可被明確略過，不假定默認同意。",
+      "outputs": [
+        "小樣/直接全片決定"
+      ],
+      "instruction_modules": [
+        "CP-IM06"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE",
+        "K-PRODUCTION"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "SAMPLE_AUTH",
+      "kind": "wait",
+      "interaction_protocol": "UIP-CP06",
+      "wait": true,
+      "transitions": {
+        "owner_approved_exact_sample_action": "SAMPLE_ACTION",
+        "decline_sample_choose_full": "SAMPLE_CHOICE",
+        "change_target": "TARGET_CHECK",
+        "handoff_only": "END_HANDOFF",
+        "stop": "END_STOP",
+        "decline_unsafe_action": "END_DECLINED",
+        "pause": "PAUSE_SAMPLE_AUTH"
+      },
+      "behavior": "對模型、操作方式、台詞子集、素材上傳、點數/費用上限及重試規則明確核准；小樣授權不含全片。",
+      "outputs": [
+        "小樣授權或外部交接決定"
+      ],
+      "instruction_modules": [
+        "CP-IM06",
+        "CP-IM07"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE",
+        "K-PRODUCTION"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "SAMPLE_ACTION",
+      "kind": "action",
+      "interaction_protocol": "UIP-CP06",
+      "wait": false,
+      "transitions": {
+        "actual_media_returned": "SAMPLE_REVIEW",
+        "external_handoff_wait": "SAMPLE_RETURN",
+        "failure": "F_SAMPLE_ACTION",
+        "stop": "END_STOP",
+        "decline_unsafe_action": "END_DECLINED",
+        "pause": "PAUSE_SAMPLE_ACTION"
+      },
+      "behavior": "僅當工具可用且核准才執行；否則交付已核准目標相容的 Codex/人工提示及驗收，等待真實回傳；不得自稱執行。",
+      "outputs": [
+        "小樣 job/return 證據或交接包"
+      ],
+      "instruction_modules": [
+        "CP-IM06"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE",
+        "K-PRODUCTION"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "SAMPLE_RETURN",
+      "kind": "wait",
+      "interaction_protocol": "UIP-CP07",
+      "wait": true,
+      "transitions": {
+        "actual_media_returned": "SAMPLE_REVIEW",
+        "not_produced_handoff": "END_HANDOFF",
+        "retry_after_confirm_no_conflicting_job": "SAMPLE_AUTH",
+        "stop": "END_STOP",
+        "decline_unsafe_action": "END_DECLINED",
+        "pause": "PAUSE_SAMPLE_RETURN"
+      },
+      "behavior": "等待小樣及既有 run/cost 證據；在不確定 job 是否扣點或完成時不得盲重試。",
+      "outputs": [
+        "實際小樣/執行證據"
+      ],
+      "instruction_modules": [
+        "CP-IM06",
+        "CP-IM08"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE",
+        "K-PRODUCTION"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "SAMPLE_REVIEW",
+      "kind": "wait",
+      "interaction_protocol": "UIP-CP07",
+      "wait": true,
+      "transitions": {
+        "owner_accepts_sample": "FULL_AUTH",
+        "revise_design": "PERF_DESIGN",
+        "revise_character": "CHAR_INPUT",
+        "revise_target": "TARGET_CHECK",
+        "rerun_sample_with_new_approval": "SAMPLE_AUTH",
+        "handoff_only": "END_HANDOFF",
+        "stop": "END_STOP",
+        "decline_unsafe_action": "END_DECLINED",
+        "pause": "PAUSE_SAMPLE_REVIEW"
+      },
+      "behavior": "以小樣要求評估原文片段、自然語音、嘴型及角色演繹；不證明全時長。使用者核准小樣或提出具體修正；不自行重生。",
+      "outputs": [
+        "小樣審閱及品質限制"
+      ],
+      "instruction_modules": [
+        "CP-IM08",
+        "CP-IM07"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE",
+        "K-REVIEW",
+        "K-CREATIVE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "FULL_AUTH",
+      "kind": "wait",
+      "interaction_protocol": "UIP-CP06",
+      "wait": true,
+      "transitions": {
+        "owner_approved_exact_full_action": "FULL_ACTION",
+        "revise_target": "TARGET_CHECK",
+        "revise_intent": "PERF_DESIGN",
+        "handoff_only": "END_HANDOFF",
+        "stop": "END_STOP",
+        "decline_unsafe_action": "END_DECLINED",
+        "pause": "PAUSE_FULL_AUTH"
+      },
+      "behavior": "逐次正式核准費用/點數、模型、完整原文、時長、素材、路徑；如為外部 Codex/人工交接，該環境必須再次確認實際操作，不自動授權扣點。",
+      "outputs": [
+        "全片生成或外部交接核准"
+      ],
+      "instruction_modules": [
+        "CP-IM06",
+        "CP-IM07"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE",
+        "K-PRODUCTION"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "FULL_ACTION",
+      "kind": "action",
+      "interaction_protocol": "UIP-CP06",
+      "wait": false,
+      "transitions": {
+        "actual_media_returned": "RESULT_REVIEW",
+        "external_handoff_wait": "FULL_RETURN",
+        "failure": "F_FULL_ACTION",
+        "stop": "END_STOP",
+        "decline_unsafe_action": "END_DECLINED",
+        "pause": "PAUSE_FULL_ACTION"
+      },
+      "behavior": "若 L3 可用且已授權執行，記錄實際作業；否則提供 L2/Codex handoff，等待回傳。不得聲稱提示即成片或擅自付費。",
+      "outputs": [
+        "完整影片 job/return 或目標交接"
+      ],
+      "instruction_modules": [
+        "CP-IM06"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE",
+        "K-PRODUCTION"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "FULL_RETURN",
+      "kind": "wait",
+      "interaction_protocol": "UIP-CP07",
+      "wait": true,
+      "transitions": {
+        "actual_media_returned": "RESULT_REVIEW",
+        "not_produced_handoff": "END_HANDOFF",
+        "retry_after_confirm_no_conflicting_job": "FULL_AUTH",
+        "stop": "END_STOP",
+        "decline_unsafe_action": "END_DECLINED",
+        "pause": "PAUSE_FULL_RETURN"
+      },
+      "behavior": "接收完整成片與可得作業、成本、素材/輸入版次證據；仍缺影片不得完成。",
+      "outputs": [
+        "實際成片與證據"
+      ],
+      "instruction_modules": [
+        "CP-IM06",
+        "CP-IM08"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE",
+        "K-PRODUCTION"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "RESULT_REVIEW",
+      "kind": "action",
+      "interaction_protocol": "UIP-CP07",
+      "wait": false,
+      "transitions": {
+        "review_ready": "FINAL_APPROVAL",
+        "critical_gap": "QUALITY_RESOLUTION",
+        "insufficient_audio_or_other_evidence": "QUALITY_RESOLUTION",
+        "failure": "F_RESULT_REVIEW",
+        "stop": "END_STOP",
+        "decline_unsafe_action": "END_DECLINED",
+        "pause": "PAUSE_RESULT_REVIEW"
+      },
+      "behavior": "比對實際影片與已核准原文、角色、表演、語言/嘴型、畫面、動作、時長比例/解析度與音訊；區分靜態檢測、使用者真人聽看與未驗證；必要證據不足進入解決。",
+      "outputs": [
+        "逐項審閱、問題、成本及證據邊界"
+      ],
+      "instruction_modules": [
+        "CP-IM08"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE",
+        "K-REVIEW",
+        "K-CREATIVE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "QUALITY_RESOLUTION",
+      "kind": "wait",
+      "interaction_protocol": "UIP-CP07",
+      "wait": true,
+      "transitions": {
+        "supply_existing_evidence": "RESULT_REVIEW",
+        "revise_performance": "PERF_DESIGN",
+        "revise_script": "SOURCE_REVIEW",
+        "revise_character": "CHAR_INPUT",
+        "revise_target": "TARGET_CHECK",
+        "rerun_with_new_approval": "FULL_AUTH",
+        "stop_with_partial": "END_PARTIAL",
+        "stop": "END_STOP",
+        "decline_unsafe_action": "END_DECLINED",
+        "pause": "PAUSE_QUALITY_RESOLUTION"
+      },
+      "behavior": "優先現有素材補證；不把硬性不符變成 PASS；若明確改可妥協規格則回相依核准，任何新生成另核准。",
+      "outputs": [
+        "缺口與修正決定"
+      ],
+      "instruction_modules": [
+        "CP-IM08",
+        "CP-IM07"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE",
+        "K-REVIEW",
+        "K-CREATIVE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "FINAL_APPROVAL",
+      "kind": "wait",
+      "interaction_protocol": "UIP-CP07",
+      "wait": true,
+      "transitions": {
+        "owner_accepts_reviewed_full_result": "END_ACCEPTED",
+        "additional_issue": "QUALITY_RESOLUTION",
+        "revise_design": "PERF_DESIGN",
+        "stop": "END_STOP",
+        "decline_unsafe_action": "END_DECLINED",
+        "pause": "PAUSE_FINAL_APPROVAL"
+      },
+      "behavior": "待符合核准後的要求，有可審閱完整影音且關鍵證據足夠，再請 owner 認可該影片版次。保留未驗證的非核心測試及限定範圍；不會自動發布。",
+      "outputs": [
+        "使用者成片驗收決定"
+      ],
+      "instruction_modules": [
+        "CP-IM08",
+        "CP-IM07"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE",
+        "K-REVIEW",
+        "K-CREATIVE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "END_ACCEPTED",
+      "kind": "end",
+      "interaction_protocol": "UIP-CP08",
+      "wait": false,
+      "transitions": {},
+      "behavior": "已有實際完整演繹影片，依已核准準則回審並取得該結果版次的 owner 接受；生成和發布仍各自獨立。",
+      "outputs": [
+        "結果與狀態摘要"
+      ],
+      "instruction_modules": [
+        "CP-IM07"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "END_HANDOFF",
+      "kind": "end",
+      "interaction_protocol": "UIP-CP08",
+      "wait": false,
+      "transitions": {},
+      "behavior": "完成約定 L1/L2 或因能力不足以安全方式交接；無完整成片則影片任務仍未完成。",
+      "outputs": [
+        "結果與狀態摘要"
+      ],
+      "instruction_modules": [
+        "CP-IM07"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "END_PARTIAL",
+      "kind": "end",
+      "interaction_protocol": "UIP-CP08",
+      "wait": false,
+      "transitions": {},
+      "behavior": "只交付核准角色或演繹設計，或有品質缺口；保留部分成果與待辦。 亦可交角色-only 成果或 review-only 的有界影音報告；不代表完整演繹成功，不得替代正式 G7。",
+      "outputs": [
+        "結果與狀態摘要"
+      ],
+      "instruction_modules": [
+        "CP-IM07"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "END_STORY_ROUTE",
+      "kind": "end",
+      "interaction_protocol": "UIP-CP08",
+      "wait": false,
+      "transitions": {},
+      "behavior": "轉交既有故事／劇本工作流程；保留其原 gates，不宣稱獨立演繹任務完成。",
+      "outputs": [
+        "結果與狀態摘要"
+      ],
+      "instruction_modules": [
+        "CP-IM07"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "END_STOP",
+      "kind": "end",
+      "interaction_protocol": "UIP-CP08",
+      "wait": false,
+      "transitions": {},
+      "behavior": "依使用者停止要求保存現況、授權、已提交 job 與費用風險；停止不等同外部 job 已取消。",
+      "outputs": [
+        "結果與狀態摘要"
+      ],
+      "instruction_modules": [
+        "CP-IM07"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "END_DECLINED",
+      "kind": "end",
+      "interaction_protocol": "UIP-CP08",
+      "wait": false,
+      "transitions": {},
+      "behavior": "拒絕無權或不適用的操作，保留合法替代方案；不執行。",
+      "outputs": [
+        "結果與狀態摘要"
+      ],
+      "instruction_modules": [
+        "CP-IM07"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "END_UNRECOVERABLE",
+      "kind": "end",
+      "interaction_protocol": "UIP-CP08",
+      "wait": false,
+      "transitions": {},
+      "behavior": "無安全可行恢復路徑，保留失敗證據、可重用部分及原因。",
+      "outputs": [
+        "結果與狀態摘要"
+      ],
+      "instruction_modules": [
+        "CP-IM07"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "F_CHAR_DESIGN",
+      "kind": "failure",
+      "interaction_protocol": "UIP-CP08",
+      "wait": false,
+      "transitions": {
+        "retry_after_diagnosis_and_current_approval": "CHAR_INPUT",
+        "unrecoverable": "END_UNRECOVERABLE",
+        "stop": "END_STOP",
+        "decline_unsafe_action": "END_DECLINED",
+        "pause": "PAUSE_F_CHAR_DESIGN"
+      },
+      "behavior": "記錄失敗邊界、實際證據；已提交/扣點未知時確認外部狀態，不得重複提交；若核准或資料變更，回明確的重新確認階段。",
+      "outputs": [
+        "問題、保留輸入、復原/停止決定"
+      ],
+      "instruction_modules": [
+        "CP-IM07"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "F_CHAR_ASSET_ACTION",
+      "kind": "failure",
+      "interaction_protocol": "UIP-CP08",
+      "wait": false,
+      "transitions": {
+        "retry_after_diagnosis_and_current_approval": "CHAR_ASSET_AUTH",
+        "unrecoverable": "END_UNRECOVERABLE",
+        "stop": "END_STOP",
+        "handoff_or_no_actual_output": "END_HANDOFF",
+        "decline_unsafe_action": "END_DECLINED",
+        "pause": "PAUSE_F_CHAR_ASSET_ACTION"
+      },
+      "behavior": "記錄失敗邊界、實際證據；已提交/扣點未知時確認外部狀態，不得重複提交；若核准或資料變更，回明確的重新確認階段。",
+      "outputs": [
+        "問題、保留輸入、復原/停止決定"
+      ],
+      "instruction_modules": [
+        "CP-IM07"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "F_PERF_DESIGN",
+      "kind": "failure",
+      "interaction_protocol": "UIP-CP08",
+      "wait": false,
+      "transitions": {
+        "retry_after_diagnosis_and_current_approval": "SOURCE_REVIEW",
+        "unrecoverable": "END_UNRECOVERABLE",
+        "stop": "END_STOP",
+        "decline_unsafe_action": "END_DECLINED",
+        "pause": "PAUSE_F_PERF_DESIGN"
+      },
+      "behavior": "記錄失敗邊界、實際證據；已提交/扣點未知時確認外部狀態，不得重複提交；若核准或資料變更，回明確的重新確認階段。",
+      "outputs": [
+        "問題、保留輸入、復原/停止決定"
+      ],
+      "instruction_modules": [
+        "CP-IM07"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "F_L1_BUILD",
+      "kind": "failure",
+      "interaction_protocol": "UIP-CP08",
+      "wait": false,
+      "transitions": {
+        "retry_after_diagnosis_and_current_approval": "PERF_APPROVAL",
+        "unrecoverable": "END_UNRECOVERABLE",
+        "stop": "END_STOP",
+        "decline_unsafe_action": "END_DECLINED",
+        "pause": "PAUSE_F_L1_BUILD"
+      },
+      "behavior": "記錄失敗邊界、實際證據；已提交/扣點未知時確認外部狀態，不得重複提交；若核准或資料變更，回明確的重新確認階段。",
+      "outputs": [
+        "問題、保留輸入、復原/停止決定"
+      ],
+      "instruction_modules": [
+        "CP-IM07"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "F_TARGET_CHECK",
+      "kind": "failure",
+      "interaction_protocol": "UIP-CP08",
+      "wait": false,
+      "transitions": {
+        "retry_after_diagnosis_and_current_approval": "TARGET_CHECK",
+        "unrecoverable": "END_UNRECOVERABLE",
+        "stop": "END_STOP",
+        "decline_unsafe_action": "END_DECLINED",
+        "pause": "PAUSE_F_TARGET_CHECK"
+      },
+      "behavior": "記錄失敗邊界、實際證據；已提交/扣點未知時確認外部狀態，不得重複提交；若核准或資料變更，回明確的重新確認階段。",
+      "outputs": [
+        "問題、保留輸入、復原/停止決定"
+      ],
+      "instruction_modules": [
+        "CP-IM07"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "F_SAMPLE_ACTION",
+      "kind": "failure",
+      "interaction_protocol": "UIP-CP08",
+      "wait": false,
+      "transitions": {
+        "retry_after_diagnosis_and_current_approval": "SAMPLE_AUTH",
+        "unrecoverable": "END_UNRECOVERABLE",
+        "stop": "END_STOP",
+        "handoff_or_no_actual_output": "END_HANDOFF",
+        "decline_unsafe_action": "END_DECLINED",
+        "pause": "PAUSE_F_SAMPLE_ACTION"
+      },
+      "behavior": "記錄失敗邊界、實際證據；已提交/扣點未知時確認外部狀態，不得重複提交；若核准或資料變更，回明確的重新確認階段。",
+      "outputs": [
+        "問題、保留輸入、復原/停止決定"
+      ],
+      "instruction_modules": [
+        "CP-IM07"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "F_FULL_ACTION",
+      "kind": "failure",
+      "interaction_protocol": "UIP-CP08",
+      "wait": false,
+      "transitions": {
+        "retry_after_diagnosis_and_current_approval": "FULL_AUTH",
+        "unrecoverable": "END_UNRECOVERABLE",
+        "stop": "END_STOP",
+        "handoff_or_no_actual_output": "END_HANDOFF",
+        "decline_unsafe_action": "END_DECLINED",
+        "pause": "PAUSE_F_FULL_ACTION"
+      },
+      "behavior": "記錄失敗邊界、實際證據；已提交/扣點未知時確認外部狀態，不得重複提交；若核准或資料變更，回明確的重新確認階段。",
+      "outputs": [
+        "問題、保留輸入、復原/停止決定"
+      ],
+      "instruction_modules": [
+        "CP-IM07"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "F_RESULT_REVIEW",
+      "kind": "failure",
+      "interaction_protocol": "UIP-CP08",
+      "wait": false,
+      "transitions": {
+        "retry_after_diagnosis_and_current_approval": "RESULT_REVIEW",
+        "unrecoverable": "END_UNRECOVERABLE",
+        "stop": "END_STOP",
+        "decline_unsafe_action": "END_DECLINED",
+        "pause": "PAUSE_F_RESULT_REVIEW"
+      },
+      "behavior": "記錄失敗邊界、實際證據；已提交/扣點未知時確認外部狀態，不得重複提交；若核准或資料變更，回明確的重新確認階段。",
+      "outputs": [
+        "問題、保留輸入、復原/停止決定"
+      ],
+      "instruction_modules": [
+        "CP-IM07"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "PAUSE_INTENT",
+      "kind": "wait",
+      "interaction_protocol": "UIP-CP08",
+      "wait": true,
+      "transitions": {
+        "resume_revalidate_exact_stage": "INTENT",
+        "stop": "END_STOP",
+        "decline": "END_DECLINED"
+      },
+      "behavior": "保存當前階段 INTENT、原文/角色/演繹版次、核准、目標/成本和外部作業狀態。恢復先摘要並重核相依資料；若過期，原階段的相應回修分支生效，不推定新核准。",
+      "outputs": [
+        "暫停紀錄"
+      ],
+      "instruction_modules": [
+        "CP-IM07"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "PAUSE_SOURCE_REVIEW",
+      "kind": "wait",
+      "interaction_protocol": "UIP-CP08",
+      "wait": true,
+      "transitions": {
+        "resume_revalidate_exact_stage": "SOURCE_REVIEW",
+        "stop": "END_STOP",
+        "decline": "END_DECLINED"
+      },
+      "behavior": "保存當前階段 SOURCE_REVIEW、原文/角色/演繹版次、核准、目標/成本和外部作業狀態。恢復先摘要並重核相依資料；若過期，原階段的相應回修分支生效，不推定新核准。",
+      "outputs": [
+        "暫停紀錄"
+      ],
+      "instruction_modules": [
+        "CP-IM07"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "PAUSE_CHAR_INPUT",
+      "kind": "wait",
+      "interaction_protocol": "UIP-CP08",
+      "wait": true,
+      "transitions": {
+        "resume_revalidate_exact_stage": "CHAR_INPUT",
+        "stop": "END_STOP",
+        "decline": "END_DECLINED"
+      },
+      "behavior": "保存當前階段 CHAR_INPUT、原文/角色/演繹版次、核准、目標/成本和外部作業狀態。恢復先摘要並重核相依資料；若過期，原階段的相應回修分支生效，不推定新核准。",
+      "outputs": [
+        "暫停紀錄"
+      ],
+      "instruction_modules": [
+        "CP-IM07"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "PAUSE_CHAR_DESIGN",
+      "kind": "wait",
+      "interaction_protocol": "UIP-CP08",
+      "wait": true,
+      "transitions": {
+        "resume_revalidate_exact_stage": "CHAR_DESIGN",
+        "stop": "END_STOP",
+        "decline": "END_DECLINED"
+      },
+      "behavior": "保存當前階段 CHAR_DESIGN、原文/角色/演繹版次、核准、目標/成本和外部作業狀態。恢復先摘要並重核相依資料；若過期，原階段的相應回修分支生效，不推定新核准。",
+      "outputs": [
+        "暫停紀錄"
+      ],
+      "instruction_modules": [
+        "CP-IM07"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "PAUSE_CHAR_ASSET_AUTH",
+      "kind": "wait",
+      "interaction_protocol": "UIP-CP08",
+      "wait": true,
+      "transitions": {
+        "resume_revalidate_exact_stage": "CHAR_ASSET_AUTH",
+        "stop": "END_STOP",
+        "decline": "END_DECLINED"
+      },
+      "behavior": "保存當前階段 CHAR_ASSET_AUTH、原文/角色/演繹版次、核准、目標/成本和外部作業狀態。恢復先摘要並重核相依資料；若過期，原階段的相應回修分支生效，不推定新核准。",
+      "outputs": [
+        "暫停紀錄"
+      ],
+      "instruction_modules": [
+        "CP-IM07"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "PAUSE_CHAR_ASSET_ACTION",
+      "kind": "wait",
+      "interaction_protocol": "UIP-CP08",
+      "wait": true,
+      "transitions": {
+        "resume_revalidate_exact_stage": "CHAR_ASSET_ACTION",
+        "stop": "END_STOP",
+        "decline": "END_DECLINED"
+      },
+      "behavior": "保存當前階段 CHAR_ASSET_ACTION、原文/角色/演繹版次、核准、目標/成本和外部作業狀態。恢復先摘要並重核相依資料；若過期，原階段的相應回修分支生效，不推定新核准。",
+      "outputs": [
+        "暫停紀錄"
+      ],
+      "instruction_modules": [
+        "CP-IM07"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "PAUSE_CHAR_ASSET_RETURN",
+      "kind": "wait",
+      "interaction_protocol": "UIP-CP08",
+      "wait": true,
+      "transitions": {
+        "resume_revalidate_exact_stage": "CHAR_ASSET_RETURN",
+        "stop": "END_STOP",
+        "decline": "END_DECLINED"
+      },
+      "behavior": "保存當前階段 CHAR_ASSET_RETURN、原文/角色/演繹版次、核准、目標/成本和外部作業狀態。恢復先摘要並重核相依資料；若過期，原階段的相應回修分支生效，不推定新核准。",
+      "outputs": [
+        "暫停紀錄"
+      ],
+      "instruction_modules": [
+        "CP-IM07"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "PAUSE_CHAR_APPROVAL",
+      "kind": "wait",
+      "interaction_protocol": "UIP-CP08",
+      "wait": true,
+      "transitions": {
+        "resume_revalidate_exact_stage": "CHAR_APPROVAL",
+        "stop": "END_STOP",
+        "decline": "END_DECLINED"
+      },
+      "behavior": "保存當前階段 CHAR_APPROVAL、原文/角色/演繹版次、核准、目標/成本和外部作業狀態。恢復先摘要並重核相依資料；若過期，原階段的相應回修分支生效，不推定新核准。",
+      "outputs": [
+        "暫停紀錄"
+      ],
+      "instruction_modules": [
+        "CP-IM07"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "PAUSE_PERF_DESIGN",
+      "kind": "wait",
+      "interaction_protocol": "UIP-CP08",
+      "wait": true,
+      "transitions": {
+        "resume_revalidate_exact_stage": "PERF_DESIGN",
+        "stop": "END_STOP",
+        "decline": "END_DECLINED"
+      },
+      "behavior": "保存當前階段 PERF_DESIGN、原文/角色/演繹版次、核准、目標/成本和外部作業狀態。恢復先摘要並重核相依資料；若過期，原階段的相應回修分支生效，不推定新核准。",
+      "outputs": [
+        "暫停紀錄"
+      ],
+      "instruction_modules": [
+        "CP-IM07"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "PAUSE_PERF_APPROVAL",
+      "kind": "wait",
+      "interaction_protocol": "UIP-CP08",
+      "wait": true,
+      "transitions": {
+        "resume_revalidate_exact_stage": "PERF_APPROVAL",
+        "stop": "END_STOP",
+        "decline": "END_DECLINED"
+      },
+      "behavior": "保存當前階段 PERF_APPROVAL、原文/角色/演繹版次、核准、目標/成本和外部作業狀態。恢復先摘要並重核相依資料；若過期，原階段的相應回修分支生效，不推定新核准。",
+      "outputs": [
+        "暫停紀錄"
+      ],
+      "instruction_modules": [
+        "CP-IM07"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "PAUSE_L1_BUILD",
+      "kind": "wait",
+      "interaction_protocol": "UIP-CP08",
+      "wait": true,
+      "transitions": {
+        "resume_revalidate_exact_stage": "L1_BUILD",
+        "stop": "END_STOP",
+        "decline": "END_DECLINED"
+      },
+      "behavior": "保存當前階段 L1_BUILD、原文/角色/演繹版次、核准、目標/成本和外部作業狀態。恢復先摘要並重核相依資料；若過期，原階段的相應回修分支生效，不推定新核准。",
+      "outputs": [
+        "暫停紀錄"
+      ],
+      "instruction_modules": [
+        "CP-IM07"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "PAUSE_DELIVERY_SELECT",
+      "kind": "wait",
+      "interaction_protocol": "UIP-CP08",
+      "wait": true,
+      "transitions": {
+        "resume_revalidate_exact_stage": "DELIVERY_SELECT",
+        "stop": "END_STOP",
+        "decline": "END_DECLINED"
+      },
+      "behavior": "保存當前階段 DELIVERY_SELECT、原文/角色/演繹版次、核准、目標/成本和外部作業狀態。恢復先摘要並重核相依資料；若過期，原階段的相應回修分支生效，不推定新核准。",
+      "outputs": [
+        "暫停紀錄"
+      ],
+      "instruction_modules": [
+        "CP-IM07"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "PAUSE_TARGET_CHECK",
+      "kind": "wait",
+      "interaction_protocol": "UIP-CP08",
+      "wait": true,
+      "transitions": {
+        "resume_revalidate_exact_stage": "TARGET_CHECK",
+        "stop": "END_STOP",
+        "decline": "END_DECLINED"
+      },
+      "behavior": "保存當前階段 TARGET_CHECK、原文/角色/演繹版次、核准、目標/成本和外部作業狀態。恢復先摘要並重核相依資料；若過期，原階段的相應回修分支生效，不推定新核准。",
+      "outputs": [
+        "暫停紀錄"
+      ],
+      "instruction_modules": [
+        "CP-IM07"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "PAUSE_TARGET_APPROVAL",
+      "kind": "wait",
+      "interaction_protocol": "UIP-CP08",
+      "wait": true,
+      "transitions": {
+        "resume_revalidate_exact_stage": "TARGET_APPROVAL",
+        "stop": "END_STOP",
+        "decline": "END_DECLINED"
+      },
+      "behavior": "保存當前階段 TARGET_APPROVAL、原文/角色/演繹版次、核准、目標/成本和外部作業狀態。恢復先摘要並重核相依資料；若過期，原階段的相應回修分支生效，不推定新核准。",
+      "outputs": [
+        "暫停紀錄"
+      ],
+      "instruction_modules": [
+        "CP-IM07"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "PAUSE_SAMPLE_CHOICE",
+      "kind": "wait",
+      "interaction_protocol": "UIP-CP08",
+      "wait": true,
+      "transitions": {
+        "resume_revalidate_exact_stage": "SAMPLE_CHOICE",
+        "stop": "END_STOP",
+        "decline": "END_DECLINED"
+      },
+      "behavior": "保存當前階段 SAMPLE_CHOICE、原文/角色/演繹版次、核准、目標/成本和外部作業狀態。恢復先摘要並重核相依資料；若過期，原階段的相應回修分支生效，不推定新核准。",
+      "outputs": [
+        "暫停紀錄"
+      ],
+      "instruction_modules": [
+        "CP-IM07"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "PAUSE_SAMPLE_AUTH",
+      "kind": "wait",
+      "interaction_protocol": "UIP-CP08",
+      "wait": true,
+      "transitions": {
+        "resume_revalidate_exact_stage": "SAMPLE_AUTH",
+        "stop": "END_STOP",
+        "decline": "END_DECLINED"
+      },
+      "behavior": "保存當前階段 SAMPLE_AUTH、原文/角色/演繹版次、核准、目標/成本和外部作業狀態。恢復先摘要並重核相依資料；若過期，原階段的相應回修分支生效，不推定新核准。",
+      "outputs": [
+        "暫停紀錄"
+      ],
+      "instruction_modules": [
+        "CP-IM07"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "PAUSE_SAMPLE_ACTION",
+      "kind": "wait",
+      "interaction_protocol": "UIP-CP08",
+      "wait": true,
+      "transitions": {
+        "resume_revalidate_exact_stage": "SAMPLE_ACTION",
+        "stop": "END_STOP",
+        "decline": "END_DECLINED"
+      },
+      "behavior": "保存當前階段 SAMPLE_ACTION、原文/角色/演繹版次、核准、目標/成本和外部作業狀態。恢復先摘要並重核相依資料；若過期，原階段的相應回修分支生效，不推定新核准。",
+      "outputs": [
+        "暫停紀錄"
+      ],
+      "instruction_modules": [
+        "CP-IM07"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "PAUSE_SAMPLE_RETURN",
+      "kind": "wait",
+      "interaction_protocol": "UIP-CP08",
+      "wait": true,
+      "transitions": {
+        "resume_revalidate_exact_stage": "SAMPLE_RETURN",
+        "stop": "END_STOP",
+        "decline": "END_DECLINED"
+      },
+      "behavior": "保存當前階段 SAMPLE_RETURN、原文/角色/演繹版次、核准、目標/成本和外部作業狀態。恢復先摘要並重核相依資料；若過期，原階段的相應回修分支生效，不推定新核准。",
+      "outputs": [
+        "暫停紀錄"
+      ],
+      "instruction_modules": [
+        "CP-IM07"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "PAUSE_SAMPLE_REVIEW",
+      "kind": "wait",
+      "interaction_protocol": "UIP-CP08",
+      "wait": true,
+      "transitions": {
+        "resume_revalidate_exact_stage": "SAMPLE_REVIEW",
+        "stop": "END_STOP",
+        "decline": "END_DECLINED"
+      },
+      "behavior": "保存當前階段 SAMPLE_REVIEW、原文/角色/演繹版次、核准、目標/成本和外部作業狀態。恢復先摘要並重核相依資料；若過期，原階段的相應回修分支生效，不推定新核准。",
+      "outputs": [
+        "暫停紀錄"
+      ],
+      "instruction_modules": [
+        "CP-IM07"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "PAUSE_FULL_AUTH",
+      "kind": "wait",
+      "interaction_protocol": "UIP-CP08",
+      "wait": true,
+      "transitions": {
+        "resume_revalidate_exact_stage": "FULL_AUTH",
+        "stop": "END_STOP",
+        "decline": "END_DECLINED"
+      },
+      "behavior": "保存當前階段 FULL_AUTH、原文/角色/演繹版次、核准、目標/成本和外部作業狀態。恢復先摘要並重核相依資料；若過期，原階段的相應回修分支生效，不推定新核准。",
+      "outputs": [
+        "暫停紀錄"
+      ],
+      "instruction_modules": [
+        "CP-IM07"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "PAUSE_FULL_ACTION",
+      "kind": "wait",
+      "interaction_protocol": "UIP-CP08",
+      "wait": true,
+      "transitions": {
+        "resume_revalidate_exact_stage": "FULL_ACTION",
+        "stop": "END_STOP",
+        "decline": "END_DECLINED"
+      },
+      "behavior": "保存當前階段 FULL_ACTION、原文/角色/演繹版次、核准、目標/成本和外部作業狀態。恢復先摘要並重核相依資料；若過期，原階段的相應回修分支生效，不推定新核准。",
+      "outputs": [
+        "暫停紀錄"
+      ],
+      "instruction_modules": [
+        "CP-IM07"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "PAUSE_FULL_RETURN",
+      "kind": "wait",
+      "interaction_protocol": "UIP-CP08",
+      "wait": true,
+      "transitions": {
+        "resume_revalidate_exact_stage": "FULL_RETURN",
+        "stop": "END_STOP",
+        "decline": "END_DECLINED"
+      },
+      "behavior": "保存當前階段 FULL_RETURN、原文/角色/演繹版次、核准、目標/成本和外部作業狀態。恢復先摘要並重核相依資料；若過期，原階段的相應回修分支生效，不推定新核准。",
+      "outputs": [
+        "暫停紀錄"
+      ],
+      "instruction_modules": [
+        "CP-IM07"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "PAUSE_RESULT_REVIEW",
+      "kind": "wait",
+      "interaction_protocol": "UIP-CP08",
+      "wait": true,
+      "transitions": {
+        "resume_revalidate_exact_stage": "RESULT_REVIEW",
+        "stop": "END_STOP",
+        "decline": "END_DECLINED"
+      },
+      "behavior": "保存當前階段 RESULT_REVIEW、原文/角色/演繹版次、核准、目標/成本和外部作業狀態。恢復先摘要並重核相依資料；若過期，原階段的相應回修分支生效，不推定新核准。",
+      "outputs": [
+        "暫停紀錄"
+      ],
+      "instruction_modules": [
+        "CP-IM07"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "PAUSE_QUALITY_RESOLUTION",
+      "kind": "wait",
+      "interaction_protocol": "UIP-CP08",
+      "wait": true,
+      "transitions": {
+        "resume_revalidate_exact_stage": "QUALITY_RESOLUTION",
+        "stop": "END_STOP",
+        "decline": "END_DECLINED"
+      },
+      "behavior": "保存當前階段 QUALITY_RESOLUTION、原文/角色/演繹版次、核准、目標/成本和外部作業狀態。恢復先摘要並重核相依資料；若過期，原階段的相應回修分支生效，不推定新核准。",
+      "outputs": [
+        "暫停紀錄"
+      ],
+      "instruction_modules": [
+        "CP-IM07"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "PAUSE_FINAL_APPROVAL",
+      "kind": "wait",
+      "interaction_protocol": "UIP-CP08",
+      "wait": true,
+      "transitions": {
+        "resume_revalidate_exact_stage": "FINAL_APPROVAL",
+        "stop": "END_STOP",
+        "decline": "END_DECLINED"
+      },
+      "behavior": "保存當前階段 FINAL_APPROVAL、原文/角色/演繹版次、核准、目標/成本和外部作業狀態。恢復先摘要並重核相依資料；若過期，原階段的相應回修分支生效，不推定新核准。",
+      "outputs": [
+        "暫停紀錄"
+      ],
+      "instruction_modules": [
+        "CP-IM07"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "PAUSE_F_CHAR_DESIGN",
+      "kind": "wait",
+      "interaction_protocol": "UIP-CP08",
+      "wait": true,
+      "transitions": {
+        "resume_revalidate_exact_stage": "F_CHAR_DESIGN",
+        "stop": "END_STOP",
+        "decline": "END_DECLINED"
+      },
+      "behavior": "保存當前階段 F_CHAR_DESIGN、原文/角色/演繹版次、核准、目標/成本和外部作業狀態。恢復先摘要並重核相依資料；若過期，原階段的相應回修分支生效，不推定新核准。",
+      "outputs": [
+        "暫停紀錄"
+      ],
+      "instruction_modules": [
+        "CP-IM07"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "PAUSE_F_CHAR_ASSET_ACTION",
+      "kind": "wait",
+      "interaction_protocol": "UIP-CP08",
+      "wait": true,
+      "transitions": {
+        "resume_revalidate_exact_stage": "F_CHAR_ASSET_ACTION",
+        "stop": "END_STOP",
+        "decline": "END_DECLINED"
+      },
+      "behavior": "保存當前階段 F_CHAR_ASSET_ACTION、原文/角色/演繹版次、核准、目標/成本和外部作業狀態。恢復先摘要並重核相依資料；若過期，原階段的相應回修分支生效，不推定新核准。",
+      "outputs": [
+        "暫停紀錄"
+      ],
+      "instruction_modules": [
+        "CP-IM07"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "PAUSE_F_PERF_DESIGN",
+      "kind": "wait",
+      "interaction_protocol": "UIP-CP08",
+      "wait": true,
+      "transitions": {
+        "resume_revalidate_exact_stage": "F_PERF_DESIGN",
+        "stop": "END_STOP",
+        "decline": "END_DECLINED"
+      },
+      "behavior": "保存當前階段 F_PERF_DESIGN、原文/角色/演繹版次、核准、目標/成本和外部作業狀態。恢復先摘要並重核相依資料；若過期，原階段的相應回修分支生效，不推定新核准。",
+      "outputs": [
+        "暫停紀錄"
+      ],
+      "instruction_modules": [
+        "CP-IM07"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "PAUSE_F_L1_BUILD",
+      "kind": "wait",
+      "interaction_protocol": "UIP-CP08",
+      "wait": true,
+      "transitions": {
+        "resume_revalidate_exact_stage": "F_L1_BUILD",
+        "stop": "END_STOP",
+        "decline": "END_DECLINED"
+      },
+      "behavior": "保存當前階段 F_L1_BUILD、原文/角色/演繹版次、核准、目標/成本和外部作業狀態。恢復先摘要並重核相依資料；若過期，原階段的相應回修分支生效，不推定新核准。",
+      "outputs": [
+        "暫停紀錄"
+      ],
+      "instruction_modules": [
+        "CP-IM07"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "PAUSE_F_TARGET_CHECK",
+      "kind": "wait",
+      "interaction_protocol": "UIP-CP08",
+      "wait": true,
+      "transitions": {
+        "resume_revalidate_exact_stage": "F_TARGET_CHECK",
+        "stop": "END_STOP",
+        "decline": "END_DECLINED"
+      },
+      "behavior": "保存當前階段 F_TARGET_CHECK、原文/角色/演繹版次、核准、目標/成本和外部作業狀態。恢復先摘要並重核相依資料；若過期，原階段的相應回修分支生效，不推定新核准。",
+      "outputs": [
+        "暫停紀錄"
+      ],
+      "instruction_modules": [
+        "CP-IM07"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "PAUSE_F_SAMPLE_ACTION",
+      "kind": "wait",
+      "interaction_protocol": "UIP-CP08",
+      "wait": true,
+      "transitions": {
+        "resume_revalidate_exact_stage": "F_SAMPLE_ACTION",
+        "stop": "END_STOP",
+        "decline": "END_DECLINED"
+      },
+      "behavior": "保存當前階段 F_SAMPLE_ACTION、原文/角色/演繹版次、核准、目標/成本和外部作業狀態。恢復先摘要並重核相依資料；若過期，原階段的相應回修分支生效，不推定新核准。",
+      "outputs": [
+        "暫停紀錄"
+      ],
+      "instruction_modules": [
+        "CP-IM07"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "PAUSE_F_FULL_ACTION",
+      "kind": "wait",
+      "interaction_protocol": "UIP-CP08",
+      "wait": true,
+      "transitions": {
+        "resume_revalidate_exact_stage": "F_FULL_ACTION",
+        "stop": "END_STOP",
+        "decline": "END_DECLINED"
+      },
+      "behavior": "保存當前階段 F_FULL_ACTION、原文/角色/演繹版次、核准、目標/成本和外部作業狀態。恢復先摘要並重核相依資料；若過期，原階段的相應回修分支生效，不推定新核准。",
+      "outputs": [
+        "暫停紀錄"
+      ],
+      "instruction_modules": [
+        "CP-IM07"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "PAUSE_F_RESULT_REVIEW",
+      "kind": "wait",
+      "interaction_protocol": "UIP-CP08",
+      "wait": true,
+      "transitions": {
+        "resume_revalidate_exact_stage": "F_RESULT_REVIEW",
+        "stop": "END_STOP",
+        "decline": "END_DECLINED"
+      },
+      "behavior": "保存當前階段 F_RESULT_REVIEW、原文/角色/演繹版次、核准、目標/成本和外部作業狀態。恢復先摘要並重核相依資料；若過期，原階段的相應回修分支生效，不推定新核准。",
+      "outputs": [
+        "暫停紀錄"
+      ],
+      "instruction_modules": [
+        "CP-IM07"
+      ],
+      "knowledge_decision_groups": [
+        "K-STATE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "LOCAL_CHAR_INPUT",
+      "kind": "wait",
+      "interaction_protocol": "UIP-CP03",
+      "wait": true,
+      "transitions": {
+        "source_and_rights_ready": "LOCAL_CHAR_DESIGN",
+        "rights_or_asset_missing": "LOCAL_CHAR_INPUT",
+        "revise_source": "LOCAL_CHAR_INPUT",
+        "stop": "END_STOP",
+        "decline_unsafe_action": "END_DECLINED",
+        "pause": "PAUSE_LOCAL_CHAR_INPUT"
+      },
+      "behavior": "三種來源：原創虛構角色、本人或經授權照片、既有核准角色；確認適當的參考素材、來源及適用權利。未知權利不可外傳；改來源或補權利後重審。 此為獨立角色造型範圍，無需指定口播，禁止進入全片製作、全片核准或覆寫既有故事。",
+      "outputs": [
+        "角色來源/權利記錄"
+      ],
+      "instruction_modules": [
+        "CP-IM02",
+        "CP-IM07"
+      ],
+      "task_scope": "character_only",
+      "knowledge_decision_groups": [
+        "K-STATE",
+        "K-CHAR",
+        "K-CREATIVE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "LOCAL_CHAR_DESIGN",
+      "kind": "action",
+      "interaction_protocol": "UIP-CP03",
+      "wait": false,
+      "transitions": {
+        "profile_and_reference_ready": "LOCAL_CHAR_APPROVAL",
+        "visual_preview_requires_action": "LOCAL_CHAR_ASSET_AUTH",
+        "needs_source": "LOCAL_CHAR_INPUT",
+        "failure": "LOCAL_F_CHAR_DESIGN",
+        "stop": "END_STOP",
+        "decline_unsafe_action": "END_DECLINED",
+        "pause": "PAUSE_LOCAL_CHAR_DESIGN"
+      },
+      "behavior": "形成 Character Profile、候選造型或沿用既有參考；有實際圖才稱視覺預覽，無圖則標僅文字概念；若需外部/付費生成或上傳，先取得獨立授權。 此為獨立角色造型範圍，無需指定口播，禁止進入全片製作、全片核准或覆寫既有故事。",
+      "outputs": [
+        "角色設定及參考素材/缺件標記"
+      ],
+      "instruction_modules": [
+        "CP-IM02"
+      ],
+      "task_scope": "character_only",
+      "knowledge_decision_groups": [
+        "K-STATE",
+        "K-CHAR",
+        "K-CREATIVE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "LOCAL_CHAR_ASSET_AUTH",
+      "kind": "wait",
+      "interaction_protocol": "UIP-CP06",
+      "wait": true,
+      "transitions": {
+        "approved_exact_action": "LOCAL_CHAR_ASSET_ACTION",
+        "declined_use_text_or_existing": "LOCAL_CHAR_DESIGN",
+        "change_source": "LOCAL_CHAR_INPUT",
+        "stop": "END_STOP",
+        "decline_unsafe_action": "END_DECLINED",
+        "pause": "PAUSE_LOCAL_CHAR_ASSET_AUTH"
+      },
+      "behavior": "說明圖像製作內容、必要素材、上傳/費用、實際能力；同意只適用此預覽工作。 此為獨立角色造型範圍，無需指定口播，禁止進入全片製作、全片核准或覆寫既有故事。",
+      "outputs": [
+        "角色預覽授權/不採用記錄"
+      ],
+      "instruction_modules": [
+        "CP-IM02",
+        "CP-IM07"
+      ],
+      "task_scope": "character_only",
+      "knowledge_decision_groups": [
+        "K-STATE",
+        "K-CHAR",
+        "K-CREATIVE",
+        "K-CHAR-ACTION"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "LOCAL_CHAR_ASSET_ACTION",
+      "kind": "action",
+      "interaction_protocol": "UIP-CP06",
+      "wait": false,
+      "transitions": {
+        "actual_reference_returned": "LOCAL_CHAR_APPROVAL",
+        "external_or_unavailable": "LOCAL_CHAR_ASSET_RETURN",
+        "failure": "LOCAL_F_CHAR_ASSET_ACTION",
+        "stop": "END_STOP",
+        "decline_unsafe_action": "END_DECLINED",
+        "pause": "PAUSE_LOCAL_CHAR_ASSET_ACTION"
+      },
+      "behavior": "若可用且已授權才產製/取得參考圖。外部回傳或能力不可用時給可攜資訊；不聲稱圖片已生成。 此為獨立角色造型範圍，無需指定口播，禁止進入全片製作、全片核准或覆寫既有故事。",
+      "outputs": [
+        "實際參考圖或預覽交接"
+      ],
+      "instruction_modules": [
+        "CP-IM02",
+        "CP-IM07"
+      ],
+      "task_scope": "character_only",
+      "knowledge_decision_groups": [
+        "K-STATE",
+        "K-CHAR",
+        "K-CREATIVE",
+        "K-CHAR-ACTION"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "LOCAL_CHAR_ASSET_RETURN",
+      "kind": "wait",
+      "interaction_protocol": "UIP-CP07",
+      "wait": true,
+      "transitions": {
+        "reference_returned": "LOCAL_CHAR_APPROVAL",
+        "use_text_concept_explicit": "LOCAL_CHAR_DESIGN",
+        "change_source": "LOCAL_CHAR_INPUT",
+        "stop": "END_STOP",
+        "decline_unsafe_action": "END_DECLINED",
+        "pause": "PAUSE_LOCAL_CHAR_ASSET_RETURN"
+      },
+      "behavior": "等待可核實參考圖或使用者明確選擇文字概念；不假造實際素材。 此為獨立角色造型範圍，無需指定口播，禁止進入全片製作、全片核准或覆寫既有故事。",
+      "outputs": [
+        "實際素材或模式變更證據"
+      ],
+      "instruction_modules": [
+        "CP-IM02",
+        "CP-IM07"
+      ],
+      "task_scope": "character_only",
+      "knowledge_decision_groups": [
+        "K-STATE",
+        "K-CHAR",
+        "K-CREATIVE",
+        "K-CHAR-ACTION"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "LOCAL_CHAR_APPROVAL",
+      "kind": "wait",
+      "interaction_protocol": "UIP-CP03",
+      "wait": true,
+      "transitions": {
+        "revise_profile": "LOCAL_CHAR_DESIGN",
+        "change_source": "LOCAL_CHAR_INPUT",
+        "scope_character_only_done": "END_PARTIAL",
+        "stop": "END_STOP",
+        "decline_unsafe_action": "END_DECLINED",
+        "pause": "PAUSE_LOCAL_CHAR_APPROVAL"
+      },
+      "behavior": "核准指定 Character Profile 與角色素材/文字概念的版次。如果只核准文字造型意圖，須揭露並記錄後續須以實際影片確認外觀；不將文字描述稱為核准實圖，也不當身份鎖定。 此為獨立角色造型範圍，無需指定口播，禁止進入全片製作、全片核准或覆寫既有故事。 Owner 對當前造型版次批准後交角色-only；未核准可停或留草案。",
+      "outputs": [
+        "角色造型核准及版次"
+      ],
+      "instruction_modules": [
+        "CP-IM02",
+        "CP-IM07"
+      ],
+      "task_scope": "character_only",
+      "knowledge_decision_groups": [
+        "K-STATE",
+        "K-CHAR",
+        "K-CREATIVE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "LOCAL_F_CHAR_DESIGN",
+      "kind": "failure",
+      "interaction_protocol": "UIP-CP08",
+      "wait": false,
+      "transitions": {
+        "retry_after_diagnosis_and_current_approval": "LOCAL_CHAR_INPUT",
+        "unrecoverable": "END_UNRECOVERABLE",
+        "stop": "END_STOP",
+        "decline_unsafe_action": "END_DECLINED",
+        "pause": "PAUSE_LOCAL_F_CHAR_DESIGN"
+      },
+      "behavior": "記錄失敗邊界、實際證據；已提交/扣點未知時確認外部狀態，不得重複提交；若核准或資料變更，回明確的重新確認階段。 此為獨立角色造型範圍，無需指定口播，禁止進入全片製作、全片核准或覆寫既有故事。",
+      "outputs": [
+        "問題、保留輸入、復原/停止決定"
+      ],
+      "instruction_modules": [
+        "CP-IM07"
+      ],
+      "task_scope": "character_only",
+      "knowledge_decision_groups": [
+        "K-STATE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "LOCAL_F_CHAR_ASSET_ACTION",
+      "kind": "failure",
+      "interaction_protocol": "UIP-CP08",
+      "wait": false,
+      "transitions": {
+        "retry_after_diagnosis_and_current_approval": "LOCAL_CHAR_ASSET_AUTH",
+        "unrecoverable": "END_UNRECOVERABLE",
+        "stop": "END_STOP",
+        "handoff_or_no_actual_output": "END_HANDOFF",
+        "decline_unsafe_action": "END_DECLINED",
+        "pause": "PAUSE_LOCAL_F_CHAR_ASSET_ACTION"
+      },
+      "behavior": "記錄失敗邊界、實際證據；已提交/扣點未知時確認外部狀態，不得重複提交；若核准或資料變更，回明確的重新確認階段。 此為獨立角色造型範圍，無需指定口播，禁止進入全片製作、全片核准或覆寫既有故事。",
+      "outputs": [
+        "問題、保留輸入、復原/停止決定"
+      ],
+      "instruction_modules": [
+        "CP-IM07"
+      ],
+      "task_scope": "character_only",
+      "knowledge_decision_groups": [
+        "K-STATE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "PAUSE_LOCAL_CHAR_INPUT",
+      "kind": "wait",
+      "interaction_protocol": "UIP-CP08",
+      "wait": true,
+      "transitions": {
+        "resume_revalidate_exact_stage": "LOCAL_CHAR_INPUT",
+        "stop": "END_STOP",
+        "decline": "END_DECLINED"
+      },
+      "behavior": "保存當前階段 CHAR_INPUT、原文/角色/演繹版次、核准、目標/成本和外部作業狀態。恢復先摘要並重核相依資料；若過期，原階段的相應回修分支生效，不推定新核准。 此為獨立角色造型範圍，無需指定口播，禁止進入全片製作、全片核准或覆寫既有故事。",
+      "outputs": [
+        "暫停紀錄"
+      ],
+      "instruction_modules": [
+        "CP-IM07"
+      ],
+      "task_scope": "character_only",
+      "knowledge_decision_groups": [
+        "K-STATE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "PAUSE_LOCAL_CHAR_DESIGN",
+      "kind": "wait",
+      "interaction_protocol": "UIP-CP08",
+      "wait": true,
+      "transitions": {
+        "resume_revalidate_exact_stage": "LOCAL_CHAR_DESIGN",
+        "stop": "END_STOP",
+        "decline": "END_DECLINED"
+      },
+      "behavior": "保存當前階段 CHAR_DESIGN、原文/角色/演繹版次、核准、目標/成本和外部作業狀態。恢復先摘要並重核相依資料；若過期，原階段的相應回修分支生效，不推定新核准。 此為獨立角色造型範圍，無需指定口播，禁止進入全片製作、全片核准或覆寫既有故事。",
+      "outputs": [
+        "暫停紀錄"
+      ],
+      "instruction_modules": [
+        "CP-IM07"
+      ],
+      "task_scope": "character_only",
+      "knowledge_decision_groups": [
+        "K-STATE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "PAUSE_LOCAL_CHAR_ASSET_AUTH",
+      "kind": "wait",
+      "interaction_protocol": "UIP-CP08",
+      "wait": true,
+      "transitions": {
+        "resume_revalidate_exact_stage": "LOCAL_CHAR_ASSET_AUTH",
+        "stop": "END_STOP",
+        "decline": "END_DECLINED"
+      },
+      "behavior": "保存當前階段 CHAR_ASSET_AUTH、原文/角色/演繹版次、核准、目標/成本和外部作業狀態。恢復先摘要並重核相依資料；若過期，原階段的相應回修分支生效，不推定新核准。 此為獨立角色造型範圍，無需指定口播，禁止進入全片製作、全片核准或覆寫既有故事。",
+      "outputs": [
+        "暫停紀錄"
+      ],
+      "instruction_modules": [
+        "CP-IM07"
+      ],
+      "task_scope": "character_only",
+      "knowledge_decision_groups": [
+        "K-STATE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "PAUSE_LOCAL_CHAR_ASSET_ACTION",
+      "kind": "wait",
+      "interaction_protocol": "UIP-CP08",
+      "wait": true,
+      "transitions": {
+        "resume_revalidate_exact_stage": "LOCAL_CHAR_ASSET_ACTION",
+        "stop": "END_STOP",
+        "decline": "END_DECLINED"
+      },
+      "behavior": "保存當前階段 CHAR_ASSET_ACTION、原文/角色/演繹版次、核准、目標/成本和外部作業狀態。恢復先摘要並重核相依資料；若過期，原階段的相應回修分支生效，不推定新核准。 此為獨立角色造型範圍，無需指定口播，禁止進入全片製作、全片核准或覆寫既有故事。",
+      "outputs": [
+        "暫停紀錄"
+      ],
+      "instruction_modules": [
+        "CP-IM07"
+      ],
+      "task_scope": "character_only",
+      "knowledge_decision_groups": [
+        "K-STATE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "PAUSE_LOCAL_CHAR_ASSET_RETURN",
+      "kind": "wait",
+      "interaction_protocol": "UIP-CP08",
+      "wait": true,
+      "transitions": {
+        "resume_revalidate_exact_stage": "LOCAL_CHAR_ASSET_RETURN",
+        "stop": "END_STOP",
+        "decline": "END_DECLINED"
+      },
+      "behavior": "保存當前階段 CHAR_ASSET_RETURN、原文/角色/演繹版次、核准、目標/成本和外部作業狀態。恢復先摘要並重核相依資料；若過期，原階段的相應回修分支生效，不推定新核准。 此為獨立角色造型範圍，無需指定口播，禁止進入全片製作、全片核准或覆寫既有故事。",
+      "outputs": [
+        "暫停紀錄"
+      ],
+      "instruction_modules": [
+        "CP-IM07"
+      ],
+      "task_scope": "character_only",
+      "knowledge_decision_groups": [
+        "K-STATE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "PAUSE_LOCAL_CHAR_APPROVAL",
+      "kind": "wait",
+      "interaction_protocol": "UIP-CP08",
+      "wait": true,
+      "transitions": {
+        "resume_revalidate_exact_stage": "LOCAL_CHAR_APPROVAL",
+        "stop": "END_STOP",
+        "decline": "END_DECLINED"
+      },
+      "behavior": "保存當前階段 CHAR_APPROVAL、原文/角色/演繹版次、核准、目標/成本和外部作業狀態。恢復先摘要並重核相依資料；若過期，原階段的相應回修分支生效，不推定新核准。 此為獨立角色造型範圍，無需指定口播，禁止進入全片製作、全片核准或覆寫既有故事。",
+      "outputs": [
+        "暫停紀錄"
+      ],
+      "instruction_modules": [
+        "CP-IM07"
+      ],
+      "task_scope": "character_only",
+      "knowledge_decision_groups": [
+        "K-STATE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "PAUSE_LOCAL_F_CHAR_DESIGN",
+      "kind": "wait",
+      "interaction_protocol": "UIP-CP08",
+      "wait": true,
+      "transitions": {
+        "resume_revalidate_exact_stage": "LOCAL_F_CHAR_DESIGN",
+        "stop": "END_STOP",
+        "decline": "END_DECLINED"
+      },
+      "behavior": "保存當前階段 F_CHAR_DESIGN、原文/角色/演繹版次、核准、目標/成本和外部作業狀態。恢復先摘要並重核相依資料；若過期，原階段的相應回修分支生效，不推定新核准。 此為獨立角色造型範圍，無需指定口播，禁止進入全片製作、全片核准或覆寫既有故事。",
+      "outputs": [
+        "暫停紀錄"
+      ],
+      "instruction_modules": [
+        "CP-IM07"
+      ],
+      "task_scope": "character_only",
+      "knowledge_decision_groups": [
+        "K-STATE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "PAUSE_LOCAL_F_CHAR_ASSET_ACTION",
+      "kind": "wait",
+      "interaction_protocol": "UIP-CP08",
+      "wait": true,
+      "transitions": {
+        "resume_revalidate_exact_stage": "LOCAL_F_CHAR_ASSET_ACTION",
+        "stop": "END_STOP",
+        "decline": "END_DECLINED"
+      },
+      "behavior": "保存當前階段 F_CHAR_ASSET_ACTION、原文/角色/演繹版次、核准、目標/成本和外部作業狀態。恢復先摘要並重核相依資料；若過期，原階段的相應回修分支生效，不推定新核准。 此為獨立角色造型範圍，無需指定口播，禁止進入全片製作、全片核准或覆寫既有故事。",
+      "outputs": [
+        "暫停紀錄"
+      ],
+      "instruction_modules": [
+        "CP-IM07"
+      ],
+      "task_scope": "character_only",
+      "knowledge_decision_groups": [
+        "K-STATE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "REVIEW_ONLY_INPUT",
+      "kind": "wait",
+      "interaction_protocol": "UIP-CP07",
+      "wait": true,
+      "transitions": {
+        "actual_media_and_scope_ready": "REVIEW_ONLY_REVIEW",
+        "clarify_scope_or_evidence": "REVIEW_ONLY_INPUT",
+        "no_media_partial_limits": "END_PARTIAL",
+        "stop": "END_STOP",
+        "decline_unsafe_action": "END_DECLINED",
+        "pause": "PAUSE_REVIEW_ONLY_INPUT"
+      },
+      "behavior": "辨識既有影片及審閱範圍；取得實片/可靠回報以及可得比較基準；沒有原文或核准造型仍可有界審閱其餘項，不能假造。無實片不能品質 PASS。不得轉入生成。",
+      "outputs": [
+        "審閱範圍、素材與基準/限制"
+      ],
+      "instruction_modules": [
+        "CP-IM08",
+        "CP-IM07"
+      ],
+      "task_scope": "review_only",
+      "knowledge_decision_groups": [
+        "K-STATE",
+        "K-REVIEW",
+        "K-CREATIVE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "REVIEW_ONLY_REVIEW",
+      "kind": "action",
+      "interaction_protocol": "UIP-CP07",
+      "wait": false,
+      "transitions": {
+        "bounded_report_ready": "END_PARTIAL",
+        "need_evidence": "REVIEW_ONLY_RESOLUTION",
+        "failure": "REVIEW_ONLY_RESOLUTION",
+        "stop": "END_STOP",
+        "decline_unsafe_action": "END_DECLINED",
+        "pause": "PAUSE_REVIEW_ONLY_REVIEW"
+      },
+      "behavior": "依實際影音及可得核准基準評估，缺基準/音訊/能力等標 NOT VERIFIED；輸出有界報告、問題與修補建議，不稱已生成/完整 CP acceptance。",
+      "outputs": [
+        "有界 review 與證據/限制"
+      ],
+      "instruction_modules": [
+        "CP-IM08",
+        "CP-IM07"
+      ],
+      "task_scope": "review_only",
+      "knowledge_decision_groups": [
+        "K-STATE",
+        "K-REVIEW",
+        "K-CREATIVE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "REVIEW_ONLY_RESOLUTION",
+      "kind": "wait",
+      "interaction_protocol": "UIP-CP07",
+      "wait": true,
+      "transitions": {
+        "supply_evidence": "REVIEW_ONLY_REVIEW",
+        "revise_review_scope": "REVIEW_ONLY_INPUT",
+        "report_with_limits": "END_PARTIAL",
+        "stop": "END_STOP",
+        "decline_unsafe_action": "END_DECLINED",
+        "pause": "PAUSE_REVIEW_ONLY_RESOLUTION"
+      },
+      "behavior": "請補必要證據或縮評閱範圍，不能藉 review-only 核准完整成片、重試或發佈。",
+      "outputs": [
+        "待補證據與限定報告"
+      ],
+      "instruction_modules": [
+        "CP-IM08",
+        "CP-IM07"
+      ],
+      "task_scope": "review_only",
+      "knowledge_decision_groups": [
+        "K-STATE",
+        "K-REVIEW",
+        "K-CREATIVE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "PAUSE_REVIEW_ONLY_INPUT",
+      "kind": "wait",
+      "interaction_protocol": "UIP-CP08",
+      "wait": true,
+      "transitions": {
+        "resume_revalidate_exact_stage": "REVIEW_ONLY_INPUT",
+        "stop": "END_STOP",
+        "decline": "END_DECLINED"
+      },
+      "behavior": "保存審閱範圍及真實媒體、基準、缺證；恢復重核，不推定新批准或製作。",
+      "outputs": [
+        "暫停記錄"
+      ],
+      "instruction_modules": [
+        "CP-IM07"
+      ],
+      "task_scope": "review_only",
+      "knowledge_decision_groups": [
+        "K-STATE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "PAUSE_REVIEW_ONLY_REVIEW",
+      "kind": "wait",
+      "interaction_protocol": "UIP-CP08",
+      "wait": true,
+      "transitions": {
+        "resume_revalidate_exact_stage": "REVIEW_ONLY_REVIEW",
+        "stop": "END_STOP",
+        "decline": "END_DECLINED"
+      },
+      "behavior": "保存審閱範圍及真實媒體、基準、缺證；恢復重核，不推定新批准或製作。",
+      "outputs": [
+        "暫停記錄"
+      ],
+      "instruction_modules": [
+        "CP-IM07"
+      ],
+      "task_scope": "review_only",
+      "knowledge_decision_groups": [
+        "K-STATE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    },
+    {
+      "id": "PAUSE_REVIEW_ONLY_RESOLUTION",
+      "kind": "wait",
+      "interaction_protocol": "UIP-CP08",
+      "wait": true,
+      "transitions": {
+        "resume_revalidate_exact_stage": "REVIEW_ONLY_RESOLUTION",
+        "stop": "END_STOP",
+        "decline": "END_DECLINED"
+      },
+      "behavior": "保存審閱範圍及真實媒體、基準、缺證；恢復重核，不推定新批准或製作。",
+      "outputs": [
+        "暫停記錄"
+      ],
+      "instruction_modules": [
+        "CP-IM07"
+      ],
+      "task_scope": "review_only",
+      "knowledge_decision_groups": [
+        "K-STATE"
+      ],
+      "knowledge_constraint": "Before applicable decision consult the triggered material and record actual content/section, version/hash, task application, limitation and evidence; non-triggered materials do not require reading. Missing required material blocks dependent claims/actions, not all safe partial work. P05 cross-cut at actual state decisions; pause/recovery revalidate affected group before renewed decision."
+    }
+  ],
+  "start": "START",
+  "terminal_states": [
+    "END_ACCEPTED",
+    "END_HANDOFF",
+    "END_PARTIAL",
+    "END_STORY_ROUTE",
+    "END_STOP",
+    "END_DECLINED",
+    "END_UNRECOVERABLE"
+  ],
+  "successful_terminal_states": [
+    "END_ACCEPTED"
+  ],
+  "hitl_checkpoints": [
+    "SOURCE_REVIEW",
+    "CHAR_APPROVAL",
+    "PERF_APPROVAL",
+    "TARGET_APPROVAL",
+    "SAMPLE_CHOICE",
+    "FULL_AUTH",
+    "FINAL_APPROVAL"
+  ],
+  "completion_criteria": [
+    "原文、角色形象/文字概念、表演意圖及相依版次由 owner 明確核准",
+    "目標與實際完整製作／授權狀態明確；實際完整影音可審閱",
+    "關鍵原文忠實、目標語言、嘴型同步、語義演繹及指定角色一致性均以實際聽看證據審查；技術屬性與核准規格一致或依法重新核准的非核心差異",
+    "有包含成片、版次、回審證據、剩餘非核心限制及 owner 對該完整結果的驗收；不推論已發布"
+  ],
+  "transition_invariants": [
+    "任何上游變更均使受影響核准、L1/L2、預覽/影片與下游驗收 stale；回到變更項所屬 stage 重新取得核准，保留未受影響歷史",
+    "外部 job 狀態含未知；不能由 resume/retry 造成重複或不經新授權的扣點",
+    "明確權利不足不可擅傳/生成；現有故事路徑及原 SW-01/R5/R6/rough/final 義務不變",
+    "正式影片成功端點只有 END_ACCEPTED；交接或部分成果非成片成功",
+    "既有故事內可重用新能力，任何直接劇本/故事改動仍走既有正典及原核准路徑",
+    "局部造型與 review-only 路徑終止於非成功端點，不能到達 END_ACCEPTED 或全片執行；如欲開始全片任務另從 START/INTENT 進新範圍與 G1–G7；合法既有資料可明確重用，局部接受非全片接受。",
+    "所有可觀測決策依 knowledge_decision_groups 確切觸發條件查閱；狀態/模組映射不是執行證據；缺 required RM 則相關主張/操作 blocked，標 REFERENCE_CONSULTATION_UNVERIFIED。"
+  ],
+  "derived_from": {
+    "file": "E3_Vibe_Character_Performance_Director_Workflow_Blueprint_v0.1.json",
+    "sha256": "53c9a229d51049c2baa68e4589f78f75f74c886a2173f2daf04699a18f80943e",
+    "approval": "E3 v0.1 已核准原件不改；本 v0.2 為 E4.1 Owner 核准審查及方向後的待審增量路由與知識契約"
+  },
+  "knowledge_decision_groups": {
+    "K-STATE": {
+      "stage_or_decision": "所有狀態/身份/來源、核准/相依、resume/failure/terminal 決策",
+      "instruction_modules": [
+        "CP-IM07"
+      ],
+      "uses": [
+        {
+          "material_id": "RM-P05",
+          "knowledge_supplied": "§22–26/53–54/62 版本、相依、權利、provenance、currentness",
+          "consultation_condition": "任何實際狀態/核准/來源或資產決策，包括回復、失敗、終止",
+          "supported_output_or_decision": "exact revision/批准、選擇性 stale、下一決策",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "use_mode": "exact-structured-retrieval",
+          "limitations_and_conflicts": "不證明權利本身、實際 job 或人類批准",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed"
+        },
+        {
+          "material_id": "RM-P01",
+          "knowledge_supplied": "正典語意、控制強度",
+          "consultation_condition": "創建/修改/檢查 canonical requirement",
+          "supported_output_or_decision": "保留原意、版次",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "use_mode": "exact-structured-retrieval",
+          "limitations_and_conflicts": "不可由派生覆寫",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed"
+        },
+        {
+          "material_id": "RM-P04",
+          "knowledge_supplied": "job/retry/recovery/cancel",
+          "consultation_condition": "外部作業、成本、取消/不明狀態",
+          "supported_output_or_decision": "確認 job、授權、防盲重試",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "use_mode": "exact-structured-retrieval",
+          "limitations_and_conflicts": "不推定已取消或扣點",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed"
+        },
+        {
+          "material_id": "RM-P03",
+          "knowledge_supplied": "能力時效",
+          "consultation_condition": "能力變更或目標重新確認",
+          "supported_output_or_decision": "currentness/unknown",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "use_mode": "exact-structured-retrieval",
+          "limitations_and_conflicts": "需真實當期證據",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed"
+        },
+        {
+          "material_id": "RM-P02",
+          "knowledge_supplied": "包角色及 manifest",
+          "consultation_condition": "實際建立或更新可攜交接包",
+          "supported_output_or_decision": "依賴與資產/缺件",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "use_mode": "exact-structured-retrieval",
+          "limitations_and_conflicts": "無素材不假稱完整",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed"
+        }
+      ]
+    },
+    "K-INTAKE": {
+      "stage_or_decision": "原文、範圍、精確口播",
+      "instruction_modules": [
+        "CP-IM01",
+        "CP-IM03"
+      ],
+      "uses": [
+        {
+          "material_id": "RM-C07",
+          "knowledge_supplied": "對白與表演 cues 格式",
+          "consultation_condition": "有口播，決定原文/註記分隔",
+          "supported_output_or_decision": "口播、字幕、非口播分欄",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "use_mode": "advisory",
+          "limitations_and_conflicts": "不套雙語範例作額外口播；舊 alias 不當真實檔",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed"
+        },
+        {
+          "material_id": "RM-P01",
+          "knowledge_supplied": "§6.7 exact spoken text 與字幕/註記分離",
+          "consultation_condition": "實際確定口播及要求",
+          "supported_output_or_decision": "精確原文 scope",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "use_mode": "exact-structured-retrieval",
+          "limitations_and_conflicts": "不得潤色覆寫",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed"
+        }
+      ]
+    },
+    "K-CHAR": {
+      "stage_or_decision": "造型、來源、Profile、造型批准",
+      "instruction_modules": [
+        "CP-IM02",
+        "CP-IM07"
+      ],
+      "uses": [
+        {
+          "material_id": "RM-P01",
+          "knowledge_supplied": "§4.1.5/9.1 identity/continuity/allowed variation",
+          "consultation_condition": "設計、沿用或審閱角色造型",
+          "supported_output_or_decision": "固定特徵及允許變異",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "use_mode": "exact-structured-retrieval",
+          "limitations_and_conflicts": "不證明模型身份控制",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed"
+        },
+        {
+          "material_id": "RM-C08",
+          "knowledge_supplied": "視覺風格選項",
+          "consultation_condition": "挑選或保留風格",
+          "supported_output_or_decision": "風格取捨",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "use_mode": "advisory",
+          "limitations_and_conflicts": "不可取代造型批准",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed"
+        },
+        {
+          "material_id": "RM-C05",
+          "knowledge_supplied": "表演特質/姿態",
+          "consultation_condition": "設計角色的說話、情緒或姿態",
+          "supported_output_or_decision": "表演特質",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "use_mode": "advisory",
+          "limitations_and_conflicts": "不證明真人特質",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed"
+        },
+        {
+          "material_id": "RM-CP01",
+          "knowledge_supplied": "§2–5 三途徑、錨點、可變性、visual basis",
+          "consultation_condition": "角色造型/沿用/核准",
+          "supported_output_or_decision": "可審閱 Profile/來源/錨點/實圖或概念",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "use_mode": "advisory",
+          "limitations_and_conflicts": "不保證像真人或跨片鎖定；需 P05 權利/版次",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed"
+        }
+      ]
+    },
+    "K-CHAR-ACTION": {
+      "stage_or_decision": "外部角色圖/參考能力、費用、上傳/結果",
+      "instruction_modules": [
+        "CP-IM02",
+        "CP-IM05",
+        "CP-IM06",
+        "CP-IM07"
+      ],
+      "uses": [
+        {
+          "material_id": "RM-P03",
+          "knowledge_supplied": "能力、控制、相容、差異",
+          "consultation_condition": "選擇需實際參考或外部圖像工具時",
+          "supported_output_or_decision": "當前能力、unknown、可行替代",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "use_mode": "exact-structured-retrieval",
+          "limitations_and_conflicts": "P03 主要影片知識；僅適用一般能力判斷，非圖像 API 事實",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed"
+        },
+        {
+          "material_id": "RM-P04",
+          "knowledge_supplied": "授權、job、外傳、預算",
+          "consultation_condition": "外部/付費/上傳/結果接收或 retry",
+          "supported_output_or_decision": "具體動作許可與結果 lineage",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "use_mode": "exact-structured-retrieval",
+          "limitations_and_conflicts": "無授權不做；P04 一般外部治理語意",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed"
+        },
+        {
+          "material_id": "RM-P01",
+          "knowledge_supplied": "核准角色及參考意圖",
+          "consultation_condition": "派生造型或驗收回傳參考",
+          "supported_output_or_decision": "不覆寫角色正典",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "use_mode": "exact-structured-retrieval",
+          "limitations_and_conflicts": "實圖和文字概念分開",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed"
+        },
+        {
+          "material_id": "RM-CP01",
+          "knowledge_supplied": "§2/4/5 參考、視覺依據與可演繹性",
+          "consultation_condition": "評估參考素材/回傳圖",
+          "supported_output_or_decision": "visual basis、需補證事項",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "use_mode": "advisory",
+          "limitations_and_conflicts": "實際需看圖，不以提示當圖",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed"
+        }
+      ]
+    },
+    "K-PERF": {
+      "stage_or_decision": "語義節拍、聲音、表演及驗收意圖",
+      "instruction_modules": [
+        "CP-IM03"
+      ],
+      "uses": [
+        {
+          "material_id": "RM-P01",
+          "knowledge_supplied": "§6.6–6.8 exact performance/dialogue/audio intent",
+          "consultation_condition": "設計/修訂演繹 cues",
+          "supported_output_or_decision": "口播順序、語義/聲音/限制",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "use_mode": "exact-structured-retrieval",
+          "limitations_and_conflicts": "不可改原文；E3 遺漏恢復",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed"
+        },
+        {
+          "material_id": "RM-P05",
+          "knowledge_supplied": "原文角色/演繹版次相依",
+          "consultation_condition": "核定演繹時",
+          "supported_output_or_decision": "cue/source/profile provenance",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "use_mode": "exact-structured-retrieval",
+          "limitations_and_conflicts": "需精確批准",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed"
+        },
+        {
+          "material_id": "RM-C05",
+          "knowledge_supplied": "情緒、表情、微動作、姿態、聲音/tempo",
+          "consultation_condition": "設計演繹",
+          "supported_output_or_decision": "具體表演",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "use_mode": "advisory",
+          "limitations_and_conflicts": "克制而適情境",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed"
+        },
+        {
+          "material_id": "RM-C07",
+          "knowledge_supplied": "口播／對白格式與 cues",
+          "consultation_condition": "設計口播 cues",
+          "supported_output_or_decision": "分離原文與註記",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "use_mode": "advisory",
+          "limitations_and_conflicts": "P01 精確原文優先",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed"
+        },
+        {
+          "material_id": "RM-C06",
+          "knowledge_supplied": "Voice cues/聲音層及音樂取捨",
+          "consultation_condition": "有口播或聲音設計，即使純人聲",
+          "supported_output_or_decision": "語音清晰與聲音約束",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "use_mode": "advisory",
+          "limitations_and_conflicts": "Level 5 不強套快節奏；不要求配樂",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed"
+        },
+        {
+          "material_id": "RM-CP02",
+          "knowledge_supplied": "§2–7 語義→聲音、表情、眼神、動作；語言取向",
+          "consultation_condition": "每次語義演繹設計",
+          "supported_output_or_decision": "逐段語義錨點、語音/表情/動作、發音待確認",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "use_mode": "advisory",
+          "limitations_and_conflicts": "指引非發音字典或模型控制",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed"
+        },
+        {
+          "material_id": "RM-CP03",
+          "knowledge_supplied": "§2/4/7 可觀察品質與 evidence limits",
+          "consultation_condition": "形成驗收意圖",
+          "supported_output_or_decision": "可核對核心品質條件",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "use_mode": "advisory",
+          "limitations_and_conflicts": "不能以設計代替實片",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed"
+        }
+      ]
+    },
+    "K-CREATIVE": {
+      "stage_or_decision": "相應創意決策或實際評核（跨 P2/P3/P5/P7）",
+      "instruction_modules": [
+        "CP-IM02",
+        "CP-IM03",
+        "CP-IM05",
+        "CP-IM08"
+      ],
+      "uses": [
+        {
+          "material_id": "RM-C01",
+          "knowledge_supplied": "視覺節奏與 Level 5 靜默語義",
+          "consultation_condition": "material visual pacing design/audit",
+          "supported_output_or_decision": "節奏選擇及靜默理由",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "use_mode": "advisory",
+          "limitations_and_conflicts": "與 C06 Level 5 衝突，C01 定視覺節奏",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed"
+        },
+        {
+          "material_id": "RM-C02",
+          "knowledge_supplied": "鏡頭運動/術語",
+          "consultation_condition": "實際選 camera motion/viewpoint 或評閱",
+          "supported_output_or_decision": "相應鏡頭與適配理由",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "use_mode": "advisory",
+          "limitations_and_conflicts": "不證明目標可控",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed"
+        },
+        {
+          "material_id": "RM-C03",
+          "knowledge_supplied": "構圖、畫幅與空間",
+          "consultation_condition": "實際 framing/composition design/audit",
+          "supported_output_or_decision": "臉/嘴可讀的構圖取捨",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "use_mode": "advisory",
+          "limitations_and_conflicts": "不強迫多幕",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed"
+        },
+        {
+          "material_id": "RM-C04",
+          "knowledge_supplied": "光影與氣氛",
+          "consultation_condition": "實際 lighting/mood design/audit",
+          "supported_output_or_decision": "有利演繹、面部可讀之光影",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "use_mode": "advisory",
+          "limitations_and_conflicts": "不覆蓋語義",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed"
+        },
+        {
+          "material_id": "RM-C06",
+          "knowledge_supplied": "Voice cues/音層",
+          "consultation_condition": "實際聲音/音樂轉譯或評閱",
+          "supported_output_or_decision": "聲音層及口播可懂度",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "use_mode": "advisory",
+          "limitations_and_conflicts": "不盲套 Level 5 音樂",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed"
+        },
+        {
+          "material_id": "RM-C07",
+          "knowledge_supplied": "對白形式",
+          "consultation_condition": "對白呈現/輸出或審核",
+          "supported_output_or_decision": "口播/字幕/註記分隔",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "use_mode": "advisory",
+          "limitations_and_conflicts": "原文不變",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed"
+        },
+        {
+          "material_id": "RM-C05",
+          "knowledge_supplied": "表演表情、動作",
+          "consultation_condition": "實際演繹轉譯或評核",
+          "supported_output_or_decision": "對批准 cues 的表演判斷",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "use_mode": "advisory",
+          "limitations_and_conflicts": "結果須實片",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed"
+        },
+        {
+          "material_id": "RM-C08",
+          "knowledge_supplied": "視覺風格",
+          "consultation_condition": "實際選擇/沿用/轉譯/評核風格",
+          "supported_output_or_decision": "保持批准 style",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "use_mode": "advisory",
+          "limitations_and_conflicts": "參考非硬套",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed"
+        }
+      ]
+    },
+    "K-L1": {
+      "stage_or_decision": "Canonical/L1 及交接完整性",
+      "instruction_modules": [
+        "CP-IM04",
+        "CP-IM07"
+      ],
+      "uses": [
+        {
+          "material_id": "RM-P01",
+          "knowledge_supplied": "正典 intent、constraint、readiness",
+          "consultation_condition": "建立 canonical 及 L1",
+          "supported_output_or_decision": "角色/演繹/來源相依/限制",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "use_mode": "exact-structured-retrieval",
+          "limitations_and_conflicts": "不以派生覆寫",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed"
+        },
+        {
+          "material_id": "RM-P02",
+          "knowledge_supplied": "§4/6/8/30 交付角色、asset/dependency",
+          "consultation_condition": "建立或驗證 L1 package",
+          "supported_output_or_decision": "缺件、asset manifest、可攜性",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "use_mode": "exact-structured-retrieval",
+          "limitations_and_conflicts": "不含不明權利素材",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed"
+        },
+        {
+          "material_id": "RM-C08",
+          "knowledge_supplied": "保留風格",
+          "consultation_condition": "L1 實際確認風格",
+          "supported_output_or_decision": "approved style preservation",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "use_mode": "advisory",
+          "limitations_and_conflicts": "非所有任務需要新風格",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed"
+        }
+      ]
+    },
+    "K-TARGET": {
+      "stage_or_decision": "L2 capability/compatibility/差異",
+      "instruction_modules": [
+        "CP-IM05",
+        "CP-IM07"
+      ],
+      "uses": [
+        {
+          "material_id": "RM-P03",
+          "knowledge_supplied": "§7–9/11–16/41 capability strength、semantic loss",
+          "consultation_condition": "目標或適配決策",
+          "supported_output_or_decision": "當期證據、unknown、差異記錄",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "use_mode": "exact-structured-retrieval",
+          "limitations_and_conflicts": "非平台永久事實",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed"
+        },
+        {
+          "material_id": "RM-P01",
+          "knowledge_supplied": "原意與 constraint strength",
+          "consultation_condition": "派生目標",
+          "supported_output_or_decision": "保留 exact 原文及 canonical",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "use_mode": "exact-structured-retrieval",
+          "limitations_and_conflicts": "核心不可默認降級",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed"
+        },
+        {
+          "material_id": "RM-P04",
+          "knowledge_supplied": "執行及 action eligibility",
+          "consultation_condition": "涉外部執行計畫",
+          "supported_output_or_decision": "前置條件與批准",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "use_mode": "exact-structured-retrieval",
+          "limitations_and_conflicts": "不宣稱生成",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed"
+        },
+        {
+          "material_id": "RM-CP03",
+          "knowledge_supplied": "§4/7 核心品質的可驗性",
+          "consultation_condition": "品質要求映射到目標能力",
+          "supported_output_or_decision": "語音/同步/角色等缺口",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "use_mode": "advisory",
+          "limitations_and_conflicts": "不能保證品質；證據另查",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed"
+        }
+      ]
+    },
+    "K-PRODUCTION": {
+      "stage_or_decision": "小樣/全片、授權及實際作業",
+      "instruction_modules": [
+        "CP-IM06",
+        "CP-IM07"
+      ],
+      "uses": [
+        {
+          "material_id": "RM-P04",
+          "knowledge_supplied": "§9/20/23/27/31/35–36 approval/job/成本/外傳",
+          "consultation_condition": "試演/全片/外部交接或結果/retry",
+          "supported_output_or_decision": "每次範圍/實際狀態與成本",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "use_mode": "exact-structured-retrieval",
+          "limitations_and_conflicts": "預計 vs 實扣，不盲重試",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed"
+        },
+        {
+          "material_id": "RM-P01",
+          "knowledge_supplied": "exact approved scope",
+          "consultation_condition": "試片與全片區隔",
+          "supported_output_or_decision": "輸入/原文/角色/要求一致",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "use_mode": "exact-structured-retrieval",
+          "limitations_and_conflicts": "不得改字、核准不可跨範圍",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed"
+        },
+        {
+          "material_id": "RM-P03",
+          "knowledge_supplied": "當期能力及 currentness",
+          "consultation_condition": "確認/重新確認目標及行動能力",
+          "supported_output_or_decision": "verified/unknown",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "use_mode": "exact-structured-retrieval",
+          "limitations_and_conflicts": "需當期證據",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed"
+        },
+        {
+          "material_id": "RM-CP03",
+          "knowledge_supplied": "§2/4/7 取樣與品質證據",
+          "consultation_condition": "試樣或全片計畫及回傳證據",
+          "supported_output_or_decision": "實際要評何項、完整 vs 小樣",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "use_mode": "advisory",
+          "limitations_and_conflicts": "樣片不是全片",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed"
+        }
+      ]
+    },
+    "K-REVIEW": {
+      "stage_or_decision": "小樣/完整/獨立 review-only 與證據",
+      "instruction_modules": [
+        "CP-IM08",
+        "CP-IM07"
+      ],
+      "uses": [
+        {
+          "material_id": "RM-P01",
+          "knowledge_supplied": "§6.6–6.8/9.1/15 fidelity 與結果邊界",
+          "consultation_condition": "評實片及可得批准基準",
+          "supported_output_or_decision": "原文/造型/語義之比對",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "use_mode": "exact-structured-retrieval",
+          "limitations_and_conflicts": "缺基準標 NOT VERIFIED",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed"
+        },
+        {
+          "material_id": "RM-P04",
+          "knowledge_supplied": "§28–29/31 technical success vs acceptance",
+          "consultation_condition": "評實際媒體及結果",
+          "supported_output_or_decision": "review evidence/非生成成功",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "use_mode": "exact-structured-retrieval",
+          "limitations_and_conflicts": "review-only 不假造 job",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed"
+        },
+        {
+          "material_id": "RM-P05",
+          "knowledge_supplied": "實際結果與批准版次 lineage",
+          "consultation_condition": "回審及結論",
+          "supported_output_or_decision": "每項實證與 exact revision",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "use_mode": "exact-structured-retrieval",
+          "limitations_and_conflicts": "未知明示",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed"
+        },
+        {
+          "material_id": "RM-C05",
+          "knowledge_supplied": "角色演繹",
+          "consultation_condition": "評語義/表情",
+          "supported_output_or_decision": "語義及動作適切",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "use_mode": "advisory",
+          "limitations_and_conflicts": "需實片",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed"
+        },
+        {
+          "material_id": "RM-C06",
+          "knowledge_supplied": "語音與聲音層",
+          "consultation_condition": "評聲音/口播",
+          "supported_output_or_decision": "音質/可懂度/干擾",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "use_mode": "advisory",
+          "limitations_and_conflicts": "不等於 lip sync",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed"
+        },
+        {
+          "material_id": "RM-C07",
+          "knowledge_supplied": "對白結構",
+          "consultation_condition": "評文本忠實（有基準）",
+          "supported_output_or_decision": "精確口播與註記區隔",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "use_mode": "advisory",
+          "limitations_and_conflicts": "字幕不能證明實聲",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed"
+        },
+        {
+          "material_id": "RM-C08",
+          "knowledge_supplied": "角色視覺風格",
+          "consultation_condition": "評造型或風格",
+          "supported_output_or_decision": "適切與批准依據",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "use_mode": "advisory",
+          "limitations_and_conflicts": "無基準不宣稱符合",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed"
+        },
+        {
+          "material_id": "RM-CP01",
+          "knowledge_supplied": "§5 角色錨點與 drift",
+          "consultation_condition": "評角色造型、一致性",
+          "supported_output_or_decision": "固定特徵、允許變化/缺口",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "use_mode": "advisory",
+          "limitations_and_conflicts": "不外推跨片身份鎖定",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed"
+        },
+        {
+          "material_id": "RM-CP02",
+          "knowledge_supplied": "§4–7 語音語義演繹",
+          "consultation_condition": "評語音/表演",
+          "supported_output_or_decision": "定性語音、情緒、轉折與語義",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "use_mode": "advisory",
+          "limitations_and_conflicts": "需真實聽看",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed"
+        },
+        {
+          "material_id": "RM-CP03",
+          "knowledge_supplied": "§2–6 review rubric、證據與最小修復",
+          "consultation_condition": "任一真實影片評閱（含局部）",
+          "supported_output_or_decision": "逐項 PASS/FAIL/NOT VERIFIED、證據及範圍",
+          "necessity": "required when condition applies; otherwise not triggered",
+          "use_mode": "advisory",
+          "limitations_and_conflicts": "無音訊/原文/實片等不得假判；review-only 無 G7",
+          "missing_consequence": "REFERENCE_CONSULTATION_UNVERIFIED; block dependent decision/claim/action; safe nondependent partial allowed"
+        }
+      ]
+    }
+  },
+  "knowledge_precedence": [
+    "Approved exact original, character, rights, safety and scope; P01–05 canonical/capability/execution/provenance contract; advisory C and new CP knowledge. RM-P03 needs independent current evidence.",
+    "C01 Level 5 visual stillness versus C06 music suggestion: preserve approved speech/semantic intent and stillness; no automatic music. C07 bilingual examples/legacy aliases not authoritative; use stable IDs, P01 exact speech.",
+    "If required material inaccessible or not approved, REFERENCE_CONSULTATION_UNVERIFIED; if target facts absent TARGET_CAPABILITY_UNVERIFIED; if media evidence absent NOT VERIFIED. No fabricated reads or acceptance."
+  ]
+}

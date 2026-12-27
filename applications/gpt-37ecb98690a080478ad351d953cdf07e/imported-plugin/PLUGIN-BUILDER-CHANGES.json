@@ -1,30 +1,64 @@
 {
-  "added": [],
-  "application_tool_artifacts": [],
+  "added": [
+    "assets/verification/e5-silent-test.mp4",
+    "skills/character-performance-direction/SKILL.md",
+    "skills/character-performance-direction/agents/openai.yaml",
+    "skills/character-performance-direction/references/E3_Vibe_Character_Performance_Director_Delta_Behavioral_Design_v0.1.md",
+    "skills/character-performance-direction/references/E4.1_Knowledge_A_Character_Design_Visual_Continuity_v0.1.md",
+    "skills/character-performance-direction/references/E4.1_Knowledge_B_Semantic_Speech_Expressive_Performance_v0.1.md",
+    "skills/character-performance-direction/references/E4.1_Knowledge_C_Audiovisual_Performance_Quality_Review_v0.1.md",
+    "skills/character-performance-direction/references/E4_Vibe_Character_Performance_Director_Delta_Plugin_Design_Specification_v0.2.md",
+    "skills/character-performance-direction/references/E4_Vibe_Character_Performance_Director_Reference_Material_Evaluation_Usage_Map_v0.2.md",
+    "skills/character-performance-direction/references/E4_Vibe_Character_Performance_Director_Workflow_Blueprint_v0.2.json",
+    "skills/character-performance-direction/references/consultation-bindings.json",
+    "tools/cp_checks.py"
+  ],
+  "application_tool_artifacts": [
+    "assets/verification/e5-silent-test.mp4",
+    "tools/cp_checks.py"
+  ],
   "application_tool_contracts": [
     {
-      "contract_sha256": "e70dfb80227623f6856b96506e43dc2d936e71c1b6de8beed6239b929dd8a18f",
-      "tool_id": "screenplay-guard-p7"
+      "contract_sha256": "456f9d514696a82e18461eaadbec4a5a4bc5db6cb6c5d8ce525508b1dd412de3",
+      "tool_id": "cp-action-authorization"
     },
     {
-      "contract_sha256": "f9e7c8adf85b87c10aa7d0617d43225662da91e6a5265a5d400345068fe8d336",
-      "tool_id": "screenplay-guard-p8-draft"
+      "contract_sha256": "eae4f13314b94090e4f48ba6384690cfe758a47390d6a6fbb73081a289f1dd45",
+      "tool_id": "cp-character-basis"
     },
     {
-      "contract_sha256": "e7f510674d9c454087178e423df3bbce0a1e8302a80d6878e2d376ac844f8780",
-      "tool_id": "screenplay-guard-p8-entry"
+      "contract_sha256": "357fa6d9c386eb7ac16dc89155b01b98cb081bd3adf4122416597b5d2617c8ef",
+      "tool_id": "cp-dependency-staleness"
+    },
+    {
+      "contract_sha256": "c8828e4434abd181cda78927b14ada49ff8042718a99bc1227150ee05b6c6b9a",
+      "tool_id": "cp-exact-source"
+    },
+    {
+      "contract_sha256": "fe62f3ec5364c58797f60458c49c715b100f56bc8527f86d54ae1cf5581c3bea",
+      "tool_id": "cp-media-evidence"
+    },
+    {
+      "contract_sha256": "f175cf3854e5df403a608706aea5bc6d6d827b1ab6a30508d0ff3376a55bdf4a",
+      "tool_id": "cp-portable-package"
+    },
+    {
+      "contract_sha256": "c432b658d797e37e9799873aa456792b3a7d87d43afb98d27350a530424f6914",
+      "tool_id": "cp-stage-transition"
+    },
+    {
+      "contract_sha256": "05dd242c8d7052ae4e9b08db2518ddbcf5354ce95259c1e7fc9bc883f3e8e23b",
+      "tool_id": "cp-target-adaptation"
     }
   ],
-  "baseline_tree_sha256": "0bdd0168c1cfc3180b521f60ad27aa142def7e84c84e65ef03b86218a1808e58",
+  "baseline_tree_sha256": "ba1484687f90f196e31755a2f1ed9e342ba7a0caa63e69974d02bdf7f9a29354",
   "changed": [
     ".codex-plugin/plugin.json",
     "CONTENT-MANIFEST.json",
-    "docs/candidate-content-manifest.json",
     "plugin.json",
-    "skills/director-orchestrator-state/SKILL.md",
-    "skills/production-execution-review/SKILL.md"
+    "skills/director-orchestrator-state/SKILL.md"
   ],
-  "plan_sha256": "55878c7765c523c5bac6df2c17917b87040cddae5aaaabb69c755fbe94f0313e",
+  "plan_sha256": "114ec91d34a3ed0276f7434878993acd09139b97b380a347202fd688ae79e6e7",
   "preserved": [
     "assets/gpt-icon.png",
     "docs/acceptance-tests.md",
@@ -34,6 +68,7 @@
     "docs/approved-design-specification.md",
     "docs/architecture-decisions.md",
     "docs/build-source.json",
+    "docs/candidate-content-manifest.json",
     "docs/guard-stage-acceptance.py",
     "docs/reference-bindings.json",
     "docs/reference-traceability.json",
@@ -84,6 +119,7 @@
     "skills/director-orchestrator-state/lookup/knowledge-index.json",
     "skills/director-orchestrator-state/references/RM-P05_project_state_asset_provenance_standard.md",
     "skills/director-orchestrator-state/scripts/production_engine.py",
+    "skills/production-execution-review/SKILL.md",
     "skills/production-execution-review/agents/openai.yaml",
     "skills/production-execution-review/lookup/knowledge-index.json",
     "skills/production-execution-review/references/RM-C02_camera_techniques_glossary.md",

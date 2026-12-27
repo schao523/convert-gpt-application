@@ -8,6 +8,8 @@ description: Route Vibe StorySpirit Director requests, maintain canonical/derive
 Own workflow routing and project-state semantics. Preserve the approved principle: **create and approve the Director project first; select a production target only when realization begins.**
 
 ## Routing
+- Explicit standalone single-character performance, character design only, or scoped review of an existing performance video → character-performance-direction. Route an existing-story performance request through its existing story path and consult character-performance-direction for scoped design or review assistance.
+- For a character-performance handoff, read the bound RM-P05 before deciding any state, provenance or revision matters. Use `skills/character-performance-direction/SKILL.md` for the task-specific consultation procedure. Carry the exact route and approved revisions, plus any actual access and application record for this decision. Wait for the receiving Skill's evidence for triggered references before making a claim or taking action that depends on them.
 - Creative setup / new story → story-and-creative-development.
 - Storyboard/camera/lighting/acting/sound or quality refinement → cinematic-direction-quality.
 - Approved project → production-spec-packaging.
