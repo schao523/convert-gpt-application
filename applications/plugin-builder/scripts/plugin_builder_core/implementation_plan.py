@@ -19,6 +19,7 @@ from .runtime_adapters import (
     validate_realization_against_registry,
 )
 from .tool_contract import validate_tool_contract
+from .effective_inventory import reconcile_effective_inventory, digest as effective_digest, modern_tool_inventory_errors
 
 
 _PROPOSAL_V1_KEYS = {
@@ -300,6 +301,14 @@ def compile_plan(inspection: object, proposal: object, output: Path) -> PlanOutc
         indexed = index_linked and any(value in {reference_name, target} or value.endswith(f"/{reference_name}") for value in index_values)
         if not directly_routed and not indexed:
             errors.append(f"plan.reference_unrouted:{path}")
+    if proposal_payload.get("operation") == "update" and not errors:
+        try:
+            effective = reconcile_effective_inventory(
+                proposal_payload, workspace_root, (inspection_payload.get("baseline") or {}).get("tree_sha256"))
+            proposal_payload["effective_inventory"] = effective
+            proposal_payload["effective_inventory_sha256"] = effective_digest(effective)
+        except (ValueError, KeyError, TypeError, OSError, UnicodeError, json.JSONDecodeError, plugin_authoring.PluginAuthoringError) as error:
+            errors.append(str(error) if str(error).startswith("effective.") else "effective.inventory_invalid")
     expected = proposal_payload.get("expected_members")
     derived_paths = {
         f"skills/{name}/agents/openai.yaml" for name in skill_names
@@ -349,6 +358,7 @@ def compile_plan(inspection: object, proposal: object, output: Path) -> PlanOutc
     if not isinstance(tools, list):
         errors.append("plan.tools_invalid")
         tools = []
+    errors.extend(modern_tool_inventory_errors([tool for tool in tools if isinstance(tool, dict)]))
     tool_ids: set[str] = set()
     for tool in tools:
         tool_errors, tool_blockers = validate_tool_contract(

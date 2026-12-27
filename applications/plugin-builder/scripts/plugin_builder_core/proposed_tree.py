@@ -13,6 +13,7 @@ from .artifact_quality import audit_artifact_quality
 from .manifest_profile import validate_manifest_profile
 from .mcp_realization import canonical_mcp_bytes, project_mcp_configuration, validate_mcp_projection
 from .runtime_commands import resolve_direct_argv
+from .effective_inventory import effective_tools, materialized_inventory_errors
 
 
 @dataclass(frozen=True)
@@ -145,7 +146,8 @@ def preflight_proposed_tree(
                 )
                 diagnostics.extend(f"plan.preflight.{item}" for item in manifest_report.diagnostics)
                 manifest_evidence = manifest_report.as_dict()
-                for tool in proposal.get("tools", []):
+                diagnostics.extend(f"plan.preflight.{item}" for item in materialized_inventory_errors(proposal, plugin))
+                for tool in effective_tools(proposal):
                     if not isinstance(tool, dict) or tool.get("implementation_kind") not in {"BUNDLED_LOCAL", "FRAMEWORK_ADAPTER"}:
                         continue
                     for purpose in ("execution", "verification"):

@@ -9,3 +9,5 @@ The application-authored manifest, root policy files, portable skills, determini
 The provenance record is bound to Obvious One marketplace commit `5deedc580acb9afa276f81abeca15e91ce20a56c`. ClawHub remains disabled and OpenClaw remains `NOT APPLICABLE` under the approved runtime scope.
 
 The 1.0.2 direct-local v2 and plugin-root path repairs are local Workbench integration changes. They introduce no new bundled third-party content or rights classification. Version 1.0.2 is not published. The Workbench preparation catalog uses `build` for its pending Codex delta rather than `verify_existing`; this does not mutate the Obvious One marketplace. The marketplace's published 1.0.1 artifact remains historical until a separately authorized update.
+
+Plugin Builder 1.0.4 uses the owner-supplied OpenAI Desktop archive and its matching self-maintenance sidecar. The Obvious One target remains Codex Desktop under MIT. The source-based marketplace build reproduces the 82 archive members. Installed runtime behavior remains NOT VERIFIED.

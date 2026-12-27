@@ -10,6 +10,7 @@ from .bootstrap import plugin_authoring
 from .implementation_plan import canonical_bytes, write_bytes_transactionally
 from .runtime_adapters import adapter_registry_sha256, validate_realization_against_registry
 from .tool_contract import validate_tool_contract
+from .effective_inventory import check_effective_inventory, effective_tools, modern_tool_inventory_errors
 
 
 def _runtime_identities(plan: dict[str, object]) -> tuple[str, str, str]:
@@ -54,6 +55,8 @@ def approve_w1(session_path: Path, confirmed_by: str, evidence: str) -> tuple[st
         errors.append("w1.plan_sha256_mismatch")
     if tools_hash != session["plan"].get("tools_sha256"):
         errors.append("w1.tools_sha256_mismatch")
+    errors.extend(check_effective_inventory(plan, Path(session_path).parent,
+                  (session.get("baseline") or {}).get("manifest_sha256")))
     requirements = {item.get("id") for item in plan.get("requirements", []) if isinstance(item, dict)}
     skills = {item.get("name") for item in plan.get("skills", []) if isinstance(item, dict)}
     recipes = {item.get("path") for item in plan.get("files", []) if isinstance(item, dict)}
@@ -68,6 +71,7 @@ def approve_w1(session_path: Path, confirmed_by: str, evidence: str) -> tuple[st
     capability_ids: set[str] | None = None
     runtime_hashes: tuple[str, str, str] | None = None
     if runtime_plan:
+        errors.extend(modern_tool_inventory_errors([tool for tool in tools if isinstance(tool, dict)]))
         capability_ids = {
             item.get("id") for item in capabilities
             if isinstance(item, dict) and isinstance(item.get("id"), str)
@@ -243,6 +247,10 @@ def approve_w1(session_path: Path, confirmed_by: str, evidence: str) -> tuple[st
                 for capability in sorted(capabilities, key=lambda item: item["id"])
             ],
         })
+    if "effective_inventory" in plan:
+        result["effective_inventory_sha256"] = plan["effective_inventory_sha256"]
+        result["effective_inventory"] = plan["effective_inventory"]
+        result["effective_tool_count"] = len(effective_tools(plan))
     return "PASS", [], result
 
 

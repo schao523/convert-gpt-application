@@ -14,7 +14,7 @@ import zipfile
 
 from .bootstrap import plugin_authoring
 from .implementation_plan import canonical_bytes
-from .runtime_adapters import adapter_registry
+from .runtime_adapters import resolve_installed_adapter, validate_realization_against_registry
 
 
 _SHA256 = re.compile(r"^[0-9a-f]{64}$")
@@ -374,12 +374,12 @@ def _validate_runtime_result_v3(payload: object) -> tuple[str, ...]:
                 errors.append("result.v3.realization_binding_invalid")
             if any(not isinstance(realization[key], str) or not realization[key] for key in ("capability_id", "adapter_id", "exposed_capability")):
                 errors.append("result.v3.realization_identity_invalid")
-            adapter = next((item for item in adapter_registry() if item.adapter_id == realization["adapter_id"]), None)
-            if realization["state"] == "RUNTIME VERIFIED" and (
-                adapter is None or realization["target_runtime"] not in adapter.runtime_targets
-                or realization["installation_channel"] not in adapter.installation_channels
-            ):
-                errors.append("result.v3.adapter_unsupported")
+            if realization["state"] == "RUNTIME VERIFIED":
+                _, adapter_error = resolve_installed_adapter(
+                    realization["adapter_id"], realization["target_runtime"], realization["installation_channel"]
+                )
+                if adapter_error:
+                    errors.append("result.v3." + adapter_error)
             if any(value is not None and not _digest(value) for value in (realization["input_sha256"], realization["output_sha256"])):
                 errors.append("result.v3.payload_digest_invalid")
             if type(realization["executed"]) is not bool or type(realization["network_contacted"]) is not bool:
@@ -492,8 +492,25 @@ def _reviewed_v3_identity(payload: dict[str, Any], reviewed_zip: Path, approved_
             or not session.get("w1", {}).get("evidence")
         ):
             errors.append("evidence.reviewed_w1_mismatch")
-        contracts = {item["id"]: item for item in plan["tools"]}
-        capabilities = {item["id"]: item for item in plan.get("capabilities", [])}
+        from .effective_inventory import effective_tools, effective_capabilities, inventory_digest, modern_tool_inventory_errors
+        migration_errors = modern_tool_inventory_errors(effective_tools(plan))
+        if migration_errors:
+            return tuple(sorted(set(errors + ["evidence.reviewed_" + item.removeprefix("effective.") for item in migration_errors])))
+        if "effective_inventory" in plan:
+            manifest_paths = [item.path for item in inventory.members if item.path == "PLUGIN-BUILDER-MANIFEST.json"
+                              or (len(item.path.split("/")) == 2 and item.path.endswith("/PLUGIN-BUILDER-MANIFEST.json"))]
+            if len(manifest_paths) != 1 or inventory_digest(plan) != plan.get("effective_inventory_sha256"):
+                errors.append("evidence.reviewed_effective_inventory_mismatch")
+            else:
+                with zipfile.ZipFile(reviewed_zip) as archive:
+                    manifest = json.loads(archive.read(manifest_paths[0]))
+                if (manifest.get("plan_sha256") != plan_hash or manifest.get("tools_sha256") != tools_hash
+                    or manifest.get("effective_inventory_sha256") != plan.get("effective_inventory_sha256")
+                    or manifest.get("effective_inventory") != plan.get("effective_inventory")
+                    or manifest.get("tool_contracts") != effective_tools(plan)):
+                    errors.append("evidence.reviewed_effective_inventory_mismatch")
+        contracts = {item["id"]: item for item in effective_tools(plan)}
+        capabilities = {item["id"]: item for item in effective_capabilities(plan)}
         if set(contracts) != {item["tool_id"] for item in payload["tools"]}:
             errors.append("evidence.reviewed_tool_set_mismatch")
         for observed in payload["tools"]:
@@ -507,14 +524,28 @@ def _reviewed_v3_identity(payload: dict[str, Any], reviewed_zip: Path, approved_
                 or observed["operation_execution"]["operation_id"] != contract["operation"]["id"]
             ):
                 errors.append(f"evidence.reviewed_tool_binding_mismatch:{observed['tool_id']}")
-            expected = {(item["target_runtime"], item["adapter_id"], item["exposed_capability"], item["operation_id"]) for item in contract["realizations"]}
             for realization in observed["realizations"]:
                 identity = (realization["target_runtime"], realization["adapter_id"], realization["exposed_capability"], realization["operation_id"])
+                matching = [item for item in contract.get("realizations", [])
+                            if (item["target_runtime"], item["adapter_id"], item["exposed_capability"], item["operation_id"]) == identity]
                 capability = capabilities.get(realization["capability_id"])
-                if (identity not in expected or realization["skill_id"] not in contract["skill_bindings"]
+                if (len(matching) != 1 or realization["skill_id"] not in contract["skill_bindings"]
                     or capability is None or capability.get("tool_id") != contract["id"]
+                    or realization["capability_id"] not in contract.get("capability_ids", [])
+                    or realization["target_runtime"] not in capability.get("runtime_targets", [])
                     or realization["skill_id"] not in capability.get("skill_bindings", [])):
                     errors.append(f"evidence.reviewed_realization_binding_mismatch:{observed['tool_id']}")
+                    continue
+                if realization["state"] == "RUNTIME VERIFIED":
+                    approved = matching[0]
+                    _, adapter_error = resolve_installed_adapter(
+                        approved["adapter_id"], approved["target_runtime"], realization["installation_channel"],
+                        adapter_version=approved.get("adapter_version"),
+                    )
+                    registry_errors, registry_blockers = validate_realization_against_registry(
+                        approved, installation_channel=realization["installation_channel"])
+                    if adapter_error or registry_errors or registry_blockers:
+                        errors.append(f"evidence.reviewed_adapter_unsupported:{observed['tool_id']}")
     except (OSError, UnicodeError, ValueError, KeyError, TypeError, json.JSONDecodeError, zipfile.BadZipFile, plugin_authoring.PluginAuthoringError):
         errors.append("evidence.review_context_invalid")
     return tuple(sorted(set(errors)))
@@ -532,7 +563,9 @@ def build_runtime_evidence_bundle(
     except (OSError, UnicodeError, json.JSONDecodeError):
         return EvidenceBundleOutcome("FAIL", ("result.unreadable",))
     validation = validate_runtime_result(payload)
-    if validation:
+    # A future registry may have several installed-compatible versions. Only the exact
+    # reviewed W1 realization may disambiguate; all other structural issues remain fatal.
+    if any(item != "result.v3.adapter_ambiguous" for item in validation):
         return EvidenceBundleOutcome("FAIL", validation)
     assert isinstance(payload, dict)
     if payload["schema"] == "plugin-builder-runtime-result-v3":

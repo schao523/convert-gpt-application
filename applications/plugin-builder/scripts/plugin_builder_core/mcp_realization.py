@@ -9,6 +9,8 @@ import re
 from typing import Any
 from urllib.parse import urlsplit
 
+from .effective_inventory import effective_tools
+
 
 MCP_SCHEMA = "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json"
 _ID = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
@@ -56,7 +58,7 @@ def _projection(plan: dict[str, Any]) -> tuple[dict[str, Any] | None, dict[str, 
     tool_ids: set[str] = set()
     exposed_names: set[tuple[str, str]] = set()
     codex_target = False
-    tools = plan.get("tools")
+    tools = effective_tools(plan) if "effective_inventory" in plan else plan.get("tools")
     if not isinstance(tools, list):
         return None, None, ("mcp.tools_invalid",)
 

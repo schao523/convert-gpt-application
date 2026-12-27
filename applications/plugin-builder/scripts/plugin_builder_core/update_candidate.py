@@ -13,6 +13,7 @@ from .candidate import CandidateOutcome, _load, _replace_candidate
 from .candidate_identity import expected_tool_bindings, runtime_approval_errors, runtime_identity_fields
 from .implementation_plan import canonical_bytes, write_bytes_transactionally
 from .proposed_tree import materialize_proposed_tree, preflight_proposed_tree
+from .effective_inventory import check_effective_inventory, effective_tools
 
 
 def _hashes(root: Path, *, controls: bool = False) -> dict[str, str]:
@@ -93,6 +94,9 @@ def build_update_candidate(session_path: Path) -> CandidateOutcome:
         return CandidateOutcome("FAIL", ("build.baseline_plugin_invalid",))
     except plugin_authoring.PluginAuthoringError:
         return CandidateOutcome("FAIL", ("build.baseline_plugin_invalid",))
+    effective_errors = check_effective_inventory(plan, root, baseline_identity.get("manifest_sha256"))
+    if effective_errors:
+        return CandidateOutcome("BLOCKED", effective_errors)
     preflight = preflight_proposed_tree(plan, root)
     if preflight.diagnostics:
         return CandidateOutcome("FAIL", tuple(f"build.{item}" for item in preflight.diagnostics))
@@ -129,7 +133,7 @@ def build_update_candidate(session_path: Path) -> CandidateOutcome:
 
     diagnostics: list[str] = []
     tool_contracts: list[dict] = []
-    for payload in tools:
+    for payload in effective_tools(plan):
         validated = plugin_authoring.validate_application_tool_contract(payload)
         diagnostics.extend(validated.errors)
         diagnostics.extend(validated.blockers)
