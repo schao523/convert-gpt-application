@@ -131,11 +131,29 @@ class RuntimeEvidencePackagingTests(unittest.TestCase):
         contract = {
             "id": "normalize", "implementation_kind": "MCP_ADAPTER",
             "skill_bindings": ["answering"], "operation": {"id": "normalize"},
-            "realizations": [{"target_runtime": "Codex", "adapter_id": "mcp-streamable-http", "exposed_capability": "normalize", "operation_id": "normalize"}],
+            "capability_ids": ["normalize-content"],
+            "realizations": [{
+                "target_runtime": "Codex",
+                "adapter_id": "mcp-streamable-http",
+                "adapter_version": "1",
+                "exposed_capability": "normalize",
+                "operation_id": "normalize",
+                "mechanism": "MCP_REMOTE_HTTPS",
+                "transport": "MCP_STREAMABLE_HTTP",
+                "execution_location": "REMOTE_SERVICE",
+            }],
         }
         payload["tools"][0]["contract_sha256"] = sha256(canonical(contract)).hexdigest()
         plan = self.root / "approved-plan.json"
-        plan.write_bytes(canonical({"tools": [contract], "capabilities": [{"id": "normalize-content", "tool_id": "normalize", "skill_bindings": ["answering"]}]}))
+        plan.write_bytes(canonical({
+            "tools": [contract],
+            "capabilities": [{
+                "id": "normalize-content",
+                "tool_id": "normalize",
+                "runtime_targets": ["Codex"],
+                "skill_bindings": ["answering"],
+            }],
+        }))
         plan_hash = sha256(plan.read_bytes()).hexdigest()
         tools_hash = sha256(canonical([contract])).hexdigest()
         session = self.root / "approved-session.json"
