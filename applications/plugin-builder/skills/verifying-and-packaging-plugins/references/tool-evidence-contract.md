@@ -25,3 +25,7 @@ For installed claims, use `runtime-result-v3` with the exact ZIP/member-manifest
 # Runtime-realization v2 review context
 
 For a v3 installed-runtime result, supply the exact reviewed plugin ZIP, its W1-approved implementation plan, and the matching session to `package-runtime-evidence`. The bundler checks artifact/member SHA-256, plugin identity, tool-contract and Skill bindings, capability/adapter/operation route, and W1 plan/tool hashes. Local MCP evidence enters the candidate verification report only through explicit `verify --allow-loopback`; it remains `BUILD_HOST_LOCAL_MCP`, not installed-runtime proof.
+
+The runtime-result-v3 record remains compatible: the adapter ID is resolved against the target and installation channel, and reviewed W1 context identifies the exact approved adapter version. A first registry match or newest version is not authority. For new effective inventories, the reviewed artifact manifest must agree with the W1-effective contract inventory.
+
+A legacy v1 application-tool contract lacks the v2 operation/realization identity necessary for a new reviewed v3 runtime result. Report a structured migration-required diagnostic; do not invent adapter versions, operations, or installed evidence. Historical v1/v2 result validation remains unchanged.

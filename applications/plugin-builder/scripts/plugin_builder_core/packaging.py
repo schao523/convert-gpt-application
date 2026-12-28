@@ -14,6 +14,7 @@ from .candidate_identity import expected_tool_bindings, runtime_approval_errors,
 from .mcp_realization import validate_mcp_projection
 from .implementation_plan import canonical_bytes, write_bytes_transactionally
 from .session_contract import validate_session
+from .effective_inventory import check_effective_inventory, effective_tools
 
 
 @dataclass(frozen=True)
@@ -135,7 +136,10 @@ def package_candidate(session_path: Path) -> PackageOutcome:
         plan = None
     if plan_hash != plan_identity.get("sha256") or plan_hash != (session.get("w1") or {}).get("plan_sha256") or plan_hash != candidate_id.get("plan_sha256") or plan_hash != manifest.get("plan_sha256"):
         return PackageOutcome("BLOCKED", ("package.plan_sha256_mismatch",))
-    if manifest.get("tool_contracts") != plan.get("tools") or manifest.get("tool_bindings") != expected_tool_bindings(plan.get("tools", [])):
+    effective_errors = check_effective_inventory(plan, root, (session.get("baseline") or {}).get("manifest_sha256"))
+    if effective_errors:
+        return PackageOutcome("BLOCKED", effective_errors)
+    if manifest.get("tool_contracts") != effective_tools(plan) or manifest.get("tool_bindings") != expected_tool_bindings(effective_tools(plan)):
         return PackageOutcome("BLOCKED", ("package.tool_bindings_mismatch",))
     if isinstance(plan.get("capabilities"), list):
         runtime_errors = list(runtime_approval_errors(plan, plan_identity, session.get("w1") or {}))
@@ -157,6 +161,8 @@ def package_candidate(session_path: Path) -> PackageOutcome:
     name = plugin.get("name")
     if not isinstance(name, str) or not name or any(character not in "abcdefghijklmnopqrstuvwxyz0123456789-" for character in name):
         return PackageOutcome("FAIL", ("package.plugin_name_invalid",))
+    if "effective_inventory" in plan and report.get("effective_inventory_sha256") != plan.get("effective_inventory_sha256"):
+        return PackageOutcome("BLOCKED", ("package.effective_inventory_mismatch",))
     report_contracts = {item.get("tool_id"): item.get("contract_sha256") for item in report.get("tools", []) if isinstance(item, dict)}
     manifest_contracts = {item.get("tool_id"): item.get("contract_sha256") for item in manifest.get("tool_bindings", []) if isinstance(item, dict)}
     if report_contracts != manifest_contracts:
@@ -221,6 +227,10 @@ def package_candidate(session_path: Path) -> PackageOutcome:
                 "evidence_states": report.get("evidence_states", {}),
                 "tool_bindings": manifest.get("tool_bindings", []),
                 "tool_contracts_sha256": sha256(canonical_bytes(manifest.get("tool_contracts", []))).hexdigest(),
+                **({"effective_inventory": plan["effective_inventory"],
+                    "effective_inventory_sha256": plan["effective_inventory_sha256"],
+                    "delta_tool_contracts_sha256": sha256(canonical_bytes(plan.get("tools", []))).hexdigest()}
+                   if "effective_inventory" in plan else {}),
                 **({
                     "capabilities_sha256": plan["capabilities_sha256"],
                     "realizations_sha256": plan["realizations_sha256"],

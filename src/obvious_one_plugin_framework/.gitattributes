@@ -1,0 +1,18 @@
+# Plugin Builder 1.0.4 Desktop archive input line endings
+/plugin_authoring/__init__.py text eol=crlf
+/plugin_authoring/archive.py text eol=crlf
+/plugin_authoring/capabilities.py text eol=crlf
+/plugin_authoring/delegated_references.py text eol=crlf
+/plugin_authoring/identity.py text eol=crlf
+/plugin_authoring/manifests.py text eol=crlf
+/plugin_authoring/materialize.py text eol=crlf
+/plugin_authoring/runtime_realization.py text eol=crlf
+/plugin_authoring/tools.py text eol=crlf
+/plugin_authoring/validation.py text eol=crlf
+/workbench_handoff/__init__.py text eol=crlf
+/workbench_handoff/contract.py text eol=crlf
+/workbench_handoff/identity.py text eol=crlf
+/workbench_handoff/normalization.py text eol=crlf
+/workbench_handoff/preflight.py text eol=crlf
+/workbench_handoff/profiles.py text eol=crlf
+/workbench_handoff/source_contract.py text eol=crlf

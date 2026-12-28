@@ -44,6 +44,7 @@ class UpdateCandidateTests(unittest.TestCase):
         remove_unrelated: bool = False,
         identity: str = "sample-plugin",
         wrapped: bool = False,
+        legacy_manifest_only: bool = False,
         proposal_mutate=None,
         expected_plan_returncode: int = 0,
     ) -> Path:
@@ -54,6 +55,8 @@ class UpdateCandidateTests(unittest.TestCase):
         built = run_cli("build", "--session", str(create / "session.json"), "--json")
         self.assertEqual(built.returncode, 0, built.stdout)
         baseline_tree = create / "candidate"
+        if legacy_manifest_only:
+            (baseline_tree / "plugin.json").unlink()
         (baseline_tree / "owner-notes.txt").write_bytes(b"owner bytes\r\nunchanged\x00")
         baseline_zip = self.root / f"baseline-{index}.zip"
         self._archive_tree(baseline_tree, baseline_zip, prefix="sample-plugin" if wrapped else None)
@@ -71,6 +74,8 @@ class UpdateCandidateTests(unittest.TestCase):
         proposal["files"] = [changed]
         expected = {path.relative_to(baseline_tree).as_posix() for path in baseline_tree.rglob("*") if path.is_file()}
         expected.add("PLUGIN-BUILDER-CHANGES.json")
+        if legacy_manifest_only:
+            expected.add("plugin.json")
         if remove_unrelated:
             expected.remove("owner-notes.txt")
         proposal["expected_members"] = sorted(expected)
@@ -150,24 +155,9 @@ class UpdateCandidateTests(unittest.TestCase):
             self.assertTrue(all(name.startswith("sample-plugin/") for name in archive.namelist()))
 
     def test_update_adds_portable_manifest_to_legacy_baseline(self) -> None:
-        workspace = self._prepare()
-        baseline = workspace / "baseline"
-        (baseline / "plugin.json").unlink()
-        session_path = workspace / "session.json"
-        session = json.loads(session_path.read_text(encoding="utf-8"))
-        session["baseline"]["manifest_sha256"] = plugin_authoring.tree_sha256(baseline)
-        session_path.write_text(json.dumps(session), encoding="utf-8")
-        plan_path = workspace / "implementation-plan.json"
-        plan = json.loads(plan_path.read_text(encoding="utf-8"))
-        plan["expected_members"] = sorted(set(plan["expected_members"]) | {"plugin.json"})
-        plan_path.write_text(json.dumps(plan, ensure_ascii=True, indent=2, sort_keys=True) + "\n", encoding="ascii")
-        plan_hash = sha256(plan_path.read_bytes()).hexdigest()
-        session = json.loads(session_path.read_text(encoding="utf-8"))
-        session["plan"]["sha256"] = plan_hash
-        session["w1"]["plan_sha256"] = plan_hash
-        session_path.write_text(json.dumps(session), encoding="utf-8")
+        workspace = self._prepare(legacy_manifest_only=True)
 
-        completed = run_cli("build", "--session", str(session_path), "--json")
+        completed = run_cli("build", "--session", str(workspace / "session.json"), "--json")
 
         self.assertEqual(completed.returncode, 0, completed.stdout)
         self.assertTrue((workspace / "candidate/plugin.json").is_file())

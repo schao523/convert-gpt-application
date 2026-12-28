@@ -111,6 +111,19 @@ def adapter_registry() -> tuple[AdapterDefinition, ...]:
     return _REGISTRY
 
 
+def resolve_installed_adapter(adapter_id: str, target_runtime: str, installation_channel: str,
+                              *, adapter_version: str | None = None) -> tuple[AdapterDefinition | None, str | None]:
+    """Resolve a supported installed route; never select the first matching ID or newest version."""
+    matches = [item for item in _REGISTRY if item.adapter_id == adapter_id
+               and (adapter_version is None or item.adapter_version == adapter_version)
+               and target_runtime in item.runtime_targets
+               and installation_channel in item.installation_channels
+               and "INSTALLED_REALIZATION" in item.evidence_layers]
+    if len(matches) != 1:
+        return None, "adapter_ambiguous" if len(matches) > 1 else "adapter_unsupported"
+    return matches[0], None
+
+
 def adapter_registry_sha256() -> str:
     """Return the SHA-256 of canonical, data-only adapter records."""
 

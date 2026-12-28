@@ -10,6 +10,7 @@ from typing import Any
 
 from .bootstrap import plugin_authoring
 from .candidate_identity import expected_tool_bindings, runtime_approval_errors, runtime_identity_fields
+from .effective_inventory import check_effective_inventory, effective_tools
 from .implementation_plan import canonical_bytes, write_bytes_transactionally
 from .tool_verification import execute_direct, verify_application_tool
 
@@ -113,7 +114,7 @@ def _candidate_safety_and_bindings(candidate: Path, plan: dict[str, Any], manife
         if lowered.endswith((".pem", ".p12", ".pfx")):
             safety.append(f"credential_file:{path}")
     manifest_bindings = {item.get("tool_id"): item for item in manifest.get("tool_bindings", []) if isinstance(item, dict)}
-    for tool in plan.get("tools", []):
+    for tool in effective_tools(plan):
         if not isinstance(tool, dict):
             continue
         identifier = tool.get("id")
@@ -175,6 +176,7 @@ def verify_candidate(session_path: Path, *, allow_loopback: bool = False) -> Ver
         (manifest.get("plan_sha256"), "verify.manifest_plan_sha256_mismatch"),
     ]
     identity_errors = [code for expected, code in identities if expected != plan_hash]
+    identity_errors.extend(check_effective_inventory(plan, root, (session.get("baseline") or {}).get("manifest_sha256")))
     if (session.get("plan") or {}).get("tools_sha256") != tools_hash or (session.get("w1") or {}).get("tools_sha256") != tools_hash or manifest.get("tools_sha256") != tools_hash:
         identity_errors.append("verify.tools_sha256_mismatch")
     if isinstance(plan.get("capabilities"), list):
@@ -192,9 +194,9 @@ def verify_candidate(session_path: Path, *, allow_loopback: bool = False) -> Ver
             for key, value in expected_runtime.items():
                 if manifest.get(key) != value:
                     identity_errors.append(f"verify.{key}_mismatch")
-    if manifest.get("tool_contracts") != plan.get("tools"):
+    if manifest.get("tool_contracts") != effective_tools(plan):
         identity_errors.append("verify.tool_contracts_mismatch")
-    if manifest.get("tool_bindings") != expected_tool_bindings(plan.get("tools", [])):
+    if manifest.get("tool_bindings") != expected_tool_bindings(effective_tools(plan)):
         identity_errors.append("verify.tool_bindings_mismatch")
     preflight_evidence = plan.get("preflight_evidence")
     if not isinstance(preflight_evidence, dict):
@@ -218,13 +220,13 @@ def verify_candidate(session_path: Path, *, allow_loopback: bool = False) -> Ver
     checks = _structural_checks(candidate, plan, manifest)
     tool_results = [
         verify_application_tool(tool, candidate, allow_loopback=allow_loopback)
-        for tool in plan.get("tools", []) if isinstance(tool, dict)
+        for tool in effective_tools(plan) if isinstance(tool, dict)
     ]
     effective_tool_states, fallback_activations = _effective_tool_states(
-        [tool for tool in plan.get("tools", []) if isinstance(tool, dict)], tool_results,
+        [tool for tool in effective_tools(plan) if isinstance(tool, dict)], tool_results,
     )
     if isinstance(plan.get("capabilities"), list):
-        contracts = {tool["id"]: tool for tool in plan.get("tools", []) if isinstance(tool, dict)}
+        contracts = {tool["id"]: tool for tool in effective_tools(plan) if isinstance(tool, dict)}
         for result in tool_results:
             contract = contracts[result["tool_id"]]
             operation = result.get("operation_execution")
@@ -329,6 +331,9 @@ def verify_candidate(session_path: Path, *, allow_loopback: bool = False) -> Ver
             {"tool_id": result["tool_id"], **realization}
             for result in tool_results for realization in result["realizations"]
         ]
+    if "effective_inventory" in plan:
+        report["effective_inventory_sha256"] = plan["effective_inventory_sha256"]
+        report["effective_tool_count"] = len(effective_tools(plan))
     report_bytes = canonical_bytes(report)
     report_hash = sha256(report_bytes).hexdigest()
     write_bytes_transactionally(root / "verification-report.json", report_bytes)
