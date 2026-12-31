@@ -14,7 +14,7 @@
       "application_config": "applications/vibe-coding-designer/conversion.json",
       "distribution_contract": "applications/vibe-coding-designer/openclaw/distribution.json",
       "targets": {
-        "codex": {"mode": "verify_existing", "destination": "plugins/vibe-coding-designer", "version": "1.0.1"},
+        "codex": {"mode": "verify_existing", "destination": "plugins/vibe-coding-designer", "version": "1.1.0"},
         "openclaw": {"mode": "verify_existing", "destination": "openclaw/vibe-coding-designer"}
       }
     },

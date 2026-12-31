@@ -1,0 +1,200 @@
+{
+  "archive_sha256": "7e48634b37a6c8b0246e9a10c5701ff318d8a5be9d2240bd61bcb87407d54b17",
+  "baseline_marketplace_tree": "b476c39d4bbb71623f1a84d7eb508b2f3546eef0",
+  "baseline_version": "1.0.1",
+  "installed_runtime": "NOT VERIFIED",
+  "license": "MIT",
+  "marketplace": "obvious-one",
+  "members": [
+    {
+      "path": ".codex-plugin/plugin.json",
+      "sha256": "e8d6ae7440cab025f9fba4df10c255e9785b11074b9e9561df39976709b26c17",
+      "size": 1488
+    },
+    {
+      "path": "DISTRIBUTION.md",
+      "sha256": "a0ddb2a4eb4ebcfa910387a3e2a99afdc3f217f1e73e20a44b4546fefb8a533b",
+      "size": 474
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "683283ade5fa0067609e1591e23fc9dddfd40b294a7d6a2f8b5f04693d6072db",
+      "size": 1086
+    },
+    {
+      "path": "PRIVACY.md",
+      "sha256": "e06bb103900f28aa1b7c6d3eac0a1611bc340ce6fa365ad609f581327ac17074",
+      "size": 427
+    },
+    {
+      "path": "README.md",
+      "sha256": "2f1945b55a8c99fb965e6bd3a94f95c0a8551bd3e18084b846fd18c0976f1cbe",
+      "size": 1892
+    },
+    {
+      "path": "SECURITY.md",
+      "sha256": "7917098c7a602dfd071e69819f4fe000f2242c660d37399f4cbb1f735b7fbac0",
+      "size": 428
+    },
+    {
+      "path": "THIRD_PARTY_CONTENT.md",
+      "sha256": "b9fd672f916c23d6444be659b4f74b0628b246a3287ed065ff3286b48b015601",
+      "size": 327
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "sha256": "95201506015694c277456772b4af82233b96b39ec9f8032e6742f0b1bd98cc26",
+      "size": 257
+    },
+    {
+      "path": "docs/application-invariants.md",
+      "sha256": "8bfba9ebbc6a193445b0d9fd7064ace960c0e910fae1a38a7468e99788680c9a",
+      "size": 1252
+    },
+    {
+      "path": "docs/runtime-compatibility.md",
+      "sha256": "10bff1dac2548843243ce6fb2d0e33fc22ba1f579a1d99eaa2d8b50f63961d17",
+      "size": 1768
+    },
+    {
+      "path": "docs/source-decisions.md",
+      "sha256": "e4b903d76f38f3cc6dd75368717655dcf5b6d6260edcd69d4adc1583be2e8aa2",
+      "size": 1799
+    },
+    {
+      "path": "docs/source-inventory.json",
+      "sha256": "74ea64f3cda17d901dfb62d317f6b8d8a54de54ec5d75d1f2e2ed37e02bc91c6",
+      "size": 3017
+    },
+    {
+      "path": "scripts/build_marketplace_release.py",
+      "sha256": "28d52e2bd46d1c7e578d8085dac3407afaefb9c61391e1424143a5f55f4d93ba",
+      "size": 5639
+    },
+    {
+      "path": "scripts/distribution_audit.py",
+      "sha256": "1c125cec0fbc408fa2d0a91e4e3754f9846b1f55d1bb672cef1dbfed5623988b",
+      "size": 3434
+    },
+    {
+      "path": "scripts/vibe_designer.py",
+      "sha256": "2c942eb229317bb9f8858c90e17db3a91086a20462765721909496c741692e7d",
+      "size": 17612
+    },
+    {
+      "path": "skills/creating-implementation-prompts/SKILL.md",
+      "sha256": "0f1c70e38bc26f35e51c2869fdfd9abbda6c648081780976db90bc005a22a72b",
+      "size": 1373
+    },
+    {
+      "path": "skills/creating-implementation-prompts/agents/openai.yaml",
+      "sha256": "795554f31452a4b47c760de90c55b2d4e57eef5a29b910b5e20e3865deaef315",
+      "size": 148
+    },
+    {
+      "path": "skills/creating-implementation-prompts/references/prompt-contract.md",
+      "sha256": "b597ace2583c905830567be51c8b32d53d1d6d51a0e8510e852b4215214a30cd",
+      "size": 1290
+    },
+    {
+      "path": "skills/creating-repo-development-packages/SKILL.md",
+      "sha256": "91f79ceb248d0fe5b19c583c7ec140bbebd7b2cbdee5a583da4153e0f5850dc6",
+      "size": 1368
+    },
+    {
+      "path": "skills/creating-repo-development-packages/agents/openai.yaml",
+      "sha256": "80145206083aa454704d5f163e3d0095db1f4b131aa978b180c475231509073c",
+      "size": 146
+    },
+    {
+      "path": "skills/creating-repo-development-packages/references/repo-package-contract.md",
+      "sha256": "9c50d9129e0871d2500410dfb805cba6b461364bf9be35e8379c7bab142484b6",
+      "size": 1683
+    },
+    {
+      "path": "skills/creating-software-design-specifications/SKILL.md",
+      "sha256": "7c4ab421c33581f668cb6263abd76eeff20b383bd576c2827184a65d582cdd66",
+      "size": 2169
+    },
+    {
+      "path": "skills/creating-software-design-specifications/agents/openai.yaml",
+      "sha256": "daca942a4fca6e50c2e6dac14856f3db8671fd809dfce0ada60df8d1aa81a309",
+      "size": 141
+    },
+    {
+      "path": "skills/creating-software-design-specifications/references/software-design-contract.md",
+      "sha256": "96f6a906c6b495cc883ed3c4f9a141c4f04064c9ee26b64cdf8b7be92bc8ba86",
+      "size": 4064
+    },
+    {
+      "path": "skills/designing-data-services-and-workflows/SKILL.md",
+      "sha256": "54aa4d5497359c946c3a254b2cd20a6ecd150102c553b7864ce93106a8afaa78",
+      "size": 1722
+    },
+    {
+      "path": "skills/designing-data-services-and-workflows/agents/openai.yaml",
+      "sha256": "5d22f837f0edddc753be8756296a4e5e45652062e2eae0f1a07d02b198fb6e67",
+      "size": 149
+    },
+    {
+      "path": "skills/designing-data-services-and-workflows/references/data-and-service-contracts.md",
+      "sha256": "6b9fc088c766f88c48ff68b5aa5b4d5efb81bb68ba46f870d9b3c3bd1f1724a7",
+      "size": 966
+    },
+    {
+      "path": "skills/designing-data-services-and-workflows/references/workflow-execution-map.md",
+      "sha256": "30fc770ed37cb7347bf85490dd5fd1073b2b3d13cda8177f8f3012ba7ab274b4",
+      "size": 1996
+    },
+    {
+      "path": "skills/guiding-vibe-design-sessions/SKILL.md",
+      "sha256": "e659eeb5d603fdebf225c62d9b04e0051ee876c640e3ee19b0773ca3eba9bf39",
+      "size": 1988
+    },
+    {
+      "path": "skills/guiding-vibe-design-sessions/agents/openai.yaml",
+      "sha256": "69d0710893f09236841668e87113f75524ab7b4f7d8e2108b3fc9b031c764994",
+      "size": 142
+    },
+    {
+      "path": "skills/guiding-vibe-design-sessions/references/session-contract.md",
+      "sha256": "241ee8d4861ff9359751899c029ae388b02ef57ff3d58208f4c823e957ce0228",
+      "size": 1843
+    },
+    {
+      "path": "skills/planning-software-tests/SKILL.md",
+      "sha256": "7dc830df314f74500c57f8e6c705061b75f2e2362bcf0566cbb518f0c228620d",
+      "size": 1253
+    },
+    {
+      "path": "skills/planning-software-tests/agents/openai.yaml",
+      "sha256": "d71902dc4c6fc37dab764b126d8718ff168467f8442c19af0c72a96ef8de7bff",
+      "size": 126
+    },
+    {
+      "path": "skills/planning-software-tests/references/test-plan-contract.md",
+      "sha256": "13b58e792a1ef45028365b60f3636a148318b8b1fa4d052c8c187eab59384650",
+      "size": 901
+    },
+    {
+      "path": "skills/reviewing-software-design-specifications/SKILL.md",
+      "sha256": "ff11f7bb8507d7e040ef96690bea10bba6b8cf6662aeac7ffb2f45567c0fa357",
+      "size": 1335
+    },
+    {
+      "path": "skills/reviewing-software-design-specifications/agents/openai.yaml",
+      "sha256": "0a1a8923e2895f947bd7fb82f47762f262f941cae7224e26c9b6c9b460975949",
+      "size": 146
+    },
+    {
+      "path": "skills/reviewing-software-design-specifications/references/review-contract.md",
+      "sha256": "11286bb82f6eca7b3b9636fec225084b9d93fde2b8ea7fc8ad8e128f1e02f582",
+      "size": 1664
+    }
+  ],
+  "plugin_id": "vibe-coding-designer",
+  "schema": "workbench-desktop-package-inventory-v1",
+  "sidecar_sha256": "c347b8809795e4e0321df4af8626d5f2d413b21ab3b246f82f57d314589ee4f0",
+  "target": "CODEX",
+  "version": "1.1.0"
+}
