@@ -36,7 +36,7 @@ class MarketplaceReleaseTests(unittest.TestCase):
         self.assertEqual(modes["sermon-coach"], "verify_existing")
         versions = {entry.application.plugin_id: entry.target("codex").version for entry in catalog.applications}
         self.assertEqual(versions["cool-bible-tutor"], "2.4.9")
-        self.assertEqual(versions["vibe-coding-designer"], "1.0.1")
+        self.assertEqual(versions["vibe-coding-designer"], "1.1.0")
         self.assertEqual(versions["sermon-coach"], "1.0.4")
 
     def test_codex_release_is_deterministic_and_allowlisted(self) -> None:
