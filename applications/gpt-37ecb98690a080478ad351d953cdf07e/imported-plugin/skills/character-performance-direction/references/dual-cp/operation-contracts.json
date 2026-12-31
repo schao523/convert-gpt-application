@@ -1,0 +1,2686 @@
+{
+  "operations": [
+    {
+      "argv": [
+        "{python}",
+        "tools/dual_cp_checks.py",
+        "workflow-projection"
+      ],
+      "id": "dual-cp-workflow-projection",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "approvals": {
+            "additionalProperties": {
+              "additionalProperties": false,
+              "properties": {
+                "decision": {
+                  "enum": [
+                    "APPROVE",
+                    "HOLD",
+                    "DECLINE"
+                  ]
+                },
+                "receipt_id": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "revision": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "subject": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "subject",
+                "revision",
+                "receipt_id",
+                "decision"
+              ],
+              "type": "object"
+            },
+            "type": "object"
+          },
+          "current_gate_revisions": {
+            "additionalProperties": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "event": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "legacy_single_evidence_id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "mode": {
+            "enum": [
+              "SINGLE",
+              "DUAL"
+            ]
+          },
+          "previous_mode": {
+            "enum": [
+              "SINGLE",
+              "DUAL"
+            ]
+          },
+          "revalidation_id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "scope": {
+            "enum": [
+              "FULL",
+              "CHARACTER_ONLY",
+              "REVIEW_ONLY",
+              "COMPOSITION",
+              "LOCAL_DESIGN"
+            ]
+          },
+          "state": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "workflow": {
+            "enum": [
+              "WF-CP01",
+              "WF-CP03"
+            ]
+          }
+        },
+        "required": [
+          "workflow",
+          "state",
+          "event",
+          "scope"
+        ],
+        "type": "object"
+      },
+      "output_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "details": {
+            "additionalProperties": false,
+            "properties": {
+              "dependency": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "failure_type": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "legacy_read_only_projection": {
+                "type": "boolean"
+              },
+              "mode": {
+                "anyOf": [
+                  {
+                    "enum": [
+                      "SINGLE",
+                      "DUAL"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "next_state": {
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [],
+            "type": "object"
+          },
+          "issues": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minItems": 0,
+            "type": "array"
+          },
+          "operation": {
+            "const": "workflow-projection"
+          },
+          "status": {
+            "enum": [
+              "PASS",
+              "HOLD"
+            ]
+          }
+        },
+        "required": [
+          "operation",
+          "status",
+          "issues",
+          "details"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "argv": [
+        "{python}",
+        "tools/dual_cp_checks.py",
+        "speaker-turns"
+      ],
+      "id": "dual-cp-speaker-turns",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "approved_source_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "type": "string"
+          },
+          "locked_spoken_spans": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "end": {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "start": {
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "start",
+                "end"
+              ],
+              "type": "object"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "mode": {
+            "enum": [
+              "SINGLE",
+              "DUAL"
+            ]
+          },
+          "plan_duration_ms": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "roster": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "expression": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "id": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "role": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "tone": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "voice": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id"
+              ],
+              "type": "object"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "source_text": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "turns": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "direction": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "end_ms": {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "id": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "listener_cue": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "listener_id": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "source_end": {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "source_start": {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "speaker_id": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "start_ms": {
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "text": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "speaker_id",
+                "text",
+                "start_ms",
+                "end_ms",
+                "source_start",
+                "source_end",
+                "direction"
+              ],
+              "type": "object"
+            },
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "mode",
+          "source_text",
+          "approved_source_sha256",
+          "locked_spoken_spans",
+          "roster",
+          "turns",
+          "plan_duration_ms"
+        ],
+        "type": "object"
+      },
+      "output_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "details": {
+            "additionalProperties": false,
+            "properties": {
+              "dependency": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "failure_type": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "mode": {
+                "enum": [
+                  "SINGLE",
+                  "DUAL"
+                ]
+              },
+              "speaker_count": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "turn_ids": {
+                "items": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "minItems": 0,
+                "type": "array"
+              }
+            },
+            "required": [],
+            "type": "object"
+          },
+          "issues": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minItems": 0,
+            "type": "array"
+          },
+          "operation": {
+            "const": "speaker-turns"
+          },
+          "status": {
+            "enum": [
+              "PASS",
+              "HOLD"
+            ]
+          }
+        },
+        "required": [
+          "operation",
+          "status",
+          "issues",
+          "details"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "argv": [
+        "{python}",
+        "tools/dual_cp_checks.py",
+        "media-clock"
+      ],
+      "id": "dual-cp-media-clock",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "audio_stream": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "origin": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "pattern": "^-?[0-9]+/[1-9][0-9]*$",
+                "type": "string"
+              }
+            ]
+          },
+          "path": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "read_authorized": {
+            "type": "boolean"
+          },
+          "sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "type": "string"
+          },
+          "video_stream": {
+            "minimum": 0,
+            "type": "integer"
+          },
+          "workspace_root": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "workspace_root",
+          "path",
+          "sha256",
+          "origin",
+          "audio_stream",
+          "video_stream",
+          "read_authorized"
+        ],
+        "type": "object"
+      },
+      "output_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "details": {
+            "additionalProperties": false,
+            "properties": {
+              "audio": {
+                "type": "object"
+              },
+              "decoder": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "decoder_version": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "dependency": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "duration": {
+                "anyOf": [
+                  {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "pattern": "^-?[0-9]+/[1-9][0-9]*$",
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "evidence_scope": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "failure_type": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "presentation_origin": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "pattern": "^-?[0-9]+/[1-9][0-9]*$",
+                    "type": "string"
+                  }
+                ]
+              },
+              "sha256": {
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "video": {
+                "type": "object"
+              }
+            },
+            "required": [],
+            "type": "object"
+          },
+          "issues": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minItems": 0,
+            "type": "array"
+          },
+          "operation": {
+            "const": "media-clock"
+          },
+          "status": {
+            "enum": [
+              "PASS",
+              "HOLD"
+            ]
+          }
+        },
+        "required": [
+          "operation",
+          "status",
+          "issues",
+          "details"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "argv": [
+        "{python}",
+        "tools/dual_cp_checks.py",
+        "master-timeline"
+      ],
+      "id": "dual-cp-master-timeline",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "clock_revision": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "confirmation": {
+            "additionalProperties": false,
+            "properties": {
+              "decision": {
+                "enum": [
+                  "APPROVE",
+                  "HOLD",
+                  "DECLINE"
+                ]
+              },
+              "receipt_id": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "revision": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "subject": {
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "subject",
+              "revision",
+              "receipt_id",
+              "decision"
+            ],
+            "type": "object"
+          },
+          "duration": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "pattern": "^-?[0-9]+/[1-9][0-9]*$",
+                "type": "string"
+              }
+            ]
+          },
+          "master_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "type": "string"
+          },
+          "observation_basis": {
+            "enum": [
+              "OWNER_REVIEWED_AV",
+              "ASR",
+              "ENERGY",
+              "PLAN",
+              "UNALIGNED"
+            ]
+          },
+          "speaker_by_utterance": {
+            "additionalProperties": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "utterance_ids": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "utterances": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "end": {
+                  "anyOf": [
+                    {
+                      "anyOf": [
+                        {
+                          "type": "integer"
+                        },
+                        {
+                          "pattern": "^-?[0-9]+/[1-9][0-9]*$",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "evidence_id": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "id": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "speaker_id": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "start": {
+                  "anyOf": [
+                    {
+                      "anyOf": [
+                        {
+                          "type": "integer"
+                        },
+                        {
+                          "pattern": "^-?[0-9]+/[1-9][0-9]*$",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "speaker_id",
+                "start",
+                "end"
+              ],
+              "type": "object"
+            },
+            "minItems": 1,
+            "type": "array"
+          }
+        },
+        "required": [
+          "master_sha256",
+          "clock_revision",
+          "duration",
+          "utterance_ids",
+          "speaker_by_utterance",
+          "utterances",
+          "observation_basis"
+        ],
+        "type": "object"
+      },
+      "output_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "details": {
+            "additionalProperties": false,
+            "properties": {
+              "clock_revision": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "dependency": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "duration": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "pattern": "^-?[0-9]+/[1-9][0-9]*$",
+                    "type": "string"
+                  }
+                ]
+              },
+              "failure_type": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "master_sha256": {
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "CONFIRMED",
+                  "REVIEW_REQUIRED"
+                ]
+              },
+              "timeline_revision": {
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "utterances": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "end": {
+                      "anyOf": [
+                        {
+                          "anyOf": [
+                            {
+                              "type": "integer"
+                            },
+                            {
+                              "pattern": "^-?[0-9]+/[1-9][0-9]*$",
+                              "type": "string"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "evidence_id": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "id": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "speaker_id": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "start": {
+                      "anyOf": [
+                        {
+                          "anyOf": [
+                            {
+                              "type": "integer"
+                            },
+                            {
+                              "pattern": "^-?[0-9]+/[1-9][0-9]*$",
+                              "type": "string"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "speaker_id",
+                    "start",
+                    "end"
+                  ],
+                  "type": "object"
+                },
+                "minItems": 0,
+                "type": "array"
+              }
+            },
+            "required": [],
+            "type": "object"
+          },
+          "issues": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minItems": 0,
+            "type": "array"
+          },
+          "operation": {
+            "const": "master-timeline"
+          },
+          "status": {
+            "enum": [
+              "PASS",
+              "HOLD"
+            ]
+          }
+        },
+        "required": [
+          "operation",
+          "status",
+          "issues",
+          "details"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "argv": [
+        "{python}",
+        "tools/dual_cp_checks.py",
+        "source-readiness"
+      ],
+      "id": "dual-cp-source-readiness",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "canonical_source_available": {
+            "type": "boolean"
+          },
+          "clock": {
+            "additionalProperties": false,
+            "properties": {
+              "duration": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "pattern": "^-?[0-9]+/[1-9][0-9]*$",
+                    "type": "string"
+                  }
+                ]
+              },
+              "master_sha256": {
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "revision": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "CONFIRMED",
+                  "UNVERIFIED"
+                ]
+              }
+            },
+            "required": [
+              "master_sha256",
+              "revision",
+              "status",
+              "duration"
+            ],
+            "type": "object"
+          },
+          "composition_selected": {
+            "type": "boolean"
+          },
+          "master": {
+            "additionalProperties": false,
+            "properties": {
+              "mode": {
+                "enum": [
+                  "SINGLE",
+                  "DUAL"
+                ]
+              },
+              "revision": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "rights_evidence_id": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "rights_state": {
+                "enum": [
+                  "VERIFIED",
+                  "PENDING",
+                  "DENIED"
+                ]
+              },
+              "sha256": {
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "mode",
+              "sha256",
+              "revision",
+              "rights_state"
+            ],
+            "type": "object"
+          },
+          "origin": {
+            "enum": [
+              "NATIVE_ACCEPTED",
+              "BOUNDED_IMPORT"
+            ]
+          },
+          "origin_receipt": {
+            "additionalProperties": false,
+            "properties": {
+              "decision": {
+                "enum": [
+                  "APPROVE",
+                  "HOLD",
+                  "DECLINE"
+                ]
+              },
+              "receipt_id": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "revision": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "subject": {
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "subject",
+              "revision",
+              "receipt_id",
+              "decision"
+            ],
+            "type": "object"
+          },
+          "source_workflow_state": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "timeline": {
+            "additionalProperties": false,
+            "properties": {
+              "clock_revision": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "master_sha256": {
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "status": {
+                "enum": [
+                  "CONFIRMED",
+                  "REVIEW_REQUIRED"
+                ]
+              },
+              "timeline_revision": {
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              }
+            },
+            "required": [
+              "master_sha256",
+              "clock_revision",
+              "timeline_revision",
+              "status"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "origin",
+          "composition_selected",
+          "master",
+          "clock",
+          "timeline",
+          "origin_receipt"
+        ],
+        "type": "object"
+      },
+      "output_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "details": {
+            "additionalProperties": false,
+            "properties": {
+              "clock": {
+                "additionalProperties": false,
+                "properties": {
+                  "duration": {
+                    "anyOf": [
+                      {
+                        "type": "integer"
+                      },
+                      {
+                        "pattern": "^-?[0-9]+/[1-9][0-9]*$",
+                        "type": "string"
+                      }
+                    ]
+                  },
+                  "master_sha256": {
+                    "pattern": "^[a-f0-9]{64}$",
+                    "type": "string"
+                  },
+                  "revision": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "status": {
+                    "enum": [
+                      "CONFIRMED",
+                      "UNVERIFIED"
+                    ]
+                  }
+                },
+                "required": [
+                  "master_sha256",
+                  "revision",
+                  "status",
+                  "duration"
+                ],
+                "type": "object"
+              },
+              "dependency": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "edit_handoff_revision": {
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "failure_type": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "master": {
+                "additionalProperties": false,
+                "properties": {
+                  "mode": {
+                    "enum": [
+                      "SINGLE",
+                      "DUAL"
+                    ]
+                  },
+                  "revision": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "rights_evidence_id": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "rights_state": {
+                    "enum": [
+                      "VERIFIED",
+                      "PENDING",
+                      "DENIED"
+                    ]
+                  },
+                  "sha256": {
+                    "pattern": "^[a-f0-9]{64}$",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "mode",
+                  "sha256",
+                  "revision",
+                  "rights_state"
+                ],
+                "type": "object"
+              },
+              "origin": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "origin_receipt_id": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "source_fidelity_limited": {
+                "type": "boolean"
+              },
+              "timeline": {
+                "additionalProperties": false,
+                "properties": {
+                  "clock_revision": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "master_sha256": {
+                    "pattern": "^[a-f0-9]{64}$",
+                    "type": "string"
+                  },
+                  "status": {
+                    "enum": [
+                      "CONFIRMED",
+                      "REVIEW_REQUIRED"
+                    ]
+                  },
+                  "timeline_revision": {
+                    "pattern": "^[a-f0-9]{64}$",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "master_sha256",
+                  "clock_revision",
+                  "timeline_revision",
+                  "status"
+                ],
+                "type": "object"
+              }
+            },
+            "required": [],
+            "type": "object"
+          },
+          "issues": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minItems": 0,
+            "type": "array"
+          },
+          "operation": {
+            "const": "source-readiness"
+          },
+          "status": {
+            "enum": [
+              "PASS",
+              "HOLD"
+            ]
+          }
+        },
+        "required": [
+          "operation",
+          "status",
+          "issues",
+          "details"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "argv": [
+        "{python}",
+        "tools/dual_cp_checks.py",
+        "composition-plan"
+      ],
+      "id": "dual-cp-composition-plan",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "assets": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "exact_text": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "id": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "kind": {
+                  "enum": [
+                    "SCRIPTURE_SLIDE",
+                    "ILLUSTRATION",
+                    "PHOTO"
+                  ]
+                },
+                "page": {
+                  "minimum": 1,
+                  "type": "integer"
+                },
+                "rights_evidence_id": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "rights_state": {
+                  "enum": [
+                    "VERIFIED",
+                    "PENDING",
+                    "DENIED"
+                  ]
+                },
+                "scripture_reference": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "sha256": {
+                  "pattern": "^[a-f0-9]{64}$",
+                  "type": "string"
+                },
+                "text_evidence_id": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "translation": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "kind",
+                "sha256",
+                "rights_state"
+              ],
+              "type": "object"
+            },
+            "minItems": 0,
+            "type": "array"
+          },
+          "confirmed_anchor_ids": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minItems": 0,
+            "type": "array"
+          },
+          "duration": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "pattern": "^-?[0-9]+/[1-9][0-9]*$",
+                "type": "string"
+              }
+            ]
+          },
+          "edit_handoff_revision": {
+            "pattern": "^[a-f0-9]{64}$",
+            "type": "string"
+          },
+          "events": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "anchor_id": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "asset_id": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "end": {
+                  "anyOf": [
+                    {
+                      "anyOf": [
+                        {
+                          "type": "integer"
+                        },
+                        {
+                          "pattern": "^-?[0-9]+/[1-9][0-9]*$",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    {
+                      "const": "END_OF_MASTER"
+                    }
+                  ]
+                },
+                "fit": {
+                  "enum": [
+                    "CONTAIN"
+                  ]
+                },
+                "id": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "layout": {
+                  "enum": [
+                    "PERSON",
+                    "FULLSCREEN_ASSET",
+                    "PIP_ASSET_MAIN",
+                    "PIP_PERSON_MAIN"
+                  ]
+                },
+                "pip_box": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "height": {
+                      "anyOf": [
+                        {
+                          "type": "integer"
+                        },
+                        {
+                          "pattern": "^-?[0-9]+/[1-9][0-9]*$",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "width": {
+                      "anyOf": [
+                        {
+                          "type": "integer"
+                        },
+                        {
+                          "pattern": "^-?[0-9]+/[1-9][0-9]*$",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "x": {
+                      "anyOf": [
+                        {
+                          "type": "integer"
+                        },
+                        {
+                          "pattern": "^-?[0-9]+/[1-9][0-9]*$",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "y": {
+                      "anyOf": [
+                        {
+                          "type": "integer"
+                        },
+                        {
+                          "pattern": "^-?[0-9]+/[1-9][0-9]*$",
+                          "type": "string"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "x",
+                    "y",
+                    "width",
+                    "height"
+                  ],
+                  "type": "object"
+                },
+                "protected_regions": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "height": {
+                        "anyOf": [
+                          {
+                            "type": "integer"
+                          },
+                          {
+                            "pattern": "^-?[0-9]+/[1-9][0-9]*$",
+                            "type": "string"
+                          }
+                        ]
+                      },
+                      "width": {
+                        "anyOf": [
+                          {
+                            "type": "integer"
+                          },
+                          {
+                            "pattern": "^-?[0-9]+/[1-9][0-9]*$",
+                            "type": "string"
+                          }
+                        ]
+                      },
+                      "x": {
+                        "anyOf": [
+                          {
+                            "type": "integer"
+                          },
+                          {
+                            "pattern": "^-?[0-9]+/[1-9][0-9]*$",
+                            "type": "string"
+                          }
+                        ]
+                      },
+                      "y": {
+                        "anyOf": [
+                          {
+                            "type": "integer"
+                          },
+                          {
+                            "pattern": "^-?[0-9]+/[1-9][0-9]*$",
+                            "type": "string"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "x",
+                      "y",
+                      "width",
+                      "height"
+                    ],
+                    "type": "object"
+                  },
+                  "minItems": 0,
+                  "type": "array"
+                },
+                "reason": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "start": {
+                  "anyOf": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "pattern": "^-?[0-9]+/[1-9][0-9]*$",
+                      "type": "string"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "layout",
+                "start",
+                "end"
+              ],
+              "type": "object"
+            },
+            "minItems": 0,
+            "type": "array"
+          }
+        },
+        "required": [
+          "duration",
+          "edit_handoff_revision",
+          "confirmed_anchor_ids",
+          "assets",
+          "events"
+        ],
+        "type": "object"
+      },
+      "output_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "details": {
+            "additionalProperties": false,
+            "properties": {
+              "audio_mapping": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "dependency": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "end_of_master": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "pattern": "^-?[0-9]+/[1-9][0-9]*$",
+                    "type": "string"
+                  }
+                ]
+              },
+              "failure_type": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "schedule": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "anchor_id": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "asset_id": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "end": {
+                      "anyOf": [
+                        {
+                          "type": "integer"
+                        },
+                        {
+                          "pattern": "^-?[0-9]+/[1-9][0-9]*$",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "fit": {
+                      "enum": [
+                        "CONTAIN"
+                      ]
+                    },
+                    "id": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "layout": {
+                      "enum": [
+                        "PERSON",
+                        "FULLSCREEN_ASSET",
+                        "PIP_ASSET_MAIN",
+                        "PIP_PERSON_MAIN"
+                      ]
+                    },
+                    "pip_box": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "height": {
+                          "anyOf": [
+                            {
+                              "type": "integer"
+                            },
+                            {
+                              "pattern": "^-?[0-9]+/[1-9][0-9]*$",
+                              "type": "string"
+                            }
+                          ]
+                        },
+                        "width": {
+                          "anyOf": [
+                            {
+                              "type": "integer"
+                            },
+                            {
+                              "pattern": "^-?[0-9]+/[1-9][0-9]*$",
+                              "type": "string"
+                            }
+                          ]
+                        },
+                        "x": {
+                          "anyOf": [
+                            {
+                              "type": "integer"
+                            },
+                            {
+                              "pattern": "^-?[0-9]+/[1-9][0-9]*$",
+                              "type": "string"
+                            }
+                          ]
+                        },
+                        "y": {
+                          "anyOf": [
+                            {
+                              "type": "integer"
+                            },
+                            {
+                              "pattern": "^-?[0-9]+/[1-9][0-9]*$",
+                              "type": "string"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "x",
+                        "y",
+                        "width",
+                        "height"
+                      ],
+                      "type": "object"
+                    },
+                    "protected_regions": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "height": {
+                            "anyOf": [
+                              {
+                                "type": "integer"
+                              },
+                              {
+                                "pattern": "^-?[0-9]+/[1-9][0-9]*$",
+                                "type": "string"
+                              }
+                            ]
+                          },
+                          "width": {
+                            "anyOf": [
+                              {
+                                "type": "integer"
+                              },
+                              {
+                                "pattern": "^-?[0-9]+/[1-9][0-9]*$",
+                                "type": "string"
+                              }
+                            ]
+                          },
+                          "x": {
+                            "anyOf": [
+                              {
+                                "type": "integer"
+                              },
+                              {
+                                "pattern": "^-?[0-9]+/[1-9][0-9]*$",
+                                "type": "string"
+                              }
+                            ]
+                          },
+                          "y": {
+                            "anyOf": [
+                              {
+                                "type": "integer"
+                              },
+                              {
+                                "pattern": "^-?[0-9]+/[1-9][0-9]*$",
+                                "type": "string"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "x",
+                          "y",
+                          "width",
+                          "height"
+                        ],
+                        "type": "object"
+                      },
+                      "minItems": 0,
+                      "type": "array"
+                    },
+                    "reason": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "start": {
+                      "anyOf": [
+                        {
+                          "type": "integer"
+                        },
+                        {
+                          "pattern": "^-?[0-9]+/[1-9][0-9]*$",
+                          "type": "string"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "layout",
+                    "start",
+                    "end"
+                  ],
+                  "type": "object"
+                },
+                "minItems": 0,
+                "type": "array"
+              },
+              "schedule_revision": {
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              }
+            },
+            "required": [],
+            "type": "object"
+          },
+          "issues": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minItems": 0,
+            "type": "array"
+          },
+          "operation": {
+            "const": "composition-plan"
+          },
+          "status": {
+            "enum": [
+              "PASS",
+              "HOLD"
+            ]
+          }
+        },
+        "required": [
+          "operation",
+          "status",
+          "issues",
+          "details"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "argv": [
+        "{python}",
+        "tools/dual_cp_checks.py",
+        "target-handoff"
+      ],
+      "id": "dual-cp-target-handoff",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "end_of_master": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "pattern": "^-?[0-9]+/[1-9][0-9]*$",
+                "type": "string"
+              }
+            ]
+          },
+          "schedule": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "anchor_id": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "asset_id": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "end": {
+                  "anyOf": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "pattern": "^-?[0-9]+/[1-9][0-9]*$",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "fit": {
+                  "enum": [
+                    "CONTAIN"
+                  ]
+                },
+                "id": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "layout": {
+                  "enum": [
+                    "PERSON",
+                    "FULLSCREEN_ASSET",
+                    "PIP_ASSET_MAIN",
+                    "PIP_PERSON_MAIN"
+                  ]
+                },
+                "pip_box": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "height": {
+                      "anyOf": [
+                        {
+                          "type": "integer"
+                        },
+                        {
+                          "pattern": "^-?[0-9]+/[1-9][0-9]*$",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "width": {
+                      "anyOf": [
+                        {
+                          "type": "integer"
+                        },
+                        {
+                          "pattern": "^-?[0-9]+/[1-9][0-9]*$",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "x": {
+                      "anyOf": [
+                        {
+                          "type": "integer"
+                        },
+                        {
+                          "pattern": "^-?[0-9]+/[1-9][0-9]*$",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "y": {
+                      "anyOf": [
+                        {
+                          "type": "integer"
+                        },
+                        {
+                          "pattern": "^-?[0-9]+/[1-9][0-9]*$",
+                          "type": "string"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "x",
+                    "y",
+                    "width",
+                    "height"
+                  ],
+                  "type": "object"
+                },
+                "protected_regions": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "height": {
+                        "anyOf": [
+                          {
+                            "type": "integer"
+                          },
+                          {
+                            "pattern": "^-?[0-9]+/[1-9][0-9]*$",
+                            "type": "string"
+                          }
+                        ]
+                      },
+                      "width": {
+                        "anyOf": [
+                          {
+                            "type": "integer"
+                          },
+                          {
+                            "pattern": "^-?[0-9]+/[1-9][0-9]*$",
+                            "type": "string"
+                          }
+                        ]
+                      },
+                      "x": {
+                        "anyOf": [
+                          {
+                            "type": "integer"
+                          },
+                          {
+                            "pattern": "^-?[0-9]+/[1-9][0-9]*$",
+                            "type": "string"
+                          }
+                        ]
+                      },
+                      "y": {
+                        "anyOf": [
+                          {
+                            "type": "integer"
+                          },
+                          {
+                            "pattern": "^-?[0-9]+/[1-9][0-9]*$",
+                            "type": "string"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "x",
+                      "y",
+                      "width",
+                      "height"
+                    ],
+                    "type": "object"
+                  },
+                  "minItems": 0,
+                  "type": "array"
+                },
+                "reason": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "start": {
+                  "anyOf": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "pattern": "^-?[0-9]+/[1-9][0-9]*$",
+                      "type": "string"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "layout",
+                "start",
+                "end"
+              ],
+              "type": "object"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "schedule_revision": {
+            "pattern": "^[a-f0-9]{64}$",
+            "type": "string"
+          },
+          "target": {
+            "additionalProperties": false,
+            "properties": {
+              "capability_current": {
+                "type": "boolean"
+              },
+              "evidence_id": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "fps": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "pattern": "^-?[0-9]+/[1-9][0-9]*$",
+                    "type": "string"
+                  }
+                ]
+              },
+              "grid": {
+                "enum": [
+                  "CFR",
+                  "VFR"
+                ]
+              },
+              "layouts": {
+                "items": {
+                  "enum": [
+                    "PERSON",
+                    "FULLSCREEN_ASSET",
+                    "PIP_ASSET_MAIN",
+                    "PIP_PERSON_MAIN"
+                  ]
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              "presentation_points": {
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "pattern": "^-?[0-9]+/[1-9][0-9]*$",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "minItems": 0,
+                "type": "array"
+              }
+            },
+            "required": [
+              "capability_current",
+              "grid",
+              "layouts"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "schedule_revision",
+          "schedule",
+          "end_of_master"
+        ],
+        "type": "object"
+      },
+      "output_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "details": {
+            "additionalProperties": false,
+            "properties": {
+              "canonical_audio_mapping": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "dependency": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "derived_schedule": {
+                "items": {
+                  "type": "object"
+                },
+                "minItems": 0,
+                "type": "array"
+              },
+              "failure_type": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "l1_schedule": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "anchor_id": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "asset_id": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "end": {
+                      "anyOf": [
+                        {
+                          "type": "integer"
+                        },
+                        {
+                          "pattern": "^-?[0-9]+/[1-9][0-9]*$",
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "fit": {
+                      "enum": [
+                        "CONTAIN"
+                      ]
+                    },
+                    "id": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "layout": {
+                      "enum": [
+                        "PERSON",
+                        "FULLSCREEN_ASSET",
+                        "PIP_ASSET_MAIN",
+                        "PIP_PERSON_MAIN"
+                      ]
+                    },
+                    "pip_box": {
+                      "additionalProperties": false,
+                      "properties": {
+                        "height": {
+                          "anyOf": [
+                            {
+                              "type": "integer"
+                            },
+                            {
+                              "pattern": "^-?[0-9]+/[1-9][0-9]*$",
+                              "type": "string"
+                            }
+                          ]
+                        },
+                        "width": {
+                          "anyOf": [
+                            {
+                              "type": "integer"
+                            },
+                            {
+                              "pattern": "^-?[0-9]+/[1-9][0-9]*$",
+                              "type": "string"
+                            }
+                          ]
+                        },
+                        "x": {
+                          "anyOf": [
+                            {
+                              "type": "integer"
+                            },
+                            {
+                              "pattern": "^-?[0-9]+/[1-9][0-9]*$",
+                              "type": "string"
+                            }
+                          ]
+                        },
+                        "y": {
+                          "anyOf": [
+                            {
+                              "type": "integer"
+                            },
+                            {
+                              "pattern": "^-?[0-9]+/[1-9][0-9]*$",
+                              "type": "string"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [
+                        "x",
+                        "y",
+                        "width",
+                        "height"
+                      ],
+                      "type": "object"
+                    },
+                    "protected_regions": {
+                      "items": {
+                        "additionalProperties": false,
+                        "properties": {
+                          "height": {
+                            "anyOf": [
+                              {
+                                "type": "integer"
+                              },
+                              {
+                                "pattern": "^-?[0-9]+/[1-9][0-9]*$",
+                                "type": "string"
+                              }
+                            ]
+                          },
+                          "width": {
+                            "anyOf": [
+                              {
+                                "type": "integer"
+                              },
+                              {
+                                "pattern": "^-?[0-9]+/[1-9][0-9]*$",
+                                "type": "string"
+                              }
+                            ]
+                          },
+                          "x": {
+                            "anyOf": [
+                              {
+                                "type": "integer"
+                              },
+                              {
+                                "pattern": "^-?[0-9]+/[1-9][0-9]*$",
+                                "type": "string"
+                              }
+                            ]
+                          },
+                          "y": {
+                            "anyOf": [
+                              {
+                                "type": "integer"
+                              },
+                              {
+                                "pattern": "^-?[0-9]+/[1-9][0-9]*$",
+                                "type": "string"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "x",
+                          "y",
+                          "width",
+                          "height"
+                        ],
+                        "type": "object"
+                      },
+                      "minItems": 0,
+                      "type": "array"
+                    },
+                    "reason": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "start": {
+                      "anyOf": [
+                        {
+                          "type": "integer"
+                        },
+                        {
+                          "pattern": "^-?[0-9]+/[1-9][0-9]*$",
+                          "type": "string"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "layout",
+                    "start",
+                    "end"
+                  ],
+                  "type": "object"
+                },
+                "minItems": 0,
+                "type": "array"
+              },
+              "l1_schedule_revision": {
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "l2_status": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "target_evidence_id": {
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [],
+            "type": "object"
+          },
+          "issues": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minItems": 0,
+            "type": "array"
+          },
+          "operation": {
+            "const": "target-handoff"
+          },
+          "status": {
+            "enum": [
+              "PASS",
+              "HOLD"
+            ]
+          }
+        },
+        "required": [
+          "operation",
+          "status",
+          "issues",
+          "details"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "argv": [
+        "{python}",
+        "tools/dual_cp_checks.py",
+        "revision-and-scope"
+      ],
+      "id": "dual-cp-revision-and-scope",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "additionalProperties": false,
+            "properties": {
+              "depends_on": {
+                "items": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "minItems": 1,
+                "type": "array"
+              },
+              "effect_scope": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "effects": {
+                "additionalProperties": false,
+                "properties": {
+                  "EXTERNAL": {
+                    "type": "boolean"
+                  },
+                  "RETRY": {
+                    "type": "boolean"
+                  },
+                  "SPEND": {
+                    "type": "boolean"
+                  },
+                  "UPLOAD": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "UPLOAD",
+                  "SPEND",
+                  "RETRY",
+                  "EXTERNAL"
+                ],
+                "type": "object"
+              },
+              "job_id": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "job_state": {
+                "enum": [
+                  "NONE",
+                  "UNKNOWN",
+                  "PENDING",
+                  "RUNNING",
+                  "FAILED",
+                  "SUCCEEDED"
+                ]
+              },
+              "plan_revision": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "target": {
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "depends_on",
+              "job_state",
+              "effects",
+              "effect_scope",
+              "target",
+              "plan_revision"
+            ],
+            "type": "object"
+          },
+          "action_approvals": {
+            "additionalProperties": {
+              "additionalProperties": false,
+              "properties": {
+                "decision": {
+                  "enum": [
+                    "APPROVE",
+                    "HOLD",
+                    "DECLINE"
+                  ]
+                },
+                "receipt_id": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "revision": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "subject": {
+                  "minLength": 1,
+                  "type": "string"
+                }
+              },
+              "required": [
+                "subject",
+                "revision",
+                "receipt_id",
+                "decision"
+              ],
+              "type": "object"
+            },
+            "type": "object"
+          },
+          "current_revisions": {
+            "additionalProperties": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "records": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "dependencies": {
+                  "additionalProperties": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "type": "object"
+                },
+                "id": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "upstream_ids": {
+                  "items": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "minItems": 0,
+                  "type": "array"
+                }
+              },
+              "required": [
+                "id",
+                "dependencies"
+              ],
+              "type": "object"
+            },
+            "minItems": 0,
+            "type": "array"
+          }
+        },
+        "required": [
+          "current_revisions",
+          "records"
+        ],
+        "type": "object"
+      },
+      "output_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "details": {
+            "additionalProperties": false,
+            "properties": {
+              "action_revision": {
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "dependency": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "failure_type": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "scope_receipts_match": {
+                "type": "boolean"
+              },
+              "stale": {
+                "items": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "minItems": 0,
+                "type": "array"
+              },
+              "unaffected": {
+                "items": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "minItems": 0,
+                "type": "array"
+              }
+            },
+            "required": [],
+            "type": "object"
+          },
+          "issues": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minItems": 0,
+            "type": "array"
+          },
+          "operation": {
+            "const": "revision-and-scope"
+          },
+          "status": {
+            "enum": [
+              "PASS",
+              "HOLD"
+            ]
+          }
+        },
+        "required": [
+          "operation",
+          "status",
+          "issues",
+          "details"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "argv": [
+        "{python}",
+        "tools/dual_cp_checks.py",
+        "av-evidence"
+      ],
+      "id": "dual-cp-av-evidence",
+      "input_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "checkpoints": {
+            "items": {
+              "additionalProperties": false,
+              "properties": {
+                "layout": {
+                  "enum": [
+                    "PERSON",
+                    "FULLSCREEN_ASSET",
+                    "PIP_ASSET_MAIN",
+                    "PIP_PERSON_MAIN"
+                  ]
+                },
+                "time": {
+                  "anyOf": [
+                    {
+                      "type": "integer"
+                    },
+                    {
+                      "pattern": "^-?[0-9]+/[1-9][0-9]*$",
+                      "type": "string"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "time",
+                "layout"
+              ],
+              "type": "object"
+            },
+            "minItems": 1,
+            "type": "array"
+          },
+          "result": {
+            "additionalProperties": false,
+            "properties": {
+              "audio_stream": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "origin": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "pattern": "^-?[0-9]+/[1-9][0-9]*$",
+                    "type": "string"
+                  }
+                ]
+              },
+              "path": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "read_authorized": {
+                "type": "boolean"
+              },
+              "sha256": {
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "video_stream": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "workspace_root": {
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "workspace_root",
+              "path",
+              "sha256",
+              "origin",
+              "audio_stream",
+              "video_stream",
+              "read_authorized"
+            ],
+            "type": "object"
+          },
+          "source": {
+            "additionalProperties": false,
+            "properties": {
+              "audio_stream": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "origin": {
+                "anyOf": [
+                  {
+                    "type": "integer"
+                  },
+                  {
+                    "pattern": "^-?[0-9]+/[1-9][0-9]*$",
+                    "type": "string"
+                  }
+                ]
+              },
+              "path": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "read_authorized": {
+                "type": "boolean"
+              },
+              "sha256": {
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "video_stream": {
+                "minimum": 0,
+                "type": "integer"
+              },
+              "workspace_root": {
+                "minLength": 1,
+                "type": "string"
+              }
+            },
+            "required": [
+              "workspace_root",
+              "path",
+              "sha256",
+              "origin",
+              "audio_stream",
+              "video_stream",
+              "read_authorized"
+            ],
+            "type": "object"
+          }
+        },
+        "required": [
+          "source",
+          "result",
+          "checkpoints"
+        ],
+        "type": "object"
+      },
+      "output_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "details": {
+            "additionalProperties": false,
+            "properties": {
+              "dependency": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "failure_type": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "owner_audiovisual_review_required": {
+                "type": "boolean"
+              },
+              "result": {
+                "type": "object"
+              },
+              "samples": {
+                "items": {
+                  "type": "object"
+                },
+                "minItems": 0,
+                "type": "array"
+              },
+              "source": {
+                "type": "object"
+              }
+            },
+            "required": [],
+            "type": "object"
+          },
+          "issues": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "minItems": 0,
+            "type": "array"
+          },
+          "operation": {
+            "const": "av-evidence"
+          },
+          "status": {
+            "enum": [
+              "PASS",
+              "HOLD"
+            ]
+          }
+        },
+        "required": [
+          "operation",
+          "status",
+          "issues",
+          "details"
+        ],
+        "type": "object"
+      }
+    }
+  ],
+  "schema": "storyspirit-dual-cp-operation-contracts-v1"
+}

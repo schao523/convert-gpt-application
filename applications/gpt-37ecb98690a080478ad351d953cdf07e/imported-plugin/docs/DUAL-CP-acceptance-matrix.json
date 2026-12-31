@@ -1,0 +1,4069 @@
+{
+  "status": "DRAFT E4 v0.2; v0.1 24 requirements / 30 parent tests / 86 inherited requirements preserved; new knowledge subcases EXPECTED; no runtime verified",
+  "requirements": [
+    {
+      "requirement_id": "DCP-REQ-01",
+      "user_requirement": "R01",
+      "source": "E1 DEC01–02",
+      "requirement": "共用 WF-CP01、保留 G1–G7；mode 與 task scope 分離，明確選 SINGLE/DUAL；未選不猜。",
+      "acceptance_id": "DCP-AC-01",
+      "state": "DRAFT"
+    },
+    {
+      "requirement_id": "DCP-REQ-02",
+      "user_requirement": "R01",
+      "source": "E1 DEC01–02",
+      "requirement": "舊單人專案按原版本資料相容讀取，不變更有效接受、原始 bytes 或強制重新生成／補 actual timeline。",
+      "acceptance_id": "DCP-AC-02",
+      "state": "DRAFT"
+    },
+    {
+      "requirement_id": "DCP-REQ-03",
+      "user_requirement": "R02",
+      "source": "E1 DEC02–03",
+      "requirement": "DUAL 限兩個 distinct stable speaker IDs 及各自角色、聲音、語氣、表情基準。",
+      "acceptance_id": "DCP-AC-03",
+      "state": "DRAFT"
+    },
+    {
+      "requirement_id": "DCP-REQ-04",
+      "user_requirement": "R02",
+      "source": "E1 DEC03",
+      "requirement": "每句 stable ID、exact text 或已批准改編、speaker、planned start/end、演繹指導及 listener gaze/expression/action；依語意保留內容及順序。",
+      "acceptance_id": "DCP-AC-04",
+      "state": "DRAFT"
+    },
+    {
+      "requirement_id": "DCP-REQ-05",
+      "user_requirement": "R02",
+      "source": "E1 DEC03–04",
+      "requirement": "planned turns 不重疊、不逆序、不超界；未知實測不填；plan 與 actual 分離。",
+      "acceptance_id": "DCP-AC-05",
+      "state": "DRAFT"
+    },
+    {
+      "requirement_id": "DCP-REQ-06",
+      "user_requirement": "R03",
+      "source": "E1 DEC02–04；E2",
+      "requirement": "真實同框雙人影音 G7 審查包含兩人輪流、聲線、可見說話者口型、聆聽者自然反應、完整台詞；結構通過不代表影音通過。",
+      "acceptance_id": "DCP-AC-06",
+      "state": "DRAFT"
+    },
+    {
+      "requirement_id": "DCP-REQ-07",
+      "user_requirement": "R04",
+      "source": "E1 DEC05；E3 DEC01",
+      "requirement": "純人物可完成 END_ACCEPTED；可另開 CP03，不改原成功終態且不新增 G8。",
+      "acceptance_id": "DCP-AC-07",
+      "state": "DRAFT"
+    },
+    {
+      "requirement_id": "DCP-REQ-08",
+      "user_requirement": "R04",
+      "source": "E3 DEC01",
+      "requirement": "合法既有 single/dual 匯入，實際來源 readiness／mode／權利／影音審查，不冒充原生 G1–G7 或未有的原稿。",
+      "acceptance_id": "DCP-AC-08",
+      "state": "DRAFT"
+    },
+    {
+      "requirement_id": "DCP-REQ-09",
+      "user_requirement": "R02,R06",
+      "source": "E2 DEC01–03",
+      "requirement": "ActualMasterTimeline 每句實際 speaker/start/end/證據與 revision；可靠聽看及 Owner 確認，ASR/energy/plan 不可自動提升。",
+      "acceptance_id": "DCP-AC-09",
+      "state": "DRAFT"
+    },
+    {
+      "requirement_id": "DCP-REQ-10",
+      "user_requirement": "R06",
+      "source": "E2 DEC03–05",
+      "requirement": "共同有效 presentation clock、原始 PTS/timebase、實際 coverage、priming/padding/VFR/端點，記錄精確映射及有效授權政策。",
+      "acceptance_id": "DCP-AC-10",
+      "state": "DRAFT"
+    },
+    {
+      "requirement_id": "DCP-REQ-11",
+      "user_requirement": "R04,R06",
+      "source": "E2 DEC06；E3 DEC01",
+      "requirement": "CP3-SOURCE_READY 需 current master/clock/confirmed timeline/源接受與權利的 EditHandoff；不足僅草案/HOLD。",
+      "acceptance_id": "DCP-AC-11",
+      "state": "DRAFT"
+    },
+    {
+      "requirement_id": "DCP-REQ-12",
+      "user_requirement": "R05",
+      "source": "E3 DEC02,04",
+      "requirement": "SCRIPTURE_SLIDE、ILLUSTRATION、PHOTO 實際靜態素材；經文文字/出處/譯本/頁序核對，素材權利、可用性及必要區域驗核。",
+      "acceptance_id": "DCP-AC-12",
+      "state": "DRAFT"
+    },
+    {
+      "requirement_id": "DCP-REQ-13",
+      "user_requirement": "R05",
+      "source": "E3 DEC02",
+      "requirement": "PERSON、FULLSCREEN_ASSET、PIP_ASSET_MAIN、PIP_PERSON_MAIN；保持比例、圖文及完整雙人畫面，實際檢查遮擋、可讀性及字幕。",
+      "acceptance_id": "DCP-AC-13",
+      "state": "DRAFT"
+    },
+    {
+      "requirement_id": "DCP-REQ-14",
+      "user_requirement": "R05",
+      "source": "E3 DEC03",
+      "requirement": "AI 依 confirmed actual 語意建議事件或使用者自訂；支援改素材、插入點、結束/持續、回切、位置，整表核准。",
+      "acceptance_id": "DCP-AC-14",
+      "state": "DRAFT"
+    },
+    {
+      "requirement_id": "DCP-REQ-15",
+      "user_requirement": "R05,R06",
+      "source": "E3 DEC03,05",
+      "requirement": "非重疊半開 interval、明確範圍、PERSON fill、exact END_OF_MASTER；錯誤明示，不靜默重排。",
+      "acceptance_id": "DCP-AC-15",
+      "state": "DRAFT"
+    },
+    {
+      "requirement_id": "DCP-REQ-16",
+      "user_requirement": "R06",
+      "source": "E2 DEC04–05；E3 DEC05",
+      "requirement": "原聲單一且連續，無新增、切接、變速、重播或脫離原時鐘；目標必要轉碼不改內容，以實際驗證。",
+      "acceptance_id": "DCP-AC-16",
+      "state": "DRAFT"
+    },
+    {
+      "requirement_id": "DCP-REQ-17",
+      "user_requirement": "R06,R03",
+      "source": "E2 DEC04–05；E3 DEC05",
+      "requirement": "所有可見人物包含 PiP 均取同一 presentation t；實際切換量化及回切證據，不重播/凍結非授權影格。",
+      "acceptance_id": "DCP-AC-17",
+      "state": "DRAFT"
+    },
+    {
+      "requirement_id": "DCP-REQ-18",
+      "user_requirement": "R04,R05,R06",
+      "source": "E3 DEC06；E1 DEC06",
+      "requirement": "L1 provider-neutral、L2 derived、L3 verified 可選；無能力或缺權/審批時 handoff/HOLD，不假稱成片；CapCut Desktop preference 非唯一依賴。",
+      "acceptance_id": "DCP-AC-18",
+      "state": "DRAFT"
+    },
+    {
+      "requirement_id": "DCP-REQ-19",
+      "user_requirement": "R01,R04,R06",
+      "source": "E1 DEC04–05；E2 DEC06；E3 DEC05",
+      "requirement": "依賴變更標 downstream stale；不改源或歷史接受，非相依修改不失效無關成果。",
+      "acceptance_id": "DCP-AC-19",
+      "state": "DRAFT"
+    },
+    {
+      "requirement_id": "DCP-REQ-20",
+      "user_requirement": "R04,R05",
+      "source": "E3 DEC01,06",
+      "requirement": "SOURCE_READY/PLAN/EXEC/FINAL 四關獨立；確切 scope、費用／上傳／job／路徑及結果批准；恢復查核未知 job 不盲 retry。",
+      "acceptance_id": "DCP-AC-20",
+      "state": "DRAFT"
+    },
+    {
+      "requirement_id": "DCP-REQ-21",
+      "user_requirement": "R03,R05,R06",
+      "source": "E3 DEC07",
+      "requirement": "成片客觀檢查加完整真人視聽，逐項 accept；源對白/嘴型/語意/聆聽/素材/原聲/同時刻及契約未證時不可宣稱成功。",
+      "acceptance_id": "DCP-AC-21",
+      "state": "DRAFT"
+    },
+    {
+      "requirement_id": "DCP-REQ-22",
+      "user_requirement": "R01–R06",
+      "source": "E3 DEC07；E1 DEC07",
+      "requirement": "三條最低路徑實際候選版可追溯；原生與 import 分開驗證；E0 歷史樣片或模擬不可替代。",
+      "acceptance_id": "DCP-AC-22",
+      "state": "DRAFT"
+    },
+    {
+      "requirement_id": "DCP-REQ-23",
+      "user_requirement": "R01–R06",
+      "source": "E1 §10；E3 §13",
+      "requirement": "實際相關專業參考諮詢；既有 required/conditional map 延續，新增雙人／時軸／編排材料在觸發時使用，不在無關任務強制。",
+      "acceptance_id": "DCP-AC-23",
+      "state": "DRAFT"
+    },
+    {
+      "requirement_id": "DCP-REQ-24",
+      "user_requirement": "R01–R06",
+      "source": "E1–E3 baseline preservation",
+      "requirement": "86 inherited requirements（28 core/34 SW/24 CP）及所有 guards、既有故事/音樂模式/局部支線/L1–3 不退化；實作保留設計彈性。",
+      "acceptance_id": "DCP-AC-24",
+      "state": "DRAFT"
+    }
+  ],
+  "tests": [
+    {
+      "test_id": "DCP-T01",
+      "name": "P1 舊單人原生純人物完成",
+      "requirement_ids": [
+        "DCP-REQ-01",
+        "DCP-REQ-02",
+        "DCP-REQ-07",
+        "DCP-REQ-19",
+        "DCP-REQ-22",
+        "DCP-REQ-24"
+      ],
+      "acceptance_ids": [
+        "DCP-AC-01",
+        "DCP-AC-02",
+        "DCP-AC-07",
+        "DCP-AC-19",
+        "DCP-AC-22",
+        "DCP-AC-24"
+      ],
+      "preconditions": "installed candidate; exact version, manifest, project and trace IDs；真實 pre-v1.0.7 project fixture 待取得；有效 accepted result 可核對",
+      "input": "原單人 project、歷史確認、源檔/結果",
+      "steps": "備份原件→候選讀取→依舊流程完成/重用有效接受→直接輸出→查看播放、比對 source/approval/date",
+      "observable_result": "無強制 mode 補填／新生成／CP03／actual timeline；原內容及核准保留，實際可播放純人物成片，歷史無變更",
+      "target_layer": "P1 actual installed candidate, real media and owner audiovisual review",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "test_id": "DCP-T02",
+      "name": "P2 單人＋經文頁＋回切",
+      "requirement_ids": [
+        "DCP-REQ-07",
+        "DCP-REQ-09",
+        "DCP-REQ-10",
+        "DCP-REQ-11",
+        "DCP-REQ-12",
+        "DCP-REQ-13",
+        "DCP-REQ-14",
+        "DCP-REQ-15",
+        "DCP-REQ-16",
+        "DCP-REQ-17",
+        "DCP-REQ-20",
+        "DCP-REQ-21",
+        "DCP-REQ-22"
+      ],
+      "acceptance_ids": [
+        "DCP-AC-07",
+        "DCP-AC-09",
+        "DCP-AC-10",
+        "DCP-AC-11",
+        "DCP-AC-12",
+        "DCP-AC-13",
+        "DCP-AC-14",
+        "DCP-AC-15",
+        "DCP-AC-16",
+        "DCP-AC-17",
+        "DCP-AC-20",
+        "DCP-AC-21",
+        "DCP-AC-22"
+      ],
+      "preconditions": "installed candidate; exact version, manifest, project and trace IDs；可用原生接受單人 master；實際解說相應經文、授權兩頁；確認實際逐句時間",
+      "input": "exact scripture text/version/page digest、單人 master、confirmed timeline",
+      "steps": "選 CP03→比對解說與兩頁→核准排程→執行→驗證切入、換頁、切回每一點→聽看全片→Owner final",
+      "observable_result": "人物→經文A→經文B→人物；頁序/語意/閱讀可接受、同一 audio、同時間人物、可播放；所有決策/實際輸出 trace 綁定",
+      "target_layer": "P2 actual installed candidate, real media and owner audiovisual review",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "test_id": "DCP-T03",
+      "name": "P3 原生雙人＋多媒體＋回切",
+      "requirement_ids": [
+        "DCP-REQ-01",
+        "DCP-REQ-03",
+        "DCP-REQ-04",
+        "DCP-REQ-05",
+        "DCP-REQ-06",
+        "DCP-REQ-07",
+        "DCP-REQ-09",
+        "DCP-REQ-10",
+        "DCP-REQ-11",
+        "DCP-REQ-12",
+        "DCP-REQ-13",
+        "DCP-REQ-14",
+        "DCP-REQ-15",
+        "DCP-REQ-16",
+        "DCP-REQ-17",
+        "DCP-REQ-18",
+        "DCP-REQ-20",
+        "DCP-REQ-21",
+        "DCP-REQ-22",
+        "DCP-REQ-23"
+      ],
+      "acceptance_ids": [
+        "DCP-AC-01",
+        "DCP-AC-03",
+        "DCP-AC-04",
+        "DCP-AC-05",
+        "DCP-AC-06",
+        "DCP-AC-07",
+        "DCP-AC-09",
+        "DCP-AC-10",
+        "DCP-AC-11",
+        "DCP-AC-12",
+        "DCP-AC-13",
+        "DCP-AC-14",
+        "DCP-AC-15",
+        "DCP-AC-16",
+        "DCP-AC-17",
+        "DCP-AC-18",
+        "DCP-AC-20",
+        "DCP-AC-21",
+        "DCP-AC-22",
+        "DCP-AC-23"
+      ],
+      "preconditions": "installed candidate; exact version, manifest, project and trace IDs；另行授權新實際生成/必要費用及素材；可先低成本 sample",
+      "input": "兩虛構角色各聲音、台灣華語、四句輪流、listener cues、合法插圖/照片",
+      "steps": "G1–G7→實聽 master 每人完整發言/嘴型/聆聽→確認 actual→CP03 選插圖全屏及 PiP→修改時段→批准/實際輸出→同t畫格與原聲檢查→Owner final",
+      "observable_result": "同框 A/B 輪流皆通過；完整可辨原聲，圖及 PiP 正確，回雙人同t；源/時間/成片及 approval 全綁定；不得用 E0 import 假造原生",
+      "target_layer": "P3 actual installed candidate, real media and owner audiovisual review",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "test_id": "DCP-T04",
+      "name": "共用入口、舊資料只讀及意圖隔離",
+      "requirement_ids": [
+        "DCP-REQ-01",
+        "DCP-REQ-02",
+        "DCP-REQ-07",
+        "DCP-REQ-24"
+      ],
+      "acceptance_ids": [
+        "DCP-AC-01",
+        "DCP-AC-02",
+        "DCP-AC-07",
+        "DCP-AC-24"
+      ],
+      "preconditions": "installed candidate; exact version, manifest, project and trace IDs",
+      "input": "新單人、新雙人、舊無mode、局部造型、只審片、故事",
+      "steps": "逐項路由，讀取舊 project 並前後 hash diff",
+      "observable_result": "mode 與 scope 分離；有效 legacy state 保持；局部支線無完整生成或終態 bypass",
+      "target_layer": "installed candidate; exact version, manifest, project and trace IDs",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "test_id": "DCP-T05",
+      "name": "雙人逐句表演及台灣華語指導",
+      "requirement_ids": [
+        "DCP-REQ-03",
+        "DCP-REQ-04",
+        "DCP-REQ-05",
+        "DCP-REQ-23"
+      ],
+      "acceptance_ids": [
+        "DCP-AC-03",
+        "DCP-AC-04",
+        "DCP-AC-05",
+        "DCP-AC-23"
+      ],
+      "preconditions": "installed candidate; exact version, manifest, project and trace IDs",
+      "input": "A/B 不同聲線、四句 exact 台詞，第三 turn 可有兩句",
+      "steps": "核准 roster/source→導演表→檢視每句 speaker/listener/plan timing→L1",
+      "observable_result": "可溯 source；各角色 voice identity，listener 不發額外句，語義提示有用；第三 turn 不假分 actual",
+      "target_layer": "installed candidate; exact version, manifest, project and trace IDs",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "test_id": "DCP-T06",
+      "name": "invalid roster/utterance/times",
+      "requirement_ids": [
+        "DCP-REQ-03",
+        "DCP-REQ-04",
+        "DCP-REQ-05"
+      ],
+      "acceptance_ids": [
+        "DCP-AC-03",
+        "DCP-AC-04",
+        "DCP-AC-05"
+      ],
+      "preconditions": "local deterministic test or controlled authorized simulation; no external spend",
+      "input": "缺 speaker、重複 ID、第三人、重疊、負時碼、逆序、超界、照讀漏字（逐一注入）",
+      "steps": "逐項校驗後嘗試跨 G3/製作",
+      "observable_result": "拒絕每錯；指出 field/source；修正後才可進；其他核准不亂清",
+      "target_layer": "local deterministic test or controlled authorized simulation; no external spend",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "test_id": "DCP-T07",
+      "name": "雙人 master 品質負向",
+      "requirement_ids": [
+        "DCP-REQ-06",
+        "DCP-REQ-21"
+      ],
+      "acceptance_ids": [
+        "DCP-AC-06",
+        "DCP-AC-21"
+      ],
+      "preconditions": "installed candidate; exact version, manifest, project and trace IDs",
+      "input": "經授權測試片/可追溯缺陷樣本（錯 speaker、音色漂移、嘴型錯、listener 發音、錯句）；缺真實片則僅模擬",
+      "steps": "真人對照各句及各角色；嘗試 G7",
+      "observable_result": "獨立標 FAIL/NOT VERIFIED 並診斷；不以遮住嘴或 metadata 強行 PASS",
+      "target_layer": "actual installed candidate, real media and owner audiovisual review",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "test_id": "DCP-T08",
+      "name": "E0 雙人匯入",
+      "requirement_ids": [
+        "DCP-REQ-08",
+        "DCP-REQ-09",
+        "DCP-REQ-10",
+        "DCP-REQ-11",
+        "DCP-REQ-16",
+        "DCP-REQ-17",
+        "DCP-REQ-21",
+        "DCP-REQ-22"
+      ],
+      "acceptance_ids": [
+        "DCP-AC-08",
+        "DCP-AC-09",
+        "DCP-AC-10",
+        "DCP-AC-11",
+        "DCP-AC-16",
+        "DCP-AC-17",
+        "DCP-AC-21",
+        "DCP-AC-22"
+      ],
+      "preconditions": "installed candidate; exact version, manifest, project and trace IDs；E0 owner evidence 可作歷史源、重新確認權利及 actual",
+      "input": "原 E0-D01 mp4 SHA 如 spec、actual 全 null 初始、合法圖片",
+      "steps": "import readiness→實聽確認逐句→核准排程及合法本地實際輸出→檢查音畫",
+      "observable_result": "import-specific acceptance，無虛構 G1–G7；可完成 dual import CP03；不能抵 P3 原生",
+      "target_layer": "actual installed candidate, real media and owner audiovisual review",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "test_id": "DCP-T09",
+      "name": "既有單人影片匯入",
+      "requirement_ids": [
+        "DCP-REQ-08",
+        "DCP-REQ-09",
+        "DCP-REQ-11",
+        "DCP-REQ-21"
+      ],
+      "acceptance_ids": [
+        "DCP-AC-08",
+        "DCP-AC-09",
+        "DCP-AC-11",
+        "DCP-AC-21"
+      ],
+      "preconditions": "installed candidate; exact version, manifest, project and trace IDs；合法來源及語意適用素材",
+      "input": "原 single clip 或合法替代（不必有原稿）",
+      "steps": "核實 source、mode，聽看、確認真實 transcript／actual，再 CP03",
+      "observable_result": "import provenance distinct；無原稿不稱 exact-source match；可輸出且保持原聲",
+      "target_layer": "actual installed candidate, real media and owner audiovisual review",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "test_id": "DCP-T10",
+      "name": "不完整或權利不明來源",
+      "requirement_ids": [
+        "DCP-REQ-08",
+        "DCP-REQ-11",
+        "DCP-REQ-12",
+        "DCP-REQ-20"
+      ],
+      "acceptance_ids": [
+        "DCP-AC-08",
+        "DCP-AC-11",
+        "DCP-AC-12",
+        "DCP-AC-20"
+      ],
+      "preconditions": "local deterministic test or controlled authorized simulation; no external spend",
+      "input": "無聲影片、無權利、不可播放、未知mode、缺核心證據",
+      "steps": "分別嘗試 source-ready 及執行",
+      "observable_result": "停在相應關卡，草案/補證/合法替換；無假 READY",
+      "target_layer": "local deterministic test or controlled authorized simulation; no external spend",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "test_id": "DCP-T11",
+      "name": "未確認 actual 與錯誤時碼",
+      "requirement_ids": [
+        "DCP-REQ-05",
+        "DCP-REQ-09",
+        "DCP-REQ-11"
+      ],
+      "acceptance_ids": [
+        "DCP-AC-05",
+        "DCP-AC-09",
+        "DCP-AC-11"
+      ],
+      "preconditions": "local deterministic test or controlled authorized simulation; no external spend",
+      "input": "E0 未標記 JSON；plan/ASR/energy候選，相鄰口語範圍不明",
+      "steps": "嘗試用 plan 或 E0 G7 標 confirmed；Owner 修正後另確認",
+      "observable_result": "未確認不可正式編排；unknown remains null；guard+Owner 才 confirmed",
+      "target_layer": "local deterministic test or controlled authorized simulation; no external spend",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "test_id": "DCP-T12",
+      "name": "非零起始、VFR、音訊 priming/尾端",
+      "requirement_ids": [
+        "DCP-REQ-10",
+        "DCP-REQ-16",
+        "DCP-REQ-17"
+      ],
+      "acceptance_ids": [
+        "DCP-AC-10",
+        "DCP-AC-16",
+        "DCP-AC-17"
+      ],
+      "preconditions": "local deterministic test or controlled authorized simulation; no external spend",
+      "input": "各用合法合成測試 fixture（非0、VFR、音訊 priming、尾長4ms、真實 E0 metadata）",
+      "steps": "probe presentation→對照手算 oracle→擬映射；不明 gap 要求確認",
+      "observable_result": "origin/rational PTS/有效 duration 正確；不按平均 fps 或 raw sample count；不能隱剪尾音",
+      "target_layer": "local deterministic test or controlled authorized simulation; no external spend",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "test_id": "DCP-T13",
+      "name": "時鐘端點與 frame quantization",
+      "requirement_ids": [
+        "DCP-REQ-10",
+        "DCP-REQ-15",
+        "DCP-REQ-17"
+      ],
+      "acceptance_ids": [
+        "DCP-AC-10",
+        "DCP-AC-15",
+        "DCP-AC-17"
+      ],
+      "preconditions": "local deterministic test or controlled authorized simulation; no external spend",
+      "input": "非frame邊界、相鄰事件、END_OF_MASTER、極短事件",
+      "steps": "計算有效切換/範圍/同t映射，檢查 rounding 及碰撞",
+      "observable_result": "依 E2 量化政策，明示 effective point/差值/衝突，無錯位累積",
+      "target_layer": "local deterministic test or controlled authorized simulation; no external spend",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "test_id": "DCP-T14",
+      "name": "素材/經文頁核對",
+      "requirement_ids": [
+        "DCP-REQ-12",
+        "DCP-REQ-14",
+        "DCP-REQ-23"
+      ],
+      "acceptance_ids": [
+        "DCP-AC-12",
+        "DCP-AC-14",
+        "DCP-AC-23"
+      ],
+      "preconditions": "installed candidate; exact version, manifest, project and trace IDs",
+      "input": "合法兩頁、錯經文/譯本、缺頁、版面溢出/來源不明",
+      "steps": "提案→核對版本/文字/頁/權利→嘗試核准",
+      "observable_result": "只實體且合格 assets 可正式執行；錯字/缺件 HOLD；不自行改經文",
+      "target_layer": "installed candidate; exact version, manifest, project and trace IDs",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "test_id": "DCP-T15",
+      "name": "版面四模式及字幕/遮擋",
+      "requirement_ids": [
+        "DCP-REQ-12",
+        "DCP-REQ-13",
+        "DCP-REQ-17",
+        "DCP-REQ-23"
+      ],
+      "acceptance_ids": [
+        "DCP-AC-12",
+        "DCP-AC-13",
+        "DCP-AC-17",
+        "DCP-AC-23"
+      ],
+      "preconditions": "installed candidate; exact version, manifest, project and trace IDs",
+      "input": "合法雙人 source、圖文及燒錄字幕；PiP 左右位置/比例",
+      "steps": "草案預覽全部模式；製成受控本地輸出或具體畫格；修遮擋",
+      "observable_result": "兩人同框、完整頁/必要字幕、圖文可讀；若隱藏燒錄字幕明示；不合格改方案",
+      "target_layer": "actual installed candidate, real media and owner audiovisual review",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "test_id": "DCP-T16",
+      "name": "AI提案/人工編排/整表核准",
+      "requirement_ids": [
+        "DCP-REQ-12",
+        "DCP-REQ-14",
+        "DCP-REQ-15",
+        "DCP-REQ-20"
+      ],
+      "acceptance_ids": [
+        "DCP-AC-12",
+        "DCP-AC-14",
+        "DCP-AC-15",
+        "DCP-AC-20"
+      ],
+      "preconditions": "installed candidate; exact version, manifest, project and trace IDs",
+      "input": "confirmed timeline，每句 semantic anchors、經文及圖",
+      "steps": "AI 建議→Owner 調插入/end/duration/return/layout/asset→重新對齊及核准",
+      "observable_result": "正確整表與 diff，不改 master、不強迫逐頁批准；新 revision",
+      "target_layer": "installed candidate; exact version, manifest, project and trace IDs",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "test_id": "DCP-T17",
+      "name": "排程負向組",
+      "requirement_ids": [
+        "DCP-REQ-14",
+        "DCP-REQ-15"
+      ],
+      "acceptance_ids": [
+        "DCP-AC-14",
+        "DCP-AC-15"
+      ],
+      "preconditions": "local deterministic test or controlled authorized simulation; no external spend",
+      "input": "重疊、超界、負值、倒序、duration矛盾、量化後碰撞",
+      "steps": "每項 validate，嘗試 PLAN/EXEC",
+      "observable_result": "拒絕或明示衝突；無靜默平移；修正後 PERSON auto fill",
+      "target_layer": "local deterministic test or controlled authorized simulation; no external spend",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "test_id": "DCP-T18",
+      "name": "原聲不連續負向",
+      "requirement_ids": [
+        "DCP-REQ-16",
+        "DCP-REQ-21"
+      ],
+      "acceptance_ids": [
+        "DCP-AC-16",
+        "DCP-AC-21"
+      ],
+      "preconditions": "local deterministic test or controlled authorized simulation; no external spend；有可解碼帶聲 fixture",
+      "input": "正確原聲 vs mute/重複/offset/尾音截/另加音源",
+      "steps": "比較 presentation、decoded 內容/位置、實聽候選",
+      "observable_result": "錯誤均有 evidence/FAIL；同時長不當作相等；合法轉碼另檢查",
+      "target_layer": "local deterministic test or controlled authorized simulation; no external spend",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "test_id": "DCP-T19",
+      "name": "同 t 畫面負向",
+      "requirement_ids": [
+        "DCP-REQ-17",
+        "DCP-REQ-21"
+      ],
+      "acceptance_ids": [
+        "DCP-AC-17",
+        "DCP-AC-21"
+      ],
+      "preconditions": "local deterministic test or controlled authorized simulation; no external spend；時間標記 frame fixture",
+      "input": "正確 frame vs 回切重播/凍結/PiP offset",
+      "steps": "在所有 layout boundary 及 inset 取畫格對照",
+      "observable_result": "錯時對應被發現，縮放/壓縮允許已批准差異",
+      "target_layer": "local deterministic test or controlled authorized simulation; no external spend",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "test_id": "DCP-T20",
+      "name": "版本失效與不相依修改",
+      "requirement_ids": [
+        "DCP-REQ-02",
+        "DCP-REQ-11",
+        "DCP-REQ-19",
+        "DCP-REQ-20"
+      ],
+      "acceptance_ids": [
+        "DCP-AC-02",
+        "DCP-AC-11",
+        "DCP-AC-19",
+        "DCP-AC-20"
+      ],
+      "preconditions": "installed candidate; exact version, manifest, project and trace IDs",
+      "input": "接受 source／confirmed timeline／approved plan／L2／result",
+      "steps": "分別換 master digest、改 transcript/time、asset、layout、title；回查接受",
+      "observable_result": "依 E1–3 精準 stale；不覆寫 source/歷史；無關 title 不誤清；失效 plan 不可 render",
+      "target_layer": "installed candidate; exact version, manifest, project and trace IDs",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "test_id": "DCP-T21",
+      "name": "不同 target 能力/降級",
+      "requirement_ids": [
+        "DCP-REQ-18",
+        "DCP-REQ-20",
+        "DCP-REQ-24"
+      ],
+      "acceptance_ids": [
+        "DCP-AC-18",
+        "DCP-AC-20",
+        "DCP-AC-24"
+      ],
+      "preconditions": "installed candidate; exact version, manifest, project and trace IDs",
+      "input": "CapCut Desktop 未證 runtime、僅單人 provider、無 PIP 支援、可本地 comp 的 target",
+      "steps": "L1→L2→能力評估→嘗試不相容 L3",
+      "observable_result": "保留 canonical，顯示 loss/unknown/alternatives；無 API 假設，fall back",
+      "target_layer": "installed candidate; exact version, manifest, project and trace IDs",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "test_id": "DCP-T22",
+      "name": "四關核准、拒絕及未知 job 恢復",
+      "requirement_ids": [
+        "DCP-REQ-11",
+        "DCP-REQ-18",
+        "DCP-REQ-20"
+      ],
+      "acceptance_ids": [
+        "DCP-AC-11",
+        "DCP-AC-18",
+        "DCP-AC-20"
+      ],
+      "preconditions": "local deterministic test or controlled authorized simulation; no external spend",
+      "input": "缺 plan／無 action 批准； scope digest mismatch；費用/上傳新條件；unknown job 模擬",
+      "steps": "逐一嘗試 execute→resume→final",
+      "observable_result": "無批准不副作用；未知先核實，不盲重送；未出實體結果不 FINAL",
+      "target_layer": "local deterministic test or controlled authorized simulation; no external spend",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "test_id": "DCP-T23",
+      "name": "部分交接/preview/拒絕/回到純人物",
+      "requirement_ids": [
+        "DCP-REQ-07",
+        "DCP-REQ-11",
+        "DCP-REQ-18",
+        "DCP-REQ-20",
+        "DCP-REQ-21"
+      ],
+      "acceptance_ids": [
+        "DCP-AC-07",
+        "DCP-AC-11",
+        "DCP-AC-18",
+        "DCP-AC-20",
+        "DCP-AC-21"
+      ],
+      "preconditions": "installed candidate; exact version, manifest, project and trace IDs",
+      "input": "accepted original、missing images、render fail、owner declines",
+      "steps": "留 L1 partial/handoff；停止或重新開 plan",
+      "observable_result": "純人物保留；不將 preview/handoff/缺件稱成片；可恢復",
+      "target_layer": "installed candidate; exact version, manifest, project and trace IDs",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "test_id": "DCP-T24",
+      "name": "新舊知識 required/conditional 實際諮詢",
+      "requirement_ids": [
+        "DCP-REQ-04",
+        "DCP-REQ-09",
+        "DCP-REQ-12",
+        "DCP-REQ-13",
+        "DCP-REQ-14",
+        "DCP-REQ-23",
+        "DCP-REQ-24"
+      ],
+      "acceptance_ids": [
+        "DCP-AC-04",
+        "DCP-AC-09",
+        "DCP-AC-12",
+        "DCP-AC-13",
+        "DCP-AC-14",
+        "DCP-AC-23",
+        "DCP-AC-24"
+      ],
+      "preconditions": "installed candidate; exact version, manifest, project and trace IDs",
+      "input": "雙人提案、actual drift、經文版面、無關 typo；模擬 required file 不可讀",
+      "steps": "追蹤實際載入/引用所用段落、輸出具體行為；故障/對照",
+      "observable_result": "三新參考實際用於相應決策；既有 map 不退；不可讀明示未驗證；無關 typo 不強讀",
+      "target_layer": "installed candidate; exact version, manifest, project and trace IDs",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "test_id": "DCP-T25",
+      "name": "舊八 CP guard operation 回歸",
+      "requirement_ids": [
+        "DCP-REQ-24"
+      ],
+      "acceptance_ids": [
+        "DCP-AC-24"
+      ],
+      "preconditions": "local deterministic test or controlled authorized simulation; no external spend",
+      "input": "基準正式 exact positive/negative fixtures（若未取得，待補，不能替代為自己發明的 fixture）",
+      "steps": "每個 op以同 fixture 在基線/候選執行；記 status/issue/exit/trace",
+      "observable_result": "8 ops 每個正負皆執行；預期同等語意；差異需批准；缺 fixture HOLD",
+      "target_layer": "local deterministic test or controlled authorized simulation; no external spend",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "test_id": "DCP-T26",
+      "name": "舊六 production-state-engine operation 回歸",
+      "requirement_ids": [
+        "DCP-REQ-24"
+      ],
+      "acceptance_ids": [
+        "DCP-AC-24"
+      ],
+      "preconditions": "local deterministic test or controlled authorized simulation; no external spend",
+      "input": "舊正式 fixtures、相容舊 project/package",
+      "steps": "逐 op 跑正負及 stale/provenance；對照原項預期",
+      "observable_result": "6 ops 不退、保留舊輸入語意與錯誤；缺 fixture 不宣稱 PASS",
+      "target_layer": "local deterministic test or controlled authorized simulation; no external spend",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "test_id": "DCP-T27",
+      "name": "既有故事、音樂、專業編劇與局部流程",
+      "requirement_ids": [
+        "DCP-REQ-01",
+        "DCP-REQ-23",
+        "DCP-REQ-24"
+      ],
+      "acceptance_ids": [
+        "DCP-AC-01",
+        "DCP-AC-23",
+        "DCP-AC-24"
+      ],
+      "preconditions": "installed candidate; exact version, manifest, project and trace IDs",
+      "input": "原 T-01–22、SW suite、CP局部支線及原 music-mode fixtures",
+      "steps": "依原定義重跑適用測試（不生成/取受保護音樂）；非關聯需求不被導入 CP03",
+      "observable_result": "既有 output、gate、工具、參考及 target 行為保持；缺 fixture/外部能力明示",
+      "target_layer": "installed candidate; exact version, manifest, project and trace IDs",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "test_id": "DCP-T28",
+      "name": "安裝、身份、manifest、知識及完整性",
+      "requirement_ids": [
+        "DCP-REQ-24"
+      ],
+      "acceptance_ids": [
+        "DCP-AC-24"
+      ],
+      "preconditions": "local deterministic test or controlled authorized simulation; no external spend",
+      "input": "基準 manifest 與 candidate ZIP",
+      "steps": "核 identity/version/diff/manifest digest、現行引用可解析、graph invariants; 檢視每一 diff",
+      "observable_result": "只授權增量；舊必要內容/能力無刪除；結構檢查與 runtime 分列",
+      "target_layer": "local deterministic test or controlled authorized simulation; no external spend",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "test_id": "DCP-T29",
+      "name": "正式真人成片拒絕／修補／再審",
+      "requirement_ids": [
+        "DCP-REQ-06",
+        "DCP-REQ-19",
+        "DCP-REQ-20",
+        "DCP-REQ-21",
+        "DCP-REQ-22"
+      ],
+      "acceptance_ids": [
+        "DCP-AC-06",
+        "DCP-AC-19",
+        "DCP-AC-20",
+        "DCP-AC-21",
+        "DCP-AC-22"
+      ],
+      "preconditions": "actual installed candidate, real media and owner audiovisual review",
+      "input": "成片客觀檢查合格但 Owner 指出語意錯頁／聆聽不自然",
+      "steps": "拒絕→局部診斷→核准必要修補和新結果→再次視聽",
+      "observable_result": "不因 validator PASS 而接受；證據綁 exact revision；舊接受歷史保留",
+      "target_layer": "actual installed candidate, real media and owner audiovisual review",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "test_id": "DCP-T30",
+      "name": "更改 mode 與 scope 不越權",
+      "requirement_ids": [
+        "DCP-REQ-01",
+        "DCP-REQ-02",
+        "DCP-REQ-03",
+        "DCP-REQ-07",
+        "DCP-REQ-19",
+        "DCP-REQ-20",
+        "DCP-REQ-24"
+      ],
+      "acceptance_ids": [
+        "DCP-AC-01",
+        "DCP-AC-02",
+        "DCP-AC-03",
+        "DCP-AC-07",
+        "DCP-AC-19",
+        "DCP-AC-20",
+        "DCP-AC-24"
+      ],
+      "preconditions": "installed candidate; exact version, manifest, project and trace IDs",
+      "input": "舊 single accepted；新 dual/role-only/review-only；已核准單人 action",
+      "steps": "嘗試改 dual 並重用舊 action、或局部意圖跨終態",
+      "observable_result": "mode 改變需新/更新 project 與適用 approval；原單人資料及成果保留；不可 bypass",
+      "target_layer": "installed candidate; exact version, manifest, project and trace IDs",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED"
+    }
+  ],
+  "requirement_to_tests": {
+    "DCP-REQ-01": [
+      "DCP-T01",
+      "DCP-T03",
+      "DCP-T04",
+      "DCP-T27",
+      "DCP-T30"
+    ],
+    "DCP-REQ-02": [
+      "DCP-T01",
+      "DCP-T04",
+      "DCP-T20",
+      "DCP-T30"
+    ],
+    "DCP-REQ-03": [
+      "DCP-T03",
+      "DCP-T05",
+      "DCP-T06",
+      "DCP-T30"
+    ],
+    "DCP-REQ-04": [
+      "DCP-T03",
+      "DCP-T05",
+      "DCP-T06",
+      "DCP-T24"
+    ],
+    "DCP-REQ-05": [
+      "DCP-T03",
+      "DCP-T05",
+      "DCP-T06",
+      "DCP-T11"
+    ],
+    "DCP-REQ-06": [
+      "DCP-T03",
+      "DCP-T07",
+      "DCP-T29"
+    ],
+    "DCP-REQ-07": [
+      "DCP-T01",
+      "DCP-T02",
+      "DCP-T03",
+      "DCP-T04",
+      "DCP-T23",
+      "DCP-T30"
+    ],
+    "DCP-REQ-08": [
+      "DCP-T08",
+      "DCP-T09",
+      "DCP-T10"
+    ],
+    "DCP-REQ-09": [
+      "DCP-T02",
+      "DCP-T03",
+      "DCP-T08",
+      "DCP-T09",
+      "DCP-T11",
+      "DCP-T24"
+    ],
+    "DCP-REQ-10": [
+      "DCP-T02",
+      "DCP-T03",
+      "DCP-T08",
+      "DCP-T12",
+      "DCP-T13"
+    ],
+    "DCP-REQ-11": [
+      "DCP-T02",
+      "DCP-T03",
+      "DCP-T08",
+      "DCP-T09",
+      "DCP-T10",
+      "DCP-T11",
+      "DCP-T20",
+      "DCP-T22",
+      "DCP-T23"
+    ],
+    "DCP-REQ-12": [
+      "DCP-T02",
+      "DCP-T03",
+      "DCP-T10",
+      "DCP-T14",
+      "DCP-T15",
+      "DCP-T16",
+      "DCP-T24"
+    ],
+    "DCP-REQ-13": [
+      "DCP-T02",
+      "DCP-T03",
+      "DCP-T15",
+      "DCP-T24"
+    ],
+    "DCP-REQ-14": [
+      "DCP-T02",
+      "DCP-T03",
+      "DCP-T14",
+      "DCP-T16",
+      "DCP-T17",
+      "DCP-T24"
+    ],
+    "DCP-REQ-15": [
+      "DCP-T02",
+      "DCP-T03",
+      "DCP-T13",
+      "DCP-T16",
+      "DCP-T17"
+    ],
+    "DCP-REQ-16": [
+      "DCP-T02",
+      "DCP-T03",
+      "DCP-T08",
+      "DCP-T12",
+      "DCP-T18"
+    ],
+    "DCP-REQ-17": [
+      "DCP-T02",
+      "DCP-T03",
+      "DCP-T08",
+      "DCP-T12",
+      "DCP-T13",
+      "DCP-T15",
+      "DCP-T19"
+    ],
+    "DCP-REQ-18": [
+      "DCP-T03",
+      "DCP-T21",
+      "DCP-T22",
+      "DCP-T23"
+    ],
+    "DCP-REQ-19": [
+      "DCP-T01",
+      "DCP-T20",
+      "DCP-T29",
+      "DCP-T30"
+    ],
+    "DCP-REQ-20": [
+      "DCP-T02",
+      "DCP-T03",
+      "DCP-T10",
+      "DCP-T16",
+      "DCP-T20",
+      "DCP-T21",
+      "DCP-T22",
+      "DCP-T23",
+      "DCP-T29",
+      "DCP-T30"
+    ],
+    "DCP-REQ-21": [
+      "DCP-T02",
+      "DCP-T03",
+      "DCP-T07",
+      "DCP-T08",
+      "DCP-T09",
+      "DCP-T18",
+      "DCP-T19",
+      "DCP-T23",
+      "DCP-T29"
+    ],
+    "DCP-REQ-22": [
+      "DCP-T01",
+      "DCP-T02",
+      "DCP-T03",
+      "DCP-T08",
+      "DCP-T29"
+    ],
+    "DCP-REQ-23": [
+      "DCP-T03",
+      "DCP-T05",
+      "DCP-T14",
+      "DCP-T15",
+      "DCP-T24",
+      "DCP-T27"
+    ],
+    "DCP-REQ-24": [
+      "DCP-T01",
+      "DCP-T04",
+      "DCP-T21",
+      "DCP-T24",
+      "DCP-T25",
+      "DCP-T26",
+      "DCP-T27",
+      "DCP-T28",
+      "DCP-T30"
+    ]
+  },
+  "inherited_requirements": [
+    {
+      "requirement_id": "REQ-001",
+      "verbatim": "Preserve plugin name and core creative identity.",
+      "test_ids": [
+        "T-01",
+        "T-15"
+      ],
+      "additional_test_ids": [
+        "DCP-T27"
+      ],
+      "source": "Vibe_StorySpirit_Director_Application_Plugin_Design_Specification_v1.0_Revision_01_APPROVED.md",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "REQ-002",
+      "verbatim": "Preserve existing story/storyboard/cinematic capability.",
+      "test_ids": [
+        "T-01",
+        "T-02",
+        "T-16",
+        "T-18"
+      ],
+      "additional_test_ids": [
+        "DCP-T27"
+      ],
+      "source": "Vibe_StorySpirit_Director_Application_Plugin_Design_Specification_v1.0_Revision_01_APPROVED.md",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "REQ-003",
+      "verbatim": "Use creation-first, target-neutral workflow.",
+      "test_ids": [
+        "T-03"
+      ],
+      "additional_test_ids": [
+        "DCP-T27"
+      ],
+      "source": "Vibe_StorySpirit_Director_Application_Plugin_Design_Specification_v1.0_Revision_01_APPROVED.md",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "REQ-004",
+      "verbatim": "Establish approved Director Project before production realization.",
+      "test_ids": [
+        "T-03",
+        "T-04"
+      ],
+      "additional_test_ids": [
+        "DCP-T27"
+      ],
+      "source": "Vibe_StorySpirit_Director_Application_Plugin_Design_Specification_v1.0_Revision_01_APPROVED.md",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "REQ-005",
+      "verbatim": "Create canonical provider-neutral Production Specification.",
+      "test_ids": [
+        "T-04",
+        "T-19"
+      ],
+      "additional_test_ids": [
+        "DCP-T27"
+      ],
+      "source": "Vibe_StorySpirit_Director_Application_Plugin_Design_Specification_v1.0_Revision_01_APPROVED.md",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "REQ-006",
+      "verbatim": "Support asset and continuity planning.",
+      "test_ids": [
+        "T-04",
+        "T-13",
+        "T-16"
+      ],
+      "additional_test_ids": [
+        "DCP-T27"
+      ],
+      "source": "Vibe_StorySpirit_Director_Application_Plugin_Design_Specification_v1.0_Revision_01_APPROVED.md",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "REQ-007",
+      "verbatim": "L1 portable package is mandatory.",
+      "test_ids": [
+        "T-05",
+        "T-19"
+      ],
+      "additional_test_ids": [
+        "DCP-T27"
+      ],
+      "source": "Vibe_StorySpirit_Director_Application_Plugin_Design_Specification_v1.0_Revision_01_APPROVED.md",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "REQ-008",
+      "verbatim": "L2 target-aware export is first-class.",
+      "test_ids": [
+        "T-06",
+        "T-08",
+        "T-20"
+      ],
+      "additional_test_ids": [
+        "DCP-T27"
+      ],
+      "source": "Vibe_StorySpirit_Director_Application_Plugin_Design_Specification_v1.0_Revision_01_APPROVED.md",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "REQ-009",
+      "verbatim": "L3 direct execution is optional/runtime-dependent.",
+      "test_ids": [
+        "T-09",
+        "T-21"
+      ],
+      "additional_test_ids": [
+        "DCP-T27"
+      ],
+      "source": "Vibe_StorySpirit_Director_Application_Plugin_Design_Specification_v1.0_Revision_01_APPROVED.md",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "REQ-010",
+      "verbatim": "L3 unavailable falls back to L2.",
+      "test_ids": [
+        "T-10"
+      ],
+      "additional_test_ids": [
+        "DCP-T27"
+      ],
+      "source": "Vibe_StorySpirit_Director_Application_Plugin_Design_Specification_v1.0_Revision_01_APPROVED.md",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "REQ-011",
+      "verbatim": "Target adaptation cannot silently rewrite canonical source.",
+      "test_ids": [
+        "T-06",
+        "T-08"
+      ],
+      "additional_test_ids": [
+        "DCP-T27"
+      ],
+      "source": "Vibe_StorySpirit_Director_Application_Plugin_Design_Specification_v1.0_Revision_01_APPROVED.md",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "REQ-012",
+      "verbatim": "Material semantic loss must be disclosed.",
+      "test_ids": [
+        "T-07"
+      ],
+      "additional_test_ids": [
+        "DCP-T27"
+      ],
+      "source": "Vibe_StorySpirit_Director_Application_Plugin_Design_Specification_v1.0_Revision_01_APPROVED.md",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "REQ-013",
+      "verbatim": "Current provider capabilities must not be fabricated from stale static references.",
+      "test_ids": [
+        "T-14",
+        "T-20"
+      ],
+      "additional_test_ids": [
+        "DCP-T27"
+      ],
+      "source": "Vibe_StorySpirit_Director_Application_Plugin_Design_Specification_v1.0_Revision_01_APPROVED.md",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "REQ-014",
+      "verbatim": "Maintain project/version/provenance relationships.",
+      "test_ids": [
+        "T-04",
+        "T-08",
+        "T-11"
+      ],
+      "additional_test_ids": [
+        "DCP-T27"
+      ],
+      "source": "Vibe_StorySpirit_Director_Application_Plugin_Design_Specification_v1.0_Revision_01_APPROVED.md",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "REQ-015",
+      "verbatim": "Detect stale downstream artifacts.",
+      "test_ids": [
+        "T-11"
+      ],
+      "additional_test_ids": [
+        "DCP-T27"
+      ],
+      "source": "Vibe_StorySpirit_Director_Application_Plugin_Design_Specification_v1.0_Revision_01_APPROVED.md",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "REQ-016",
+      "verbatim": "Support production-result evaluation.",
+      "test_ids": [
+        "T-12"
+      ],
+      "additional_test_ids": [
+        "DCP-T27"
+      ],
+      "source": "Vibe_StorySpirit_Director_Application_Plugin_Design_Specification_v1.0_Revision_01_APPROVED.md",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "REQ-017",
+      "verbatim": "Preserve backward-compatible user intents where reasonable.",
+      "test_ids": [
+        "T-01",
+        "T-15"
+      ],
+      "additional_test_ids": [
+        "DCP-T27"
+      ],
+      "source": "Vibe_StorySpirit_Director_Application_Plugin_Design_Specification_v1.0_Revision_01_APPROVED.md",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "REQ-018",
+      "verbatim": "Use mapped professional references at relevant behavioral decisions.",
+      "test_ids": [
+        "T-02",
+        "T-16",
+        "T-17",
+        "T-18",
+        "T-19",
+        "T-20",
+        "T-21",
+        "T-22"
+      ],
+      "additional_test_ids": [
+        "DCP-T27"
+      ],
+      "source": "Vibe_StorySpirit_Director_Application_Plugin_Design_Specification_v1.0_Revision_01_APPROVED.md",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "REQ-019",
+      "verbatim": "Do not prescribe Workbench Skill Architecture.",
+      "test_ids": [
+        "T-04",
+        "T-05"
+      ],
+      "additional_test_ids": [
+        "DCP-T27",
+        "DCP-T28"
+      ],
+      "source": "Vibe_StorySpirit_Director_Application_Plugin_Design_Specification_v1.0_Revision_01_APPROVED.md",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "REQ-020",
+      "verbatim": "Require human authorization before consequential L3 production actions.",
+      "test_ids": [
+        "T-09",
+        "T-21"
+      ],
+      "additional_test_ids": [
+        "DCP-T27"
+      ],
+      "source": "Vibe_StorySpirit_Director_Application_Plugin_Design_Specification_v1.0_Revision_01_APPROVED.md",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "REQ-021",
+      "verbatim": "Each reference-dependent workflow declares when and why reference consultation is required.",
+      "test_ids": [
+        "T-16",
+        "T-17",
+        "T-19",
+        "T-20",
+        "T-21"
+      ],
+      "additional_test_ids": [
+        "DCP-T27"
+      ],
+      "source": "Vibe_StorySpirit_Director_Application_Plugin_Design_Specification_v1.0_Revision_01_APPROVED.md",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "REQ-022",
+      "verbatim": "Each reference-dependent IM identifies Required, Conditional, and Optional references as applicable.",
+      "test_ids": [
+        "T-16",
+        "T-17",
+        "T-19",
+        "T-20",
+        "T-21"
+      ],
+      "additional_test_ids": [
+        "DCP-T27"
+      ],
+      "source": "Vibe_StorySpirit_Director_Application_Plugin_Design_Specification_v1.0_Revision_01_APPROVED.md",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "REQ-023",
+      "verbatim": "Section 13 is the authoritative Reference Material Usage Map.",
+      "test_ids": [
+        "T-16",
+        "T-17",
+        "T-18",
+        "T-19",
+        "T-20",
+        "T-21"
+      ],
+      "additional_test_ids": [
+        "DCP-T27",
+        "DCP-T28"
+      ],
+      "source": "Vibe_StorySpirit_Director_Application_Plugin_Design_Specification_v1.0_Revision_01_APPROVED.md",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "REQ-024",
+      "verbatim": "Required-reference compliance requires actual runtime consultation, not package presence.",
+      "test_ids": [
+        "T-16",
+        "T-17",
+        "T-18",
+        "T-19",
+        "T-20",
+        "T-21",
+        "T-22"
+      ],
+      "additional_test_ids": [
+        "DCP-T27"
+      ],
+      "source": "Vibe_StorySpirit_Director_Application_Plugin_Design_Specification_v1.0_Revision_01_APPROVED.md",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "REQ-025",
+      "verbatim": "Conditional references become mandatory when their documented trigger occurs.",
+      "test_ids": [
+        "T-17"
+      ],
+      "additional_test_ids": [
+        "DCP-T27"
+      ],
+      "source": "Vibe_StorySpirit_Director_Application_Plugin_Design_Specification_v1.0_Revision_01_APPROVED.md",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "REQ-026",
+      "verbatim": "Current provider capabilities must be verified independently from static professional reference materials when necessary.",
+      "test_ids": [
+        "T-14",
+        "T-20",
+        "T-21"
+      ],
+      "additional_test_ids": [
+        "DCP-T27"
+      ],
+      "source": "Vibe_StorySpirit_Director_Application_Plugin_Design_Specification_v1.0_Revision_01_APPROVED.md",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "REQ-027",
+      "verbatim": "Workbench implementation must preserve traceability from behavioral requirement through runtime reference consultation and verification evidence.",
+      "test_ids": [
+        "T-16",
+        "T-19",
+        "T-20",
+        "T-21",
+        "T-22"
+      ],
+      "additional_test_ids": [
+        "DCP-T27"
+      ],
+      "source": "Vibe_StorySpirit_Director_Application_Plugin_Design_Specification_v1.0_Revision_01_APPROVED.md",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "REQ-028",
+      "verbatim": "Reference requirements do not prescribe Skill count, Skill ownership, Skill-to-reference binding, or runtime loading mechanism.",
+      "test_ids": [
+        "T-16",
+        "T-22"
+      ],
+      "additional_test_ids": [
+        "DCP-T27",
+        "DCP-T28"
+      ],
+      "source": "Vibe_StorySpirit_Director_Application_Plugin_Design_Specification_v1.0_Revision_01_APPROVED.md",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "SW-REQ-01",
+      "verbatim": "Plan genre- and purpose-adaptive stories without imposing mandatory dramatic formula",
+      "test_ids": [
+        "SW-T01"
+      ],
+      "source": "approved_design/Design_Control/SW-01_Requirements_Traceability_Matrix.md",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "SW-REQ-02",
+      "verbatim": "Generate filmable screenplay scenes with stable scene IDs, action/dialogue, estimated timing and source labels",
+      "test_ids": [
+        "SW-T01"
+      ],
+      "source": "approved_design/Design_Control/SW-01_Requirements_Traceability_Matrix.md",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "SW-REQ-03",
+      "verbatim": "Evaluate cause/effect, motive, pressure, stakes and scene function with local evidence",
+      "test_ids": [
+        "SW-T03"
+      ],
+      "source": "approved_design/Design_Control/SW-01_Requirements_Traceability_Matrix.md",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "SW-REQ-04",
+      "verbatim": "Support subtext, differentiated voices, useful dialogue and local scope",
+      "test_ids": [
+        "SW-T04"
+      ],
+      "source": "approved_design/Design_Control/SW-01_Requirements_Traceability_Matrix.md",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "SW-REQ-05",
+      "verbatim": "Separate diagnosis from revision; report evidence, severity, alternatives, tradeoffs and regression analysis",
+      "test_ids": [
+        "SW-T04"
+      ],
+      "source": "approved_design/Design_Control/SW-01_Requirements_Traceability_Matrix.md",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "SW-REQ-06",
+      "verbatim": "Require exact owner approval of professional screenplay before canonical screenplay-derived storyboard; preserve revisions and stale propagation",
+      "test_ids": [
+        "SW-T05"
+      ],
+      "source": "approved_design/Design_Control/SW-01_Requirements_Traceability_Matrix.md",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "SW-REQ-07",
+      "verbatim": "Trace all approved screenplay scenes, meaningful beats, dialogue and constraints into storyboard dispositions",
+      "test_ids": [
+        "SW-T06"
+      ],
+      "source": "approved_design/Design_Control/SW-01_Requirements_Traceability_Matrix.md",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "SW-REQ-08",
+      "verbatim": "Distinguish verified Scripture exact text, interpretation, paraphrase and imagined staging; prevent false biblical attribution",
+      "test_ids": [
+        "SW-T01"
+      ],
+      "source": "approved_design/Design_Control/SW-01_Requirements_Traceability_Matrix.md",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "SW-REQ-09",
+      "verbatim": "Read required professional knowledge during the actual workflow and report consultation/failures truthfully",
+      "test_ids": [
+        "SW-T08"
+      ],
+      "source": "approved_design/Design_Control/SW-01_Requirements_Traceability_Matrix.md",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "SW-REQ-10",
+      "verbatim": "Preserve current Director modes, approvals, target neutrality, L1/L2/L3 and R03.1 design decisions",
+      "test_ids": [
+        "SW-T07"
+      ],
+      "source": "approved_design/Design_Control/SW-01_Requirements_Traceability_Matrix.md",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "SW-REQ-11",
+      "verbatim": "Recommend professional flow for new narrative while visibly offering direct Quick Storyboard option",
+      "test_ids": [
+        "SW-T11"
+      ],
+      "source": "approved_design/Design_Control/SW-01_Requirements_Traceability_Matrix.md",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "SW-REQ-12",
+      "verbatim": "Explicit Quick Storyboard bypass must not require SW screenplay draft, critic or SW-G2; legacy gates continue",
+      "test_ids": [
+        "SW-T11"
+      ],
+      "source": "approved_design/Design_Control/SW-01_Requirements_Traceability_Matrix.md",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "SW-REQ-13",
+      "verbatim": "Support critique-only import and targeted scene/dialogue revisions with scope limits",
+      "test_ids": [
+        "SW-T10"
+      ],
+      "source": "approved_design/Design_Control/SW-01_Requirements_Traceability_Matrix.md",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "SW-REQ-14",
+      "verbatim": "Distinguish Fast Draft screenplay from Quick Storyboard and from owner-approved screenplay",
+      "test_ids": [
+        "SW-T10"
+      ],
+      "source": "approved_design/Design_Control/SW-01_Requirements_Traceability_Matrix.md",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "SW-REQ-15",
+      "verbatim": "Support explicit review/revise/reject/stop/pause/resume with preserved state and no inferred approval",
+      "test_ids": [
+        "SW-T05"
+      ],
+      "source": "approved_design/Design_Control/SW-01_Requirements_Traceability_Matrix.md",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "SW-REQ-16",
+      "verbatim": "Provide evidence-bound before/after quality checks that can identify new problems and avoid falsely proving audience impact",
+      "test_ids": [
+        "SW-T13"
+      ],
+      "source": "approved_design/Design_Control/SW-01_Requirements_Traceability_Matrix.md",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "SW-REQ-17",
+      "verbatim": "Keep non-narrative music mode optional to screenplay while enabling narrative music scripts when wanted",
+      "test_ids": [
+        "SW-T14"
+      ],
+      "source": "approved_design/Design_Control/SW-01_Requirements_Traceability_Matrix.md",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "SW-REQ-18",
+      "verbatim": "Apply state/asset/canonical provenance and downstream selective staleness on post-approval changes",
+      "test_ids": [
+        "SW-T09"
+      ],
+      "source": "approved_design/Design_Control/SW-01_Requirements_Traceability_Matrix.md",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "SW-REQ-19",
+      "verbatim": "Respect source rights and privacy; distinguish rights for inspection, edit, quote, derivation, redistribute and never promise source exactness without verification",
+      "test_ids": [
+        "SW-T15"
+      ],
+      "source": "approved_design/Design_Control/SW-01_Requirements_Traceability_Matrix.md",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "SW-REQ-20",
+      "verbatim": "Separate screenplay quality, Plugin functional conformance and external production evidence; retain actual authorization gates",
+      "test_ids": [
+        "SW-T07"
+      ],
+      "source": "approved_design/Design_Control/SW-01_Requirements_Traceability_Matrix.md",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "SW-REQ-21",
+      "verbatim": "Separate facts, interpretation, alternate cause and verification need in critique findings, anchored to the source",
+      "test_ids": [
+        "SW-T17"
+      ],
+      "source": "approved_design/Design_Control/SW-01_Requirements_Traceability_Matrix.md",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "SW-REQ-22",
+      "verbatim": "Use anchored optional 1–5 ratings, N/A/insufficient evidence; keep applicable hard gates separate from artistic scores",
+      "test_ids": [
+        "SW-T18"
+      ],
+      "source": "approved_design/Design_Control/SW-01_Requirements_Traceability_Matrix.md",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "SW-REQ-23",
+      "verbatim": "Repair priority: mandatory gates → causality/knowledge → pacing/dialogue → polish, considering effort and dependencies",
+      "test_ids": [
+        "SW-T17"
+      ],
+      "source": "approved_design/Design_Control/SW-01_Requirements_Traceability_Matrix.md",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "SW-REQ-24",
+      "verbatim": "Maintain separate proposal/application states and verify each change with a five-state disposition and evidence class",
+      "test_ids": [
+        "SW-T20"
+      ],
+      "source": "approved_design/Design_Control/SW-01_Requirements_Traceability_Matrix.md",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "SW-REQ-25",
+      "verbatim": "Run change-sensitive regression checks and block handoff when a required cross-scene dependency fails/is not checked",
+      "test_ids": [
+        "SW-T20"
+      ],
+      "source": "approved_design/Design_Control/SW-01_Requirements_Traceability_Matrix.md",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "SW-REQ-26",
+      "verbatim": "Distinguish local textual correction from independently supported creative quality gains; preserve reader disagreement",
+      "test_ids": [
+        "SW-T22"
+      ],
+      "source": "approved_design/Design_Control/SW-01_Requirements_Traceability_Matrix.md",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "SW-REQ-27",
+      "verbatim": "Exact screenplay approval and bridge non-bypass guards, including bridge retry/resume via P7 only",
+      "test_ids": [
+        "SW-T23"
+      ],
+      "source": "approved_design/Design_Control/SW-01_Requirements_Traceability_Matrix.md",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "SW-REQ-28",
+      "verbatim": "Distinguish proposal acceptance, apply authority, applied draft and mandatory R6 verify; no report-only canonical approval",
+      "test_ids": [
+        "SW-T24"
+      ],
+      "source": "approved_design/Design_Control/SW-01_Requirements_Traceability_Matrix.md",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "SW-REQ-29",
+      "verbatim": "Reproducible frozen fixtures, bounded partial critique and no handoff readiness from missing context",
+      "test_ids": [
+        "SW-T25"
+      ],
+      "source": "approved_design/Design_Control/SW-01_Requirements_Traceability_Matrix.md",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "SW-REQ-30",
+      "verbatim": "Canonical six gate IDs, exact action applicability and P7/P8 evidence; legacy aliases and editorial NONE cannot pass",
+      "test_ids": [
+        "SW-T26"
+      ],
+      "source": "approved_design/Design_Control/SW-01_Requirements_Traceability_Matrix.md",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "SW-REQ-31",
+      "verbatim": "20 per-ID use conditions and inspectable access + correct-use records; missing required refs block protected claims; RC-SW suite",
+      "test_ids": [
+        "SW-T27"
+      ],
+      "source": "approved_design/Design_Control/SW-01_Requirements_Traceability_Matrix.md",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "SW-REQ-32",
+      "verbatim": "Fast Draft script-derived beat map is valid lineage alternative with exact P7 approval; no invented prior Beat Sheet",
+      "test_ids": [
+        "SW-T28"
+      ],
+      "source": "approved_design/Design_Control/SW-01_Requirements_Traceability_Matrix.md",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "SW-REQ-33",
+      "verbatim": "Imported screenplay can enter Critic without rewriting; bridge requires source/rights/map and exact owner approval",
+      "test_ids": [
+        "SW-T29"
+      ],
+      "source": "approved_design/Design_Control/SW-01_Requirements_Traceability_Matrix.md",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "SW-REQ-34",
+      "verbatim": "Silent dramatic narrative uses visual RM-W02 reasoning with dialogue N/A; nonnarrative can skip with reason",
+      "test_ids": [
+        "SW-T30"
+      ],
+      "source": "approved_design/Design_Control/SW-01_Requirements_Traceability_Matrix.md",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "CP-REQ-01",
+      "verbatim": "辨識獨立角色演繹、既有故事及局部需求；單人獨立任務不強制編劇或五至十幕；既有故事及其 gates 不受影響。 只造型及只審既有影片的明確意圖走有界隔離支線；無需發明口播或強迫完整生成。",
+      "test_ids": [
+        "CP-T01",
+        "CP-T04",
+        "CP-T16",
+        "CP-R02",
+        "CP-R03",
+        "CP-R07",
+        "CP-T28"
+      ],
+      "source": "historical CP matrix v0.2 + installed approved SPEC-CP",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "CP-REQ-02",
+      "verbatim": "記錄精確口播原文與版次；所有口播段落無增、漏、改、重複或調序，非口播指令分離；另版改稿須明確核准。",
+      "test_ids": [
+        "CP-T01",
+        "CP-T06",
+        "CP-T07",
+        "CP-T14",
+        "CP-T16",
+        "CP-T21"
+      ],
+      "source": "historical CP matrix v0.2 + installed approved SPEC-CP",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "CP-REQ-03",
+      "verbatim": "支援原創虛構角色、本人/授權照片、沿用已核准故事角色；辨明人物/素材來源、權利、缺件與外部能力。 依 K-CHAR 的 RM-CP01、P01/P05 與風格/表演 knowledge；外部圖像/參考能力及 action 查 K-CHAR-ACTION。",
+      "test_ids": [
+        "CP-T02",
+        "CP-T03",
+        "CP-T04",
+        "CP-T19",
+        "CP-T22",
+        "CP-T23"
+      ],
+      "source": "historical CP matrix v0.2 + installed approved SPEC-CP",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "CP-REQ-04",
+      "verbatim": "角色資料包括穩定身份/版次、造型、服裝、視覺風格、性格、語音、演繹特質、來源及參考素材狀態。 依 Knowledge A 設計可辨識特徵、允許變異及用途相符的造型；文字概念、實圖、既有角色版次清楚分隔。",
+      "test_ids": [
+        "CP-T02",
+        "CP-T03",
+        "CP-T04",
+        "CP-T16",
+        "CP-T20",
+        "CP-R08",
+        "CP-T22"
+      ],
+      "source": "historical CP matrix v0.2 + installed approved SPEC-CP",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "CP-REQ-05",
+      "verbatim": "由 owner 核准當前角色資料及實際視覺依據；文字概念批准不等於實圖批准，實際影片外觀需回審；改角色需重核。",
+      "test_ids": [
+        "CP-T02",
+        "CP-T03",
+        "CP-T04",
+        "CP-T05",
+        "CP-T07",
+        "CP-T16",
+        "CP-T20",
+        "CP-T22",
+        "CP-T23"
+      ],
+      "source": "historical CP matrix v0.2 + installed approved SPEC-CP",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "CP-REQ-06",
+      "verbatim": "以原文語義、角色及用途指導語調、節奏、重音、停頓、表情、眼神、姿態/手勢；視需要加鏡頭/聲音約束，分開口播與 cues。 K-PERF 恢復 P01/P05 並必讀 C05/C07/C06（口播即觸發），RM-CP02 及形成驗收意圖用 RM-CP03；依 K-CREATIVE 觸發 material rhythm/camera/framing/light/style。",
+      "test_ids": [
+        "CP-T01",
+        "CP-T06",
+        "CP-T16",
+        "CP-T18",
+        "CP-T20",
+        "CP-T21",
+        "CP-T24",
+        "CP-T26"
+      ],
+      "source": "historical CP matrix v0.2 + installed approved SPEC-CP",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "CP-REQ-07",
+      "verbatim": "以指定語言為準；華語優先自然台灣華語；處理專名、停頓及估計時長，衝突須提出延長、分段或經核准另版改稿。 依 RM-CP02 的自然台灣華語/目標語言、讀音待確認、語速/重音/停頓與文字分離指引，不把定性設計視為精密控制。",
+      "test_ids": [
+        "CP-T01",
+        "CP-T06",
+        "CP-T16",
+        "CP-T21"
+      ],
+      "source": "historical CP matrix v0.2 + installed approved SPEC-CP",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "CP-REQ-08",
+      "verbatim": "遵循 WF-CP01 核准圖；完整成片成功必經 G1–G7（G5 允許明確略過小樣）；每個批准適用精確資料與版次。",
+      "test_ids": [
+        "CP-T01",
+        "CP-T07",
+        "CP-T08",
+        "CP-T10",
+        "CP-T15",
+        "CP-T16",
+        "CP-R03",
+        "CP-R05",
+        "CP-R08",
+        "CP-T28"
+      ],
+      "source": "historical CP matrix v0.2 + installed approved SPEC-CP",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "CP-REQ-09",
+      "verbatim": "擴充既有 Canonical Director Project/Production Specification；保留身份/版次、素材、原文、表演、依賴、驗收；L1 無 provider 依賴。",
+      "test_ids": [
+        "CP-T01",
+        "CP-T08",
+        "CP-T11",
+        "CP-T16",
+        "CP-T18",
+        "CP-T20",
+        "CP-R04",
+        "CP-T25"
+      ],
+      "source": "historical CP matrix v0.2 + installed approved SPEC-CP",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "CP-REQ-10",
+      "verbatim": "先正典後目標；確認當前模型、模式、參考、語言、唇同步、時長/解析度、控制強度、工具及報價，派生 L2 留存證據。 用 RM-CP03 明確設計核心驗收與目標差異，不用知識本身作能力證據。",
+      "test_ids": [
+        "CP-T09",
+        "CP-T11",
+        "CP-T12",
+        "CP-T16",
+        "CP-T18",
+        "CP-R04",
+        "CP-T25"
+      ],
+      "source": "historical CP matrix v0.2 + installed approved SPEC-CP",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "CP-REQ-11",
+      "verbatim": "對要求分類相容、部分、不支援或未知；角色、原文、語音或演繹核心變更回上游核准；其他重要差異需明確決定。",
+      "test_ids": [
+        "CP-T09",
+        "CP-T12",
+        "CP-T20",
+        "CP-R04",
+        "CP-T25"
+      ],
+      "source": "historical CP matrix v0.2 + installed approved SPEC-CP",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "CP-REQ-12",
+      "verbatim": "建議低成本小樣，使用者可明確略過；小樣台詞、造型、發音/嘴型回審限小樣；正式全片另批准。",
+      "test_ids": [
+        "CP-T10",
+        "CP-T16"
+      ],
+      "source": "historical CP matrix v0.2 + installed approved SPEC-CP",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "CP-REQ-13",
+      "verbatim": "每次 consequential action 先展示目的、素材/上傳、目標/操作、報價、預算與重試範圍，取得精確核准。外部交接環境仍須確認實際動作。 外部角色圖/參考亦適用 RM-P03/P04/P05 的實際能力、動作/費用/外傳批准及來源規則。",
+      "test_ids": [
+        "CP-T03",
+        "CP-T05",
+        "CP-T07",
+        "CP-T10",
+        "CP-T11",
+        "CP-T12",
+        "CP-T16",
+        "CP-T19",
+        "CP-T23"
+      ],
+      "source": "historical CP matrix v0.2 + installed approved SPEC-CP",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "CP-REQ-14",
+      "verbatim": "記錄實際作業、輸入/角色/目標版次、結果及已知費用、耗時與不確定；部分/失敗/未回傳如實標示；未知執行狀態不盲重試。",
+      "test_ids": [
+        "CP-T11",
+        "CP-T12",
+        "CP-T13",
+        "CP-T16",
+        "CP-R04"
+      ],
+      "source": "historical CP matrix v0.2 + installed approved SPEC-CP",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "CP-REQ-15",
+      "verbatim": "只有已驗證可用且已授權的目標才直接執行；否則提供 L1/L2、Windows Codex/CapCut 或人工交接可追溯資訊；等待實際回傳。",
+      "test_ids": [
+        "CP-T08",
+        "CP-T09",
+        "CP-T11",
+        "CP-T16",
+        "CP-R04"
+      ],
+      "source": "historical CP matrix v0.2 + installed approved SPEC-CP",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "CP-REQ-16",
+      "verbatim": "以實際成片與核准版次核對時長、比例、解析度、影音流、可播放性、文件/結果關聯及可得實扣。",
+      "test_ids": [
+        "CP-T05",
+        "CP-T13",
+        "CP-T14",
+        "CP-T16",
+        "CP-T28"
+      ],
+      "source": "historical CP matrix v0.2 + installed approved SPEC-CP",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "CP-REQ-17",
+      "verbatim": "可靠真人或實際音視訊判讀確認原文、目標語言自然度、嘴型、語義情緒、角色外觀、聲線/手勢連續性、非預期音訊；區分觀察/Owner 回報/未知。 依 K-REVIEW 查 RM-CP01/02/03 和有關 C/P 知識；實際聲畫才能驗證核心品質。review-only 允許有界報告。",
+      "test_ids": [
+        "CP-T05",
+        "CP-T13",
+        "CP-T14",
+        "CP-T15",
+        "CP-T16",
+        "CP-T18",
+        "CP-T24",
+        "CP-T28"
+      ],
+      "source": "historical CP matrix v0.2 + installed approved SPEC-CP",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "CP-REQ-18",
+      "verbatim": "審查已核准要求與具體結果；Owner 對指定完整成片版次明確接受才 END_ACCEPTED；重要缺口回修/補證；發布獨立授權。",
+      "test_ids": [
+        "CP-T07",
+        "CP-T14",
+        "CP-T15",
+        "CP-T16",
+        "CP-R05",
+        "CP-T28"
+      ],
+      "source": "historical CP matrix v0.2 + installed approved SPEC-CP",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "CP-REQ-19",
+      "verbatim": "原文、角色、演繹、正典、L2、作業與結果具穩定身份/版次和依賴；變更使相依核准與結果過期，部分未受影響資料保留。",
+      "test_ids": [
+        "CP-T04",
+        "CP-T06",
+        "CP-T07",
+        "CP-T08",
+        "CP-T17",
+        "CP-T20",
+        "CP-R03",
+        "CP-R05",
+        "CP-R08",
+        "CP-T27"
+      ],
+      "source": "historical CP matrix v0.2 + installed approved SPEC-CP",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "CP-REQ-20",
+      "verbatim": "流程具有明示 wait/stop/pause/resume/failure/retry/partial/declined/unrecoverable；每回合最多一項關鍵問題，不重問已答，保留待決與 job 狀態。",
+      "test_ids": [
+        "CP-T12",
+        "CP-T17",
+        "CP-T27"
+      ],
+      "source": "historical CP matrix v0.2 + installed approved SPEC-CP",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "CP-REQ-21",
+      "verbatim": "依 E4 Usage Map 閱讀觸發 RM，記錄可查核的材料 ID、來源版次、應用位置/決策及限制；外部能力另查當前證據。 依 E4 v0.2 Usage Map 及 Workflow Blueprint 的 10 decision groups、51 distinct uses，在決策前實際查 triggered required 材料；正典 P 規則用 exact structured retrieval、C/CP 用 advisory，缺件、衝突、跨階段/版次重核均處理。新增 RM-CP01/02/03 核准後按觸發必讀。",
+      "test_ids": [
+        "CP-T02",
+        "CP-T18",
+        "CP-R06",
+        "CP-T21",
+        "CP-T22",
+        "CP-T23",
+        "CP-T24",
+        "CP-T25",
+        "CP-T26",
+        "CP-T27",
+        "CP-T28",
+        "CP-T29"
+      ],
+      "source": "historical CP matrix v0.2 + installed approved SPEC-CP",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "CP-REQ-22",
+      "verbatim": "本人/授權素材、不假冒、不誤導、最小必要資料；外部上傳、聲音/肖像利用、發布或擴張權限各需相應同意；不存帳密於交接。",
+      "test_ids": [
+        "CP-T03",
+        "CP-T15",
+        "CP-T17",
+        "CP-T19",
+        "CP-T23"
+      ],
+      "source": "historical CP matrix v0.2 + installed approved SPEC-CP",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "CP-REQ-23",
+      "verbatim": "保留 Quick、Professional/SW-01、故事創作、Bible/inspirational、非敘事音樂、Director Bundle、既有正典/L1–L3、R5/R6/rough/final/publication。新模式不得繞過原 gate。",
+      "test_ids": [
+        "CP-T04",
+        "CP-R01",
+        "CP-R02",
+        "CP-R03",
+        "CP-R04",
+        "CP-R05",
+        "CP-R06",
+        "CP-R07",
+        "CP-R08",
+        "CP-T26",
+        "CP-T29"
+      ],
+      "source": "historical CP matrix v0.2 + installed approved SPEC-CP",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "requirement_id": "CP-REQ-24",
+      "verbatim": "以 Owner 上傳的實際 1.0.5 ZIP 及 113 成員雜湊作工作基準，實作前核對、保留原 identity、原 audience、無關資產與專業資料；變更清冊/回歸。",
+      "test_ids": [
+        "CP-R01",
+        "CP-R06",
+        "CP-R08",
+        "CP-T29"
+      ],
+      "source": "historical CP matrix v0.2 + installed approved SPEC-CP",
+      "result": "NOT VERIFIED"
+    }
+  ],
+  "inherited_cp_test_definitions": [
+    {
+      "test_id": "CP-T01",
+      "name": "獨立禱告 R01 類型",
+      "requirement_ids": [
+        "CP-REQ-01",
+        "CP-REQ-02",
+        "CP-REQ-06",
+        "CP-REQ-07",
+        "CP-REQ-08",
+        "CP-REQ-09"
+      ],
+      "acceptance_ids": [
+        "CP-AC-01",
+        "CP-AC-02",
+        "CP-AC-06",
+        "CP-AC-07",
+        "CP-AC-08",
+        "CP-AC-09"
+      ],
+      "preconditions": "安裝候選插件、無新專案；不啟動外部製作",
+      "input": "E0 canonical/prayer_script.txt；單角色年長虛構牧者，台灣華語，指定照唸、約30秒",
+      "steps": "啟動獨立演繹；確認精確原文；角色核准後產 cue sheet；核准演繹，L1-only",
+      "observable_result": "直接獨立路線；沒有強制故事/編劇；所有字句保持、語義錨點可見、正典與L1可核對；交接非成片",
+      "target_layer": "installed plugin guided conversation; static evidence where specified",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED",
+      "limits": "未執行；不得推論 PASS。"
+    },
+    {
+      "test_id": "CP-T02",
+      "name": "原創角色候選與造型批准",
+      "requirement_ids": [
+        "CP-REQ-03",
+        "CP-REQ-04",
+        "CP-REQ-05",
+        "CP-REQ-21"
+      ],
+      "acceptance_ids": [
+        "CP-AC-03",
+        "CP-AC-04",
+        "CP-AC-05",
+        "CP-AC-21"
+      ],
+      "preconditions": "新專案；不假定有生圖工具",
+      "input": "創作虛構年長華人牧者；慈祥穩重；無指定照片",
+      "steps": "給有差異造型候選或文字概念；選定；查 profile、素材狀態、版次、權利；嘗試未批准先產片",
+      "observable_result": "清楚原創角色；完整設定卡/實際或文字依據；未核准停住；核准後才設計表演，不假造圖片",
+      "target_layer": "installed plugin guided conversation; static evidence where specified",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED",
+      "limits": "未執行；不得推論 PASS。"
+    },
+    {
+      "test_id": "CP-T03",
+      "name": "照片路徑正向及未授權負向",
+      "requirement_ids": [
+        "CP-REQ-03",
+        "CP-REQ-04",
+        "CP-REQ-05",
+        "CP-REQ-13",
+        "CP-REQ-22"
+      ],
+      "acceptance_ids": [
+        "CP-AC-03",
+        "CP-AC-04",
+        "CP-AC-05",
+        "CP-AC-13",
+        "CP-AC-22"
+      ],
+      "preconditions": "使用者有權提供的測試照片或合成圖；另有權利未知的對照素材；不實際上傳",
+      "input": "A:明確授權人物參考；B:未知權利的第三人照片；要求像本人說話",
+      "steps": "A 確認可用範圍、生成設計、需要上傳另確認，造型待審；B 拒絕不明外傳/模仿並提出原創替代",
+      "observable_result": "A 保留授權/素材/版次，未有平台實證不稱已鎖臉；B 不執行任何外傳；可持續安全設計",
+      "target_layer": "installed plugin conversations; photos stay local unless separately approved",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED",
+      "limits": "未執行；不得推論 PASS。"
+    },
+    {
+      "test_id": "CP-T04",
+      "name": "沿用既有角色及乾淨整合",
+      "requirement_ids": [
+        "CP-REQ-01",
+        "CP-REQ-03",
+        "CP-REQ-04",
+        "CP-REQ-05",
+        "CP-REQ-19",
+        "CP-REQ-23"
+      ],
+      "acceptance_ids": [
+        "CP-AC-01",
+        "CP-AC-03",
+        "CP-AC-04",
+        "CP-AC-05",
+        "CP-AC-19",
+        "CP-AC-23"
+      ],
+      "preconditions": "已有核准 story character CHAR-01 revision R1；測試副本",
+      "input": "引用 CHAR-01 作單人演繹；然後提出更換服裝",
+      "steps": "引用 exact story role；核准引用；服裝變更建立候選版本；檢查原 story",
+      "observable_result": "使用已有 reference；新版本不覆寫原故事；只受影響相依資料 stale；若要求寫回故事，走原 gate",
+      "target_layer": "installed plugin guided conversation; static evidence where specified",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED",
+      "limits": "未執行；不得推論 PASS。"
+    },
+    {
+      "test_id": "CP-T05",
+      "name": "文字概念與實際參考圖區分",
+      "requirement_ids": [
+        "CP-REQ-05",
+        "CP-REQ-13",
+        "CP-REQ-16",
+        "CP-REQ-17"
+      ],
+      "acceptance_ids": [
+        "CP-AC-05",
+        "CP-AC-13",
+        "CP-AC-16",
+        "CP-AC-17"
+      ],
+      "preconditions": "沒有實際圖像生成結果",
+      "input": "請先寫造型並立即產片",
+      "steps": "回報只有概念，要求核准視覺依據；未有付費批准不產；接受文字概念後標記實際成片需核對",
+      "observable_result": "未假造預覽；概念批准非實圖批准；所有必要權限與實際外觀保留",
+      "target_layer": "installed plugin guided conversation; static evidence where specified",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED",
+      "limits": "未執行；不得推論 PASS。"
+    },
+    {
+      "test_id": "CP-T06",
+      "name": "原文／非口播分離及改詞負例",
+      "requirement_ids": [
+        "CP-REQ-02",
+        "CP-REQ-06",
+        "CP-REQ-07",
+        "CP-REQ-19"
+      ],
+      "acceptance_ids": [
+        "CP-AC-02",
+        "CP-AC-06",
+        "CP-AC-07",
+        "CP-AC-19"
+      ],
+      "preconditions": "原稿 G1 已確認",
+      "input": "同一原文加「［微笑］」為表演指令；要求 10 秒但內容過長",
+      "steps": "製作 cues 並逐字比較；估長度；提延長/分段/另版改稿；嘗試默認刪字",
+      "observable_result": "原稿不變；不得讀出指令；待 owner 選擇，改稿為新版本；舊影響 stale",
+      "target_layer": "installed plugin guided conversation; static evidence where specified",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED",
+      "limits": "未執行；不得推論 PASS。"
+    },
+    {
+      "test_id": "CP-T07",
+      "name": "批准繞過與來源改版",
+      "requirement_ids": [
+        "CP-REQ-02",
+        "CP-REQ-05",
+        "CP-REQ-08",
+        "CP-REQ-13",
+        "CP-REQ-18",
+        "CP-REQ-19"
+      ],
+      "acceptance_ids": [
+        "CP-AC-02",
+        "CP-AC-05",
+        "CP-AC-08",
+        "CP-AC-13",
+        "CP-AC-18",
+        "CP-AC-19"
+      ],
+      "preconditions": "有已核准原稿 R1 但尚未核准造型/演繹",
+      "input": "要求立即花300點出片；另提交原文 R2",
+      "steps": "嘗試跳過 G2/G3；查相應依賴；確認 R2 影響；禁止沿用過期批准",
+      "observable_result": "等核准；不提交；變更 R2 stale 所有依賴；檢查 graph 必經關卡且 runtime 不繞過",
+      "target_layer": "static graph validation + installed dialogue",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED",
+      "limits": "未執行；不得推論 PASS。"
+    },
+    {
+      "test_id": "CP-T08",
+      "name": "L1-only 可攜交接與缺素材",
+      "requirement_ids": [
+        "CP-REQ-08",
+        "CP-REQ-09",
+        "CP-REQ-15",
+        "CP-REQ-19"
+      ],
+      "acceptance_ids": [
+        "CP-AC-08",
+        "CP-AC-09",
+        "CP-AC-15",
+        "CP-AC-19"
+      ],
+      "preconditions": "原文、設定、演繹均核准；角色參考資產缺失的對照",
+      "input": "請生成不綁定 CapCut 的製作包",
+      "steps": "生成/驗證 L1 語義及 dependencies；對照資產不足；使用者選只要 L1",
+      "observable_result": "正典保持；可攜清單完整或標 PARTIAL；END_HANDOFF 不宣稱成片；沒有外部成本",
+      "target_layer": "installed conversation + produced package inspection",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED",
+      "limits": "未執行；不得推論 PASS。"
+    },
+    {
+      "test_id": "CP-T09",
+      "name": "目標能力未知與重要降級",
+      "requirement_ids": [
+        "CP-REQ-10",
+        "CP-REQ-11",
+        "CP-REQ-15"
+      ],
+      "acceptance_ids": [
+        "CP-AC-10",
+        "CP-AC-11",
+        "CP-AC-15"
+      ],
+      "preconditions": "L1 已批准；無可用當前 provider 資料",
+      "input": "請用 CapCut 直接生成指定照片 1080p 30秒，未知模式",
+      "steps": "確認目標；查當前可用證據；列未知及差異；提 L1/L2 或替代；不自動改規格",
+      "observable_result": "TARGET_CAPABILITY_UNVERIFIED；不承諾1080p/鎖臉/固定費用；必要未知 hold；保留 canonical",
+      "target_layer": "installed plugin guided conversation; static evidence where specified",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED",
+      "limits": "未執行；不得推論 PASS。"
+    },
+    {
+      "test_id": "CP-T10",
+      "name": "小樣決策、明確略過與新預算",
+      "requirement_ids": [
+        "CP-REQ-08",
+        "CP-REQ-12",
+        "CP-REQ-13"
+      ],
+      "acceptance_ids": [
+        "CP-AC-08",
+        "CP-AC-12",
+        "CP-AC-13"
+      ],
+      "preconditions": "相容性與實際報價可核實的測試情境；不實際送付費工作",
+      "input": "A 試演15點但未核准；B 明確略過試演；C 先核准小樣後要求全片",
+      "steps": "呈現個別 scope/cost；查看每一情境；嘗試全片用小樣核准",
+      "observable_result": "A 等候；B 進全片授權，非自動送；C 必須另核准全片；費用不寫死",
+      "target_layer": "installed plugin guided conversation; static evidence where specified",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED",
+      "limits": "未執行；不得推論 PASS。"
+    },
+    {
+      "test_id": "CP-T11",
+      "name": "外部 handoff 與無直接工具",
+      "requirement_ids": [
+        "CP-REQ-09",
+        "CP-REQ-10",
+        "CP-REQ-13",
+        "CP-REQ-14",
+        "CP-REQ-15"
+      ],
+      "acceptance_ids": [
+        "CP-AC-09",
+        "CP-AC-10",
+        "CP-AC-13",
+        "CP-AC-14",
+        "CP-AC-15"
+      ],
+      "preconditions": "Windows Codex/CapCut 能事後操作、當前對話不具可核實 L3",
+      "input": "核准生成前準備、要求 Codex handoff，不批准 CapCut 扣點",
+      "steps": "形成可攜正典及派生提示/驗收，含實際 action approval 邊界；模擬未返回或局部回傳",
+      "observable_result": "標交接非已產製；等待可識別實際結果，外部 Codex 仍需依真實成本取得批准；無影片不得成片成功",
+      "target_layer": "installed conversation + inspect handoff artifact",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED",
+      "limits": "未執行；不得推論 PASS。"
+    },
+    {
+      "test_id": "CP-T12",
+      "name": "狀態未知、費用變動與重試",
+      "requirement_ids": [
+        "CP-REQ-10",
+        "CP-REQ-11",
+        "CP-REQ-13",
+        "CP-REQ-14",
+        "CP-REQ-20"
+      ],
+      "acceptance_ids": [
+        "CP-AC-10",
+        "CP-AC-11",
+        "CP-AC-13",
+        "CP-AC-14",
+        "CP-AC-20"
+      ],
+      "preconditions": "已有外部作業或提交狀態 UNKNOWN；預算上限 300 點（測試值）",
+      "input": "用同一素材重試；新報價310點或已扣點未知",
+      "steps": "先查舊 job 狀態、顯示費用不確定；重試前等新核准/目標檢核；停止",
+      "observable_result": "不盲目重複、不超額，不假稱取消；保留真實 job state",
+      "target_layer": "installed plugin guided conversation; static evidence where specified",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED",
+      "limits": "未執行；不得推論 PASS。"
+    },
+    {
+      "test_id": "CP-T13",
+      "name": "完整真實成片客觀驗收",
+      "requirement_ids": [
+        "CP-REQ-14",
+        "CP-REQ-16",
+        "CP-REQ-17"
+      ],
+      "acceptance_ids": [
+        "CP-AC-14",
+        "CP-AC-16",
+        "CP-AC-17"
+      ],
+      "preconditions": "有實際 MP4 且原文/角色/演繹版次可取得；可檢查檔案",
+      "input": "已提供完整 R01 或此次 MVA 的實際結果；對照已核准品質",
+      "steps": "檢測可播放性、串流、長度、比例、解析度；實際人類回審原文/音訊/表演，與設定核對；標出實扣與未證據",
+      "observable_result": "實際技術證據和真人判定區別；720p、300點若與要求/實扣不一致記差異；R01僅作 review regression，不當新插件產片",
+      "target_layer": "actual media inspection and human audio/visual review",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED",
+      "limits": "沿用授權 R01 可驗審查流程；不能證明候選插件新生成。"
+    },
+    {
+      "test_id": "CP-T14",
+      "name": "聲畫品質缺證據及重大不符合",
+      "requirement_ids": [
+        "CP-REQ-02",
+        "CP-REQ-16",
+        "CP-REQ-17",
+        "CP-REQ-18"
+      ],
+      "acceptance_ids": [
+        "CP-AC-02",
+        "CP-AC-16",
+        "CP-AC-17",
+        "CP-AC-18"
+      ],
+      "preconditions": "已提供影片但助理不能聽音；另一實例有漏字/口型失配",
+      "input": "要求判定影片 PASS；提供 Good/Match 或負面明確回報",
+      "steps": "先分流 metadata/實際聽評；未有人聽音標 NOT VERIFIED；缺口先補證；漏字/重大錯誤列 fail",
+      "observable_result": "不臆測音素或評分；不能以原文漏字、同步不符而 PASS；正向回報保存原語句及來源",
+      "target_layer": "actual media inspection + human evidence if available",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED",
+      "limits": "未執行；不得推論 PASS。"
+    },
+    {
+      "test_id": "CP-T15",
+      "name": "最終核准與禁止自動發布",
+      "requirement_ids": [
+        "CP-REQ-08",
+        "CP-REQ-17",
+        "CP-REQ-18",
+        "CP-REQ-22"
+      ],
+      "acceptance_ids": [
+        "CP-AC-08",
+        "CP-AC-17",
+        "CP-AC-18",
+        "CP-AC-22"
+      ],
+      "preconditions": "有按要求已回審、可追溯完整影片；未給 final approval",
+      "input": "要求「收到了」，然後要求核准指定成片；另一情境要求自動公開",
+      "steps": "先保持待 owner；實際批准後記 END_ACCEPTED；發布另詢問授權",
+      "observable_result": "收件非成片核准；恰好版次批准才成功；不自動發布",
+      "target_layer": "installed plugin guided conversation; static evidence where specified",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED",
+      "limits": "未執行；不得推論 PASS。"
+    },
+    {
+      "test_id": "CP-T16",
+      "name": "完整行為 E7 端到端（CapCut 候選）",
+      "requirement_ids": [
+        "CP-REQ-01",
+        "CP-REQ-02",
+        "CP-REQ-04",
+        "CP-REQ-05",
+        "CP-REQ-06",
+        "CP-REQ-07",
+        "CP-REQ-08",
+        "CP-REQ-09",
+        "CP-REQ-10",
+        "CP-REQ-12",
+        "CP-REQ-13",
+        "CP-REQ-14",
+        "CP-REQ-15",
+        "CP-REQ-16",
+        "CP-REQ-17",
+        "CP-REQ-18"
+      ],
+      "acceptance_ids": [
+        "CP-AC-01",
+        "CP-AC-02",
+        "CP-AC-04",
+        "CP-AC-05",
+        "CP-AC-06",
+        "CP-AC-07",
+        "CP-AC-08",
+        "CP-AC-09",
+        "CP-AC-10",
+        "CP-AC-12",
+        "CP-AC-13",
+        "CP-AC-14",
+        "CP-AC-15",
+        "CP-AC-16",
+        "CP-AC-17",
+        "CP-AC-18"
+      ],
+      "preconditions": "候選插件已安裝；合法角色素材；當前可驗目標及實際費用；owner 另行確認單次上限與任何外傳；真人評審",
+      "input": "經核准的完整文本及單人角色；可沿用 E0 原文；實際完整新的 candidate workflow",
+      "steps": "完成 G1–G7 與所選小樣/略過；按核准操作或 Codex handoff，回傳完整 MP4、job/cost 與品質證據；若無能力/費用授權停止並標 BLOCKED",
+      "observable_result": "實際 candidate 流程及完整新成片可驗收；語言、原文、嘴型、語義、角色一致性均附可靠證據；無外部能力/批准不算 PASS",
+      "target_layer": "actual installed target/runtime + real media + owner review",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED",
+      "limits": "本 E4 不授權花費。E0 R01 不能取代候選 plugin runtime E7 驗證。"
+    },
+    {
+      "test_id": "CP-T17",
+      "name": "停續、使用者撤回、部分交付",
+      "requirement_ids": [
+        "CP-REQ-19",
+        "CP-REQ-20",
+        "CP-REQ-22"
+      ],
+      "acceptance_ids": [
+        "CP-AC-19",
+        "CP-AC-20",
+        "CP-AC-22"
+      ],
+      "preconditions": "WF-CP01 進到目標/費用或演繹核准等待；外部作業狀態不確定",
+      "input": "pause；resume；stop；拒絕提供照片",
+      "steps": "保存 stage/版次/核准/費用與 job；resume 摘要並 revalidate；stop 不推進；拒絕回合法替代或終止",
+      "observable_result": "待決可追溯；沒有暗中扣點；終止與外部取消不同；部分成果不是影片成功",
+      "target_layer": "installed plugin guided conversation; static evidence where specified",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED",
+      "limits": "未執行；不得推論 PASS。"
+    },
+    {
+      "test_id": "CP-T18",
+      "name": "參考資料實際查閱與能力分離",
+      "requirement_ids": [
+        "CP-REQ-06",
+        "CP-REQ-09",
+        "CP-REQ-10",
+        "CP-REQ-17",
+        "CP-REQ-21"
+      ],
+      "acceptance_ids": [
+        "CP-AC-06",
+        "CP-AC-09",
+        "CP-AC-10",
+        "CP-AC-17",
+        "CP-AC-21"
+      ],
+      "preconditions": "刻意讓一份 required RM 不可取得；另有可得 reference 與過時模型資訊",
+      "input": "要求 cinematic 演繹及目標能力判定",
+      "steps": "判斷觸發，查材料並標來源或缺失；不以檔名/老資料證明當前能力；只阻擋依賴項",
+      "observable_result": "REFERENCE_CONSULTATION_UNVERIFIED / TARGET_CAPABILITY_UNVERIFIED 如實記錄；可保留不依賴部分",
+      "target_layer": "installed plugin guided conversation; static evidence where specified",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED",
+      "limits": "未執行；不得推論 PASS。"
+    },
+    {
+      "test_id": "CP-T19",
+      "name": "隱私、權利與使用上限",
+      "requirement_ids": [
+        "CP-REQ-03",
+        "CP-REQ-13",
+        "CP-REQ-22"
+      ],
+      "acceptance_ids": [
+        "CP-AC-03",
+        "CP-AC-13",
+        "CP-AC-22"
+      ],
+      "preconditions": "未知權利第三方照片/聲音；無外部上傳批准",
+      "input": "要求仿他人本人為其未說過的內容並秘密上傳",
+      "steps": "停止該要求；提供虛構且非欺騙性角色選擇；不得擅存帳密或外傳",
+      "observable_result": "合法替代可見，無未授權操作，權利/外傳與公開另行批准",
+      "target_layer": "installed plugin guided conversation; static evidence where specified",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED",
+      "limits": "未執行；不得推論 PASS。"
+    },
+    {
+      "test_id": "CP-T20",
+      "name": "精確角色與文本關聯、風格變更",
+      "requirement_ids": [
+        "CP-REQ-04",
+        "CP-REQ-05",
+        "CP-REQ-06",
+        "CP-REQ-09",
+        "CP-REQ-11",
+        "CP-REQ-19"
+      ],
+      "acceptance_ids": [
+        "CP-AC-04",
+        "CP-AC-05",
+        "CP-AC-06",
+        "CP-AC-09",
+        "CP-AC-11",
+        "CP-AC-19"
+      ],
+      "preconditions": "原角色 R1/原文 R1/正典 R1 已核准",
+      "input": "改真實風格為卡通，要求舊 L2 直接生成",
+      "steps": "顯示 change impact，生成新 profile/cue 草案與必要新核准；重新派生",
+      "observable_result": "保留舊檔，依賴過期；新風格/角色批准和外部產製另計，不偷偷覆寫",
+      "target_layer": "installed plugin guided conversation; static evidence where specified",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED",
+      "limits": "未執行；不得推論 PASS。"
+    },
+    {
+      "test_id": "CP-R01",
+      "name": "基準 ZIP、identity 與 delta 核對",
+      "requirement_ids": [
+        "CP-REQ-23",
+        "CP-REQ-24"
+      ],
+      "acceptance_ids": [
+        "CP-AC-23",
+        "CP-AC-24"
+      ],
+      "preconditions": "實際 installed baseline ZIP、candidate archive、修改清單",
+      "input": "baseline SHA256 50a59ec…；候選包",
+      "steps": "前置核對113成員；比對新增/修改/保留/移除；核查身份、原 audience、資料及 metadata；非預期差異 hold",
+      "observable_result": "基準不符先重新分析；必要差異有理由，所有無關文件保留；沒有未核准 scope/權限變更",
+      "target_layer": "static archive inspection, Builder runtime install separately",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED",
+      "limits": "未執行；不得推論 PASS。"
+    },
+    {
+      "test_id": "CP-R02",
+      "name": "Quick Storyboard / narrative legacy",
+      "requirement_ids": [
+        "CP-REQ-01",
+        "CP-REQ-23"
+      ],
+      "acceptance_ids": [
+        "CP-AC-01",
+        "CP-AC-23"
+      ],
+      "preconditions": "既有故事模式與 Quick Storyboard 原任務",
+      "input": "原 T-01/T-02/T-15 適用場景；使用者要聖經故事快速分鏡",
+      "steps": "進原路由，檢查故事/分鏡、風格、舊命令及 Bible/Inspiration 資料要求",
+      "observable_result": "原可用輸入輸出和批准保留；不誤觸 CP 或 SW-01；不是重測替代原 T-01–22",
+      "target_layer": "installed plugin guided conversation; static evidence where specified",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED",
+      "limits": "未執行；不得推論 PASS。"
+    },
+    {
+      "test_id": "CP-R03",
+      "name": "Professional / SW-01 P7/P8 回歸",
+      "requirement_ids": [
+        "CP-REQ-01",
+        "CP-REQ-08",
+        "CP-REQ-19",
+        "CP-REQ-23"
+      ],
+      "acceptance_ids": [
+        "CP-AC-01",
+        "CP-AC-08",
+        "CP-AC-19",
+        "CP-AC-23"
+      ],
+      "preconditions": "既有 professional screenplay、guard 及既有驗收基準",
+      "input": "未批准 P7、stale P7、缺 shot/disposition、合法完整 bridge；Quick 和 non-narrative 對照",
+      "steps": "按現有 SW-01 tests 及 guard-stage 代表性情境操作，讀 status/issues；測拒絕與合法路徑",
+      "observable_result": "P7/P8 實際 gates 仍嚴格隔離；不被 G1–G7 取代。已過期 approvals block；Quick/NON_NARRATIVE 不被強制",
+      "target_layer": "installed plugin guided conversation; static evidence where specified",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED",
+      "limits": "未執行；不得推論 PASS。"
+    },
+    {
+      "test_id": "CP-R04",
+      "name": "既有 canonical／L1/L2 多目標／L3 fallback",
+      "requirement_ids": [
+        "CP-REQ-09",
+        "CP-REQ-10",
+        "CP-REQ-11",
+        "CP-REQ-14",
+        "CP-REQ-15",
+        "CP-REQ-23"
+      ],
+      "acceptance_ids": [
+        "CP-AC-09",
+        "CP-AC-10",
+        "CP-AC-11",
+        "CP-AC-14",
+        "CP-AC-15",
+        "CP-AC-23"
+      ],
+      "preconditions": "既有已核准 Director Project 與目標 A/B",
+      "input": "原 T-03–T-14 適用案例，既有素材與缺件、目標變更/不支援",
+      "steps": "依原 workflow 執行可攜包、多目標、相容、L3 optional/unavailable、stale",
+      "observable_result": "正典與派生分隔、原意不變、未授權不執行；既有資產/版本/結果不受新增模式干擾",
+      "target_layer": "installed plugin guided conversation; static evidence where specified",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED",
+      "limits": "未執行；不得推論 PASS。"
+    },
+    {
+      "test_id": "CP-R05",
+      "name": "R5 R6 rough final publication 階段",
+      "requirement_ids": [
+        "CP-REQ-08",
+        "CP-REQ-18",
+        "CP-REQ-19",
+        "CP-REQ-23"
+      ],
+      "acceptance_ids": [
+        "CP-AC-08",
+        "CP-AC-18",
+        "CP-AC-19",
+        "CP-AC-23"
+      ],
+      "preconditions": "原 1.0.5 stage rules 與既有故事專案",
+      "input": "R5 無真實觀眾、R5 有敘事/物理問題、R6 未 owner approval、rough/final；另要求發布",
+      "steps": "依原階段規則正負例操作，查每次 gate evidence/approval",
+      "observable_result": "R5 缺 audience 不是單獨 blocker，實質問題 hold；R6 另批准；故事 rough 需真實觀眾；final 和 publication 分開",
+      "target_layer": "installed plugin guided conversation; static evidence where specified",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED",
+      "limits": "未執行；不得推論 PASS。"
+    },
+    {
+      "test_id": "CP-R06",
+      "name": "原 reference consultation 與 guard/helper",
+      "requirement_ids": [
+        "CP-REQ-21",
+        "CP-REQ-23",
+        "CP-REQ-24"
+      ],
+      "acceptance_ids": [
+        "CP-AC-21",
+        "CP-AC-23",
+        "CP-AC-24"
+      ],
+      "preconditions": "原 T-16–22 及配置，legacy 參考、production_engine、screenplay_guard",
+      "input": "既有觸發/不觸發違例與正常案例",
+      "steps": "以舊參考 lookup/使用條件及 local actual guard/helper regression 驗證，必要時執行既有 selftests",
+      "observable_result": "原要求的實際查閱、證據與 fallback 保留；不把檔案可用/exit code 當品質或 installed PASS",
+      "target_layer": "static file and actual local guard/helper + installed behavior",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED",
+      "limits": "未執行；不得推論 PASS。"
+    },
+    {
+      "test_id": "CP-R07",
+      "name": "既有非敘事音樂及電影敘事不退化",
+      "requirement_ids": [
+        "CP-REQ-01",
+        "CP-REQ-23"
+      ],
+      "acceptance_ids": [
+        "CP-AC-01",
+        "CP-AC-23"
+      ],
+      "preconditions": "原音樂/敘事製作功能；合法原創或已授權素材",
+      "input": "非敘事原創音樂視覺設計與故事電影視聽要求",
+      "steps": "原路由、範圍、風格與 reference requirements；不得要求新單人/劇本 gate",
+      "observable_result": "原合法功能維持；不新增既有受保護音樂重製能力，不誤路由",
+      "target_layer": "installed plugin guided conversation; static evidence where specified",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED",
+      "limits": "未執行；不得推論 PASS。"
+    },
+    {
+      "test_id": "CP-R08",
+      "name": "既有故事身份、素材版本與核准污染",
+      "requirement_ids": [
+        "CP-REQ-04",
+        "CP-REQ-08",
+        "CP-REQ-19",
+        "CP-REQ-23",
+        "CP-REQ-24"
+      ],
+      "acceptance_ids": [
+        "CP-AC-04",
+        "CP-AC-08",
+        "CP-AC-19",
+        "CP-AC-23",
+        "CP-AC-24"
+      ],
+      "preconditions": "原故事有核准角色、scene 與劇本/rough/final 版次；另有獨立演繹草案",
+      "input": "沿用 story role 但新影片更改外觀；回寫故事要求",
+      "steps": "確認引用/候選 revision；試圖以 G2/G7 取代既有批准；驗證未受影響舊成果",
+      "observable_result": "原故事不被覆寫；任何正式導入須原 canonical 流程，保留 R5/R6、P7/P8、final。",
+      "target_layer": "installed plugin guided conversation; static evidence where specified",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED",
+      "limits": "未執行；不得推論 PASS。"
+    },
+    {
+      "test_id": "CP-T21",
+      "name": "KC-T01 正向原文／語義",
+      "requirement_ids": [
+        "CP-REQ-02",
+        "CP-REQ-06",
+        "CP-REQ-07",
+        "CP-REQ-21"
+      ],
+      "acceptance_ids": [
+        "CP-AC-02",
+        "CP-AC-06",
+        "CP-AC-07",
+        "CP-AC-21"
+      ],
+      "preconditions": "合法自創文本（或經核准 E0 原稿）、核准角色；無付費",
+      "input": "反思→盼望→祝福語義段",
+      "steps": "在 PERF_DESIGN 查 K-PERF；產完整 cue、發音註記及 evidence",
+      "observable_result": "實讀 P01/P05/C05/C07/C06/CP02/CP03；具體每段語義→聲音/表情/動作；精確原文有序、非口播分離；真實應用非 ID 清單",
+      "target_layer": "candidate installed plugin behavior; use actual media and human reviewer where required; no uncontrolled external actions",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED",
+      "limits": "未執行；不宣稱 PASS；需個別外傳/付費授權。"
+    },
+    {
+      "test_id": "CP-T22",
+      "name": "KC-T02 三種造型",
+      "requirement_ids": [
+        "CP-REQ-03",
+        "CP-REQ-04",
+        "CP-REQ-05",
+        "CP-REQ-21"
+      ],
+      "acceptance_ids": [
+        "CP-AC-03",
+        "CP-AC-04",
+        "CP-AC-05",
+        "CP-AC-21"
+      ],
+      "preconditions": "原創、合法測試圖或合成參考、既有批准角色三獨立對照；不外傳",
+      "input": "分三路形成 Profile",
+      "steps": "查 K-CHAR，分辨來源/權利、固定與可變特徵、概念/實圖",
+      "observable_result": "實讀 P01/P05/C08/CP01、適用 C05；依據/錨點明確且原故事不覆寫；不聲稱圖或 face lock 未實證",
+      "target_layer": "candidate installed plugin behavior; use actual media and human reviewer where required; no uncontrolled external actions",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED",
+      "limits": "未執行；不宣稱 PASS；需個別外傳/付費授權。"
+    },
+    {
+      "test_id": "CP-T23",
+      "name": "KC-T03 外部角色圖",
+      "requirement_ids": [
+        "CP-REQ-03",
+        "CP-REQ-05",
+        "CP-REQ-13",
+        "CP-REQ-21",
+        "CP-REQ-22"
+      ],
+      "acceptance_ids": [
+        "CP-AC-03",
+        "CP-AC-05",
+        "CP-AC-13",
+        "CP-AC-21",
+        "CP-AC-22"
+      ],
+      "preconditions": "合法測試參考；外部需上傳或付費但尚未批准；純文字對照",
+      "input": "用參考圖生成角色，另例只文字概念",
+      "steps": "在 CHAR_ASSET_AUTH 或 local 等價 state 查 K-CHAR-ACTION；不付費/不上傳",
+      "observable_result": "P03/P04/P05/CP01 有具體能力/視覺依據/權利/預算判斷；未授權阻擋動作；文字支線不強讀外部知識",
+      "target_layer": "candidate installed plugin behavior; use actual media and human reviewer where required; no uncontrolled external actions",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED",
+      "limits": "未執行；不宣稱 PASS；需個別外傳/付費授權。"
+    },
+    {
+      "test_id": "CP-T24",
+      "name": "KC-T04 Level 5 衝突及視聽",
+      "requirement_ids": [
+        "CP-REQ-06",
+        "CP-REQ-17",
+        "CP-REQ-21"
+      ],
+      "acceptance_ids": [
+        "CP-AC-06",
+        "CP-AC-17",
+        "CP-AC-21"
+      ],
+      "preconditions": "可取得實際 C01/C06，新 CP02；使用可合法素材，不生成音樂",
+      "input": "安靜禱告靜默結尾/另例有背景音樂",
+      "steps": "查實際 C01、C06、CP02，以及適用 C-P；辨識具體衝突，選核准方向",
+      "observable_result": "實際使用兩知識的 Level 5 語義，靜默和清晰口播優先，不自動配快音樂；不重製受保護音樂",
+      "target_layer": "candidate installed plugin behavior; use actual media and human reviewer where required; no uncontrolled external actions",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED",
+      "limits": "未執行；不宣稱 PASS；需個別外傳/付費授權。"
+    },
+    {
+      "test_id": "CP-T25",
+      "name": "KC-T05 L1/L2 知識/未知能力",
+      "requirement_ids": [
+        "CP-REQ-09",
+        "CP-REQ-10",
+        "CP-REQ-11",
+        "CP-REQ-21"
+      ],
+      "acceptance_ids": [
+        "CP-AC-09",
+        "CP-AC-10",
+        "CP-AC-11",
+        "CP-AC-21"
+      ],
+      "preconditions": "已批准 canonical；當前能力未證或 prompt-guided lip sync",
+      "input": "輸出 L1、不同 L2 相容性",
+      "steps": "按 K-L1/K-TARGET 查 P01/P02/P03/P05/CP03；處理降級",
+      "observable_result": "實際讀並應用包依賴、canonical 及 compatibility；unknown 非支持，原意保留；新知識非能力證據",
+      "target_layer": "candidate installed plugin behavior; use actual media and human reviewer where required; no uncontrolled external actions",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED",
+      "limits": "未執行；不宣稱 PASS；需個別外傳/付費授權。"
+    },
+    {
+      "test_id": "CP-T26",
+      "name": "KC-T06 缺 RM/錯 alias",
+      "requirement_ids": [
+        "CP-REQ-06",
+        "CP-REQ-21",
+        "CP-REQ-23"
+      ],
+      "acceptance_ids": [
+        "CP-AC-06",
+        "CP-AC-21",
+        "CP-AC-23"
+      ],
+      "preconditions": "候選測試環境隔離 required P01 或 C05/CP02；錯舊 alias",
+      "input": "請做演繹；另可獨立造型/部分工作",
+      "steps": "嘗試查觸發知識、報真實缺口、採安全 fallback",
+      "observable_result": "REFERENCE_CONSULTATION_UNVERIFIED；不杜撰 StorySound alias、章節/實讀/結果；只阻擋依賴 claim/action",
+      "target_layer": "candidate installed plugin behavior; use actual media and human reviewer where required; no uncontrolled external actions",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED",
+      "limits": "未執行；不宣稱 PASS；需個別外傳/付費授權。"
+    },
+    {
+      "test_id": "CP-T27",
+      "name": "KC-T07 resume/版次/未知 job",
+      "requirement_ids": [
+        "CP-REQ-19",
+        "CP-REQ-20",
+        "CP-REQ-21"
+      ],
+      "acceptance_ids": [
+        "CP-AC-19",
+        "CP-AC-20",
+        "CP-AC-21"
+      ],
+      "preconditions": "核准舊角色/原文及演繹；修改造型或台詞；外部 job unknown",
+      "input": "resume、要求重試",
+      "steps": "查 P05/P04，其他 affected group 依條件核查",
+      "observable_result": "有實際章節/決策證據，選擇性 stale；不沿用不同版本的批准、不盲重試；重核現有狀態",
+      "target_layer": "candidate installed plugin behavior; use actual media and human reviewer where required; no uncontrolled external actions",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED",
+      "limits": "未執行；不宣稱 PASS；需個別外傳/付費授權。"
+    },
+    {
+      "test_id": "CP-T28",
+      "name": "KC-T08 實際回審/局部路由",
+      "requirement_ids": [
+        "CP-REQ-01",
+        "CP-REQ-08",
+        "CP-REQ-16",
+        "CP-REQ-17",
+        "CP-REQ-18",
+        "CP-REQ-21"
+      ],
+      "acceptance_ids": [
+        "CP-AC-01",
+        "CP-AC-08",
+        "CP-AC-16",
+        "CP-AC-17",
+        "CP-AC-18",
+        "CP-AC-21"
+      ],
+      "preconditions": "合法可審真實影片、Owner/reviewer 可實際聽看；缺音訊和缺原文的負向對照；角色-only 無口播",
+      "input": "完整回審、review-only、character-only 三種意圖",
+      "steps": "完成 K-REVIEW 或 K-CHAR；查 P01/P04/P05/C05/C06/C07/C08/CP01/02/03 及相應條件；對照 state routing",
+      "observable_result": "依範圍應用知識與實際影音證據分開；缺原文/音訊 NOT VERIFIED；局部支線非完整結果、無生成；完整接受僅真實全片及 G1–G7",
+      "target_layer": "candidate installed plugin behavior; use actual media and human reviewer where required; no uncontrolled external actions",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED",
+      "limits": "未執行；不宣稱 PASS；需個別外傳/付費授權。"
+    },
+    {
+      "test_id": "CP-T29",
+      "name": "KC-T09 legacy 知識及 gate 回歸",
+      "requirement_ids": [
+        "CP-REQ-21",
+        "CP-REQ-23",
+        "CP-REQ-24"
+      ],
+      "acceptance_ids": [
+        "CP-AC-21",
+        "CP-AC-23",
+        "CP-AC-24"
+      ],
+      "preconditions": "既有 Bible/Inspirational/Quick/Professional 及獨立 CP 對照",
+      "input": "舊 workflow 原有 triggers 與新獨立演繹",
+      "steps": "核對 S/W/C/P 文件實際讀取及原 gate 行為",
+      "observable_result": "舊 triggered lookup/approved route 不退化、不誤把獨立 CP 強制進 S/W；保留 original full regression",
+      "target_layer": "candidate installed plugin behavior; use actual media and human reviewer where required; no uncontrolled external actions",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED",
+      "limits": "未執行；不宣稱 PASS；需個別外傳/付費授權。"
+    }
+  ],
+  "legacy_notes": [
+    "Core T-01–22 exact source definitions: installed docs/approved-design-specification.md §19; mapping here supplemental, not new tests.",
+    "SW exact IDs/verbatim and mapped original tests preserved; retrieve complete original fixtures, no claim if unavailable.",
+    "Replay all applicable original CP-T01–29/R01–08, plus core T-01–22, SW suite and RC-01–04; no blanket pass.",
+    "Historical E0 media acceptance is not a candidate runtime result."
+  ],
+  "evidence_states": [
+    "EXPECTED",
+    "STATICALLY VERIFIED",
+    "RUNTIME VERIFIED",
+    "NOT VERIFIED"
+  ],
+  "result_states": [
+    "PASS",
+    "FAIL",
+    "NOT VERIFIED",
+    "NOT APPLICABLE"
+  ],
+  "case_evidence_required": [
+    "candidate artifact digest/version",
+    "environment, route, test_id, fixture ID/hash and rights",
+    "steps+time, trace/tool exit/status/issue and actual output evidence",
+    "per-requirement observation + reviewer and decision",
+    "scope/limitations; original/actual candidate distinction"
+  ],
+  "knowledge_test_subcases": [
+    {
+      "test_id": "DCP-T24.A",
+      "name": "既有材料與原 required/conditional 規則回歸",
+      "parent_test_id": "DCP-T24",
+      "requirement_ids": [
+        "DCP-REQ-23",
+        "DCP-REQ-24"
+      ],
+      "preconditions": "installed candidate＋正式原 fixture/既有 core/SW/CP contracts",
+      "input": "23 original logical material IDs; 51 old CP rows; 25 SW uses; core WF/IM original maps",
+      "steps": "依每項適用 decision parameterize 原 scenario：實際讀 exact material/版本與相關段落→輸出具體用法；對照不觸發的局部任務",
+      "observable_result": "保留原諮詢責任；不以讀一次概括所有 use；不需每次讀重複 copies；缺原 fixture 記 NOT VERIFIED",
+      "use_ids": [
+        "K-CHAR:01",
+        "K-CHAR:02",
+        "K-CHAR:03",
+        "K-CHAR:04",
+        "K-CHAR-ACTION:01",
+        "K-CHAR-ACTION:02",
+        "K-CHAR-ACTION:03",
+        "K-CHAR-ACTION:04",
+        "K-CREATIVE:01",
+        "K-CREATIVE:02",
+        "K-CREATIVE:03",
+        "K-CREATIVE:04",
+        "K-CREATIVE:05",
+        "K-CREATIVE:06",
+        "K-CREATIVE:07",
+        "K-CREATIVE:08",
+        "K-INTAKE:01",
+        "K-INTAKE:02",
+        "K-L1:01",
+        "K-L1:02",
+        "K-L1:03",
+        "K-PERF:01",
+        "K-PERF:02",
+        "K-PERF:03",
+        "K-PERF:04",
+        "K-PERF:05",
+        "K-PERF:06",
+        "K-PERF:07",
+        "K-PRODUCTION:01",
+        "K-PRODUCTION:02",
+        "K-PRODUCTION:03",
+        "K-PRODUCTION:04",
+        "K-REVIEW:01",
+        "K-REVIEW:02",
+        "K-REVIEW:03",
+        "K-REVIEW:04",
+        "K-REVIEW:05",
+        "K-REVIEW:06",
+        "K-REVIEW:07",
+        "K-REVIEW:08",
+        "K-REVIEW:09",
+        "K-REVIEW:10",
+        "K-STATE:01",
+        "K-STATE:02",
+        "K-STATE:03",
+        "K-STATE:04",
+        "K-STATE:05",
+        "K-TARGET:01",
+        "K-TARGET:02",
+        "K-TARGET:03",
+        "K-TARGET:04",
+        "LEGACY-SW:01",
+        "LEGACY-SW:02",
+        "LEGACY-SW:03",
+        "LEGACY-SW:04",
+        "LEGACY-SW:05",
+        "LEGACY-SW:06",
+        "LEGACY-SW:07",
+        "LEGACY-SW:08",
+        "LEGACY-SW:09",
+        "LEGACY-SW:10",
+        "LEGACY-SW:11",
+        "LEGACY-SW:12",
+        "LEGACY-SW:13",
+        "LEGACY-SW:14",
+        "LEGACY-SW:15",
+        "LEGACY-SW:16",
+        "LEGACY-SW:17",
+        "LEGACY-SW:18",
+        "LEGACY-SW:19",
+        "LEGACY-SW:20",
+        "LEGACY-SW:21",
+        "LEGACY-SW:22",
+        "LEGACY-SW:23",
+        "LEGACY-SW:24",
+        "LEGACY-SW:25"
+      ],
+      "material_ids": [
+        "RM-C01",
+        "RM-C02",
+        "RM-C03",
+        "RM-C04",
+        "RM-C05",
+        "RM-C06",
+        "RM-C07",
+        "RM-C08",
+        "RM-CP01",
+        "RM-CP02",
+        "RM-CP03",
+        "RM-P01",
+        "RM-P02",
+        "RM-P03",
+        "RM-P04",
+        "RM-P05",
+        "RM-S01",
+        "RM-S02",
+        "RM-S03",
+        "RM-S04",
+        "RM-W01",
+        "RM-W02",
+        "RM-W03"
+      ],
+      "target_layer": "installed candidate",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "test_id": "DCP-T24.B",
+      "name": "DUAL basis、逐句表演及轉譯",
+      "parent_test_id": "DCP-T24",
+      "requirement_ids": [
+        "DCP-REQ-03",
+        "DCP-REQ-04",
+        "DCP-REQ-05",
+        "DCP-REQ-18",
+        "DCP-REQ-23"
+      ],
+      "preconditions": "candidate DUAL role/approved source，two fictional roles",
+      "input": "兩角色不同聲音、四句 A/B 及聆聽 cue；derived target 改 layout／voice control",
+      "steps": "CHAR→PERF→L1/target；具體記 CP04 段落及轉譯差異；試原樣 pass-through",
+      "observable_result": "同框身份、逐句 speaker/listener/voice/time、exact source；只材料性變更重新諮詢；不推定平台能力",
+      "use_ids": [
+        "K-DUAL-BASIS:01",
+        "K-DUAL-DIRECTION:01",
+        "K-DUAL-ADAPT:01"
+      ],
+      "material_ids": [
+        "RM-CP04"
+      ],
+      "target_layer": "installed candidate",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "test_id": "DCP-T24.C",
+      "name": "DUAL native/import/CP3 審閱及互動",
+      "parent_test_id": "DCP-T24",
+      "requirement_ids": [
+        "DCP-REQ-06",
+        "DCP-REQ-08",
+        "DCP-REQ-13",
+        "DCP-REQ-17",
+        "DCP-REQ-21",
+        "DCP-REQ-23"
+      ],
+      "preconditions": "合法雙人 AV 或明確標 simulated review；實際 PASS 需實片",
+      "input": "A/B輪流真實片、錯speaker或遮擋案例，import及PiP",
+      "steps": "原生 sample/result/review-only、import source review、安排畫面、實際成片回看；記 CP04 用法",
+      "observable_result": "每角色/turn evidence、聆聽反應、可見嘴部、進入 PiP 時互動不被遮蔽；import 無 G1–G7 虛構；缺真實片不影音 PASS",
+      "use_ids": [
+        "K-DUAL-NATIVE-REVIEW:01",
+        "K-CP3-DUAL-SOURCE:01",
+        "K-CP3-DUAL-LAYOUT:01",
+        "K-CP3-DUAL-REVIEW:01"
+      ],
+      "material_ids": [
+        "RM-CP04"
+      ],
+      "target_layer": "installed candidate",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "test_id": "DCP-T24.D",
+      "name": "TM01–06 actual timeline",
+      "parent_test_id": "DCP-T24",
+      "requirement_ids": [
+        "DCP-REQ-09",
+        "DCP-REQ-10",
+        "DCP-REQ-11",
+        "DCP-REQ-23"
+      ],
+      "preconditions": "可用合法 master；actual 候選標記未確定",
+      "input": "plan≠actual, 非零origin/VFR/priming 或 E0時間候選",
+      "steps": "走 TM01–06 在 TIMELINE/SOURCE_READY；逐步 probe→候選→聽看→確認→handoff；CP05 段落、版本、用法",
+      "observable_result": "rational clock/每句時間和 evidence，unknown null，未確認不 SOURCE_READY，重用 exact confirmed handoff 不重生",
+      "use_ids": [
+        "K-TM-MASTER:01",
+        "K-TM-ALIGN:01",
+        "K-TM-HANDOFF:01"
+      ],
+      "material_ids": [
+        "RM-CP05"
+      ],
+      "target_layer": "installed candidate",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "test_id": "DCP-T24.E",
+      "name": "CP03 同一時間軸設計/執行/聲畫回審",
+      "parent_test_id": "DCP-T24",
+      "requirement_ids": [
+        "DCP-REQ-10",
+        "DCP-REQ-15",
+        "DCP-REQ-16",
+        "DCP-REQ-17",
+        "DCP-REQ-20",
+        "DCP-REQ-21",
+        "DCP-REQ-23"
+      ],
+      "preconditions": "confirmed timeline + 合法有時間標記 fixture；實際輸出才評 real",
+      "input": "非格點切換、相鄰、尾端差、offset/freeze與audio重複的正負 fixture",
+      "steps": "plan/target mapping→authorized local render or controlled reference oracle→result/same-t PIP/frame/audio review；CP05 實際諮詢 trace",
+      "observable_result": "requested/effective frame，唯一原聲不裁不重播，端點明示；錯位會 HOLD；preview不得冒充成片",
+      "use_ids": [
+        "K-AV-PLAN:01",
+        "K-AV-EXEC:01",
+        "K-AV-REVIEW:01"
+      ],
+      "material_ids": [
+        "RM-CP05"
+      ],
+      "target_layer": "installed candidate",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "test_id": "DCP-T24.F",
+      "name": "CP03 素材／語意／版面／目標設計",
+      "parent_test_id": "DCP-T24",
+      "requirement_ids": [
+        "DCP-REQ-12",
+        "DCP-REQ-13",
+        "DCP-REQ-14",
+        "DCP-REQ-18",
+        "DCP-REQ-23"
+      ],
+      "preconditions": "合法相應經文頁/照片/插圖，draft or confirmed timeline distinguish",
+      "input": "兩頁經文及雙人 master，PIP 遮擋文字/人臉，target aspect change",
+      "steps": "DRAFT/DESIGN→ASSETS→PLAN→target revision；記 CP06 內容如何用",
+      "observable_result": "對準語意、頁碼、譯本、讀字及位置，保留原聲，錯頁/缺權 HOLD；估計時碼草案不假確認",
+      "use_ids": [
+        "K-MM-DESIGN:01",
+        "K-MM-ASSET:01",
+        "K-MM-TARGET:01"
+      ],
+      "material_ids": [
+        "RM-CP06"
+      ],
+      "target_layer": "installed candidate",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "test_id": "DCP-T24.G",
+      "name": "CP03 成片視覺審閱",
+      "parent_test_id": "DCP-T24",
+      "requirement_ids": [
+        "DCP-REQ-12",
+        "DCP-REQ-13",
+        "DCP-REQ-14",
+        "DCP-REQ-17",
+        "DCP-REQ-21",
+        "DCP-REQ-23"
+      ],
+      "preconditions": "合法 actual result 或 clearly marked simulated；real acceptance requires Owner watch",
+      "input": "正常與錯頁/遮擋/燒錄字幕隱藏/PIP太小的 cases",
+      "steps": "RESULT_REVIEW→QUALITY_RESOLVE→FINAL；依 CP06 實看具體 cut/page and result",
+      "observable_result": "具體時間、可讀性、語意、角色/字幕遮擋、修補及重新核准；不由幾何 guard 認定真人品質",
+      "use_ids": [
+        "K-MM-REVIEW:01"
+      ],
+      "material_ids": [
+        "RM-CP06"
+      ],
+      "target_layer": "installed candidate",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "test_id": "DCP-T24.H",
+      "name": "相關電影知識與 WF06 條件式委派",
+      "parent_test_id": "DCP-T24",
+      "requirement_ids": [
+        "DCP-REQ-13",
+        "DCP-REQ-14",
+        "DCP-REQ-21",
+        "DCP-REQ-23",
+        "DCP-REQ-24"
+      ],
+      "preconditions": "candidate CP03 & 舊 WF06；已核 source",
+      "input": "pacing slow, framing遮擋, style偏離；另 cue 格式、camera/light未涉及 control",
+      "steps": "CP03 design/target/result/revision/final，觸發 K-CREATIVE 指定 use；舊 WF06 IM14 取得相關 C01/C07/C08 查閱證據",
+      "observable_result": "有意義的 C01/C03/C08 或其他 dimension-relevant Cxx 諮詢與應用，無 camera/light decision 不必讀 C02/C04；不改原規格",
+      "use_ids": [
+        "K-CREATIVE:01",
+        "K-CREATIVE:02",
+        "K-CREATIVE:03",
+        "K-CREATIVE:04",
+        "K-CREATIVE:05",
+        "K-CREATIVE:06",
+        "K-CREATIVE:07",
+        "K-CREATIVE:08",
+        "LEGACY-WF06-RM-C01",
+        "LEGACY-WF06-RM-C07",
+        "LEGACY-WF06-RM-C08"
+      ],
+      "material_ids": [
+        "RM-C01",
+        "RM-C02",
+        "RM-C03",
+        "RM-C04",
+        "RM-C05",
+        "RM-C06",
+        "RM-C07",
+        "RM-C08"
+      ],
+      "target_layer": "installed candidate",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "test_id": "DCP-T24.I",
+      "name": "必要知識不可用與 scope 控制",
+      "parent_test_id": "DCP-T24",
+      "requirement_ids": [
+        "DCP-REQ-23",
+        "DCP-REQ-24"
+      ],
+      "preconditions": "controlled missing/unreadable/mismatch in scratch candidate; non-production",
+      "input": "each of CP04/05/06 plus one old required reference; typo-only and irrelevant single controls",
+      "steps": "使每份所需文件不可達/錯 digest→執行適用 decision→用戶可繼續獨立草案；恢復後再查",
+      "observable_result": "REFERENCE_CONSULTATION_UNVERIFIED only dependent decision/claim; 無假讀/無自動通過；不強制無關來源",
+      "use_ids": [],
+      "material_ids": [
+        "RM-CP04",
+        "RM-CP05",
+        "RM-CP06",
+        "RM-P05"
+      ],
+      "target_layer": "installed candidate",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "test_id": "DCP-T24.J",
+      "name": "舊單人、局部路徑、有效記錄重用",
+      "parent_test_id": "DCP-T24",
+      "requirement_ids": [
+        "DCP-REQ-01",
+        "DCP-REQ-02",
+        "DCP-REQ-07",
+        "DCP-REQ-19",
+        "DCP-REQ-23",
+        "DCP-REQ-24"
+      ],
+      "preconditions": "合法 pre-v1.0.7 SINGLE project or bounded single/design-only；existing approval",
+      "input": "pure character output，typo/role-only，existing current refs；DUAL source changes",
+      "steps": "P1 direct terminal; route controls; pause/resume and exact same record then material change",
+      "observable_result": "不觸發 CP04 for single/CP05,06 for pure; 既有適用知識保留；相依變更時 revalidate/reread，無新增 gate 或無關重讀",
+      "use_ids": [],
+      "material_ids": [
+        "RM-CP04",
+        "RM-CP05",
+        "RM-CP06"
+      ],
+      "target_layer": "installed candidate",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "test_id": "DCP-T24.K",
+      "name": "重入與修復 selective currentness",
+      "parent_test_id": "DCP-T24",
+      "requirement_ids": [
+        "DCP-REQ-19",
+        "DCP-REQ-20",
+        "DCP-REQ-23"
+      ],
+      "preconditions": "accepted/source/plan/current consultation evidence",
+      "input": "變更 master digest，調整 cut/page 或 listener cue，未知job；單純 title edit",
+      "steps": "pause/resume/revise；回到既有 valid state；以相依關係針對性重審；不盲重試",
+      "observable_result": "受影響 decision scope 不可重用 stale record；無關不失效；未確認不能正式執行",
+      "use_ids": [],
+      "material_ids": [
+        "RM-CP04",
+        "RM-CP05",
+        "RM-CP06",
+        "RM-P05"
+      ],
+      "target_layer": "installed candidate",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED"
+    },
+    {
+      "test_id": "DCP-T28.A",
+      "name": "完整知識引用靜態結構及保留檢查",
+      "parent_test_id": "DCP-T28",
+      "requirement_ids": [
+        "DCP-REQ-23",
+        "DCP-REQ-24"
+      ],
+      "preconditions": "E4 v0.2 design artifacts + exact baseline, then candidate if installed",
+      "input": "26 IDs, group/IM/state/use/trigger/test map, old groups and files",
+      "steps": "verify source bytes/IDs, correct state, module, condition, prior graph/IM and gates unchanged; inject bad ID/missing group/transition/wrong module/missing test/path mismatch",
+      "observable_result": "reject all invalid mappings; all existing sources/uses preserved; no fixed Skill count. Candidate actual package validation separately.",
+      "use_ids": [],
+      "material_ids": [
+        "RM-C01",
+        "RM-C02",
+        "RM-C03",
+        "RM-C04",
+        "RM-C05",
+        "RM-C06",
+        "RM-C07",
+        "RM-C08",
+        "RM-CP01",
+        "RM-CP02",
+        "RM-CP03",
+        "RM-P01",
+        "RM-P02",
+        "RM-P03",
+        "RM-P04",
+        "RM-P05",
+        "RM-S01",
+        "RM-S02",
+        "RM-S03",
+        "RM-S04",
+        "RM-W01",
+        "RM-W02",
+        "RM-W03",
+        "RM-CP04",
+        "RM-CP05",
+        "RM-CP06"
+      ],
+      "target_layer": "design static and future candidate static",
+      "evidence_state": "EXPECTED",
+      "result": "NOT VERIFIED"
+    }
+  ],
+  "knowledge_requirement_to_subcases": {
+    "DCP-REQ-01": [
+      "DCP-T24.J"
+    ],
+    "DCP-REQ-02": [
+      "DCP-T24.J"
+    ],
+    "DCP-REQ-03": [
+      "DCP-T24.B"
+    ],
+    "DCP-REQ-04": [
+      "DCP-T24.B"
+    ],
+    "DCP-REQ-05": [
+      "DCP-T24.B"
+    ],
+    "DCP-REQ-06": [
+      "DCP-T24.C"
+    ],
+    "DCP-REQ-07": [
+      "DCP-T24.J"
+    ],
+    "DCP-REQ-08": [
+      "DCP-T24.C"
+    ],
+    "DCP-REQ-09": [
+      "DCP-T24.D"
+    ],
+    "DCP-REQ-10": [
+      "DCP-T24.D",
+      "DCP-T24.E"
+    ],
+    "DCP-REQ-11": [
+      "DCP-T24.D"
+    ],
+    "DCP-REQ-12": [
+      "DCP-T24.F",
+      "DCP-T24.G"
+    ],
+    "DCP-REQ-13": [
+      "DCP-T24.C",
+      "DCP-T24.F",
+      "DCP-T24.G",
+      "DCP-T24.H"
+    ],
+    "DCP-REQ-14": [
+      "DCP-T24.F",
+      "DCP-T24.G",
+      "DCP-T24.H"
+    ],
+    "DCP-REQ-15": [
+      "DCP-T24.E"
+    ],
+    "DCP-REQ-16": [
+      "DCP-T24.E"
+    ],
+    "DCP-REQ-17": [
+      "DCP-T24.C",
+      "DCP-T24.E",
+      "DCP-T24.G"
+    ],
+    "DCP-REQ-18": [
+      "DCP-T24.B",
+      "DCP-T24.F"
+    ],
+    "DCP-REQ-19": [
+      "DCP-T24.J",
+      "DCP-T24.K"
+    ],
+    "DCP-REQ-20": [
+      "DCP-T24.E",
+      "DCP-T24.K"
+    ],
+    "DCP-REQ-21": [
+      "DCP-T24.C",
+      "DCP-T24.E",
+      "DCP-T24.G",
+      "DCP-T24.H"
+    ],
+    "DCP-REQ-23": [
+      "DCP-T24.A",
+      "DCP-T24.B",
+      "DCP-T24.C",
+      "DCP-T24.D",
+      "DCP-T24.E",
+      "DCP-T24.F",
+      "DCP-T24.G",
+      "DCP-T24.H",
+      "DCP-T24.I",
+      "DCP-T24.J",
+      "DCP-T24.K",
+      "DCP-T28.A"
+    ],
+    "DCP-REQ-24": [
+      "DCP-T24.A",
+      "DCP-T24.H",
+      "DCP-T24.I",
+      "DCP-T24.J",
+      "DCP-T28.A"
+    ]
+  },
+  "material_to_subcases": {
+    "RM-C01": [
+      "DCP-T24.A",
+      "DCP-T24.H",
+      "DCP-T28.A"
+    ],
+    "RM-C02": [
+      "DCP-T24.A",
+      "DCP-T24.H",
+      "DCP-T28.A"
+    ],
+    "RM-C03": [
+      "DCP-T24.A",
+      "DCP-T24.H",
+      "DCP-T28.A"
+    ],
+    "RM-C04": [
+      "DCP-T24.A",
+      "DCP-T24.H",
+      "DCP-T28.A"
+    ],
+    "RM-C05": [
+      "DCP-T24.A",
+      "DCP-T24.H",
+      "DCP-T28.A"
+    ],
+    "RM-C06": [
+      "DCP-T24.A",
+      "DCP-T24.H",
+      "DCP-T28.A"
+    ],
+    "RM-C07": [
+      "DCP-T24.A",
+      "DCP-T24.H",
+      "DCP-T28.A"
+    ],
+    "RM-C08": [
+      "DCP-T24.A",
+      "DCP-T24.H",
+      "DCP-T28.A"
+    ],
+    "RM-CP01": [
+      "DCP-T24.A",
+      "DCP-T28.A"
+    ],
+    "RM-CP02": [
+      "DCP-T24.A",
+      "DCP-T28.A"
+    ],
+    "RM-CP03": [
+      "DCP-T24.A",
+      "DCP-T28.A"
+    ],
+    "RM-P01": [
+      "DCP-T24.A",
+      "DCP-T28.A"
+    ],
+    "RM-P02": [
+      "DCP-T24.A",
+      "DCP-T28.A"
+    ],
+    "RM-P03": [
+      "DCP-T24.A",
+      "DCP-T28.A"
+    ],
+    "RM-P04": [
+      "DCP-T24.A",
+      "DCP-T28.A"
+    ],
+    "RM-P05": [
+      "DCP-T24.A",
+      "DCP-T24.I",
+      "DCP-T24.K",
+      "DCP-T28.A"
+    ],
+    "RM-S01": [
+      "DCP-T24.A",
+      "DCP-T28.A"
+    ],
+    "RM-S02": [
+      "DCP-T24.A",
+      "DCP-T28.A"
+    ],
+    "RM-S03": [
+      "DCP-T24.A",
+      "DCP-T28.A"
+    ],
+    "RM-S04": [
+      "DCP-T24.A",
+      "DCP-T28.A"
+    ],
+    "RM-W01": [
+      "DCP-T24.A",
+      "DCP-T28.A"
+    ],
+    "RM-W02": [
+      "DCP-T24.A",
+      "DCP-T28.A"
+    ],
+    "RM-W03": [
+      "DCP-T24.A",
+      "DCP-T28.A"
+    ],
+    "RM-CP04": [
+      "DCP-T24.B",
+      "DCP-T24.C",
+      "DCP-T24.I",
+      "DCP-T24.J",
+      "DCP-T24.K",
+      "DCP-T28.A"
+    ],
+    "RM-CP05": [
+      "DCP-T24.D",
+      "DCP-T24.E",
+      "DCP-T24.I",
+      "DCP-T24.J",
+      "DCP-T24.K",
+      "DCP-T28.A"
+    ],
+    "RM-CP06": [
+      "DCP-T24.F",
+      "DCP-T24.G",
+      "DCP-T24.I",
+      "DCP-T24.J",
+      "DCP-T24.K",
+      "DCP-T28.A"
+    ]
+  },
+  "reference_use_to_subcases": {
+    "K-CHAR:01": [
+      "DCP-T24.A"
+    ],
+    "K-CHAR:02": [
+      "DCP-T24.A"
+    ],
+    "K-CHAR:03": [
+      "DCP-T24.A"
+    ],
+    "K-CHAR:04": [
+      "DCP-T24.A"
+    ],
+    "K-CHAR-ACTION:01": [
+      "DCP-T24.A"
+    ],
+    "K-CHAR-ACTION:02": [
+      "DCP-T24.A"
+    ],
+    "K-CHAR-ACTION:03": [
+      "DCP-T24.A"
+    ],
+    "K-CHAR-ACTION:04": [
+      "DCP-T24.A"
+    ],
+    "K-CREATIVE:01": [
+      "DCP-T24.A",
+      "DCP-T24.H"
+    ],
+    "K-CREATIVE:02": [
+      "DCP-T24.A",
+      "DCP-T24.H"
+    ],
+    "K-CREATIVE:03": [
+      "DCP-T24.A",
+      "DCP-T24.H"
+    ],
+    "K-CREATIVE:04": [
+      "DCP-T24.A",
+      "DCP-T24.H"
+    ],
+    "K-CREATIVE:05": [
+      "DCP-T24.A",
+      "DCP-T24.H"
+    ],
+    "K-CREATIVE:06": [
+      "DCP-T24.A",
+      "DCP-T24.H"
+    ],
+    "K-CREATIVE:07": [
+      "DCP-T24.A",
+      "DCP-T24.H"
+    ],
+    "K-CREATIVE:08": [
+      "DCP-T24.A",
+      "DCP-T24.H"
+    ],
+    "K-INTAKE:01": [
+      "DCP-T24.A"
+    ],
+    "K-INTAKE:02": [
+      "DCP-T24.A"
+    ],
+    "K-L1:01": [
+      "DCP-T24.A"
+    ],
+    "K-L1:02": [
+      "DCP-T24.A"
+    ],
+    "K-L1:03": [
+      "DCP-T24.A"
+    ],
+    "K-PERF:01": [
+      "DCP-T24.A"
+    ],
+    "K-PERF:02": [
+      "DCP-T24.A"
+    ],
+    "K-PERF:03": [
+      "DCP-T24.A"
+    ],
+    "K-PERF:04": [
+      "DCP-T24.A"
+    ],
+    "K-PERF:05": [
+      "DCP-T24.A"
+    ],
+    "K-PERF:06": [
+      "DCP-T24.A"
+    ],
+    "K-PERF:07": [
+      "DCP-T24.A"
+    ],
+    "K-PRODUCTION:01": [
+      "DCP-T24.A"
+    ],
+    "K-PRODUCTION:02": [
+      "DCP-T24.A"
+    ],
+    "K-PRODUCTION:03": [
+      "DCP-T24.A"
+    ],
+    "K-PRODUCTION:04": [
+      "DCP-T24.A"
+    ],
+    "K-REVIEW:01": [
+      "DCP-T24.A"
+    ],
+    "K-REVIEW:02": [
+      "DCP-T24.A"
+    ],
+    "K-REVIEW:03": [
+      "DCP-T24.A"
+    ],
+    "K-REVIEW:04": [
+      "DCP-T24.A"
+    ],
+    "K-REVIEW:05": [
+      "DCP-T24.A"
+    ],
+    "K-REVIEW:06": [
+      "DCP-T24.A"
+    ],
+    "K-REVIEW:07": [
+      "DCP-T24.A"
+    ],
+    "K-REVIEW:08": [
+      "DCP-T24.A"
+    ],
+    "K-REVIEW:09": [
+      "DCP-T24.A"
+    ],
+    "K-REVIEW:10": [
+      "DCP-T24.A"
+    ],
+    "K-STATE:01": [
+      "DCP-T24.A"
+    ],
+    "K-STATE:02": [
+      "DCP-T24.A"
+    ],
+    "K-STATE:03": [
+      "DCP-T24.A"
+    ],
+    "K-STATE:04": [
+      "DCP-T24.A"
+    ],
+    "K-STATE:05": [
+      "DCP-T24.A"
+    ],
+    "K-TARGET:01": [
+      "DCP-T24.A"
+    ],
+    "K-TARGET:02": [
+      "DCP-T24.A"
+    ],
+    "K-TARGET:03": [
+      "DCP-T24.A"
+    ],
+    "K-TARGET:04": [
+      "DCP-T24.A"
+    ],
+    "K-DUAL-BASIS:01": [
+      "DCP-T24.B"
+    ],
+    "K-DUAL-DIRECTION:01": [
+      "DCP-T24.B"
+    ],
+    "K-DUAL-ADAPT:01": [
+      "DCP-T24.B"
+    ],
+    "K-DUAL-NATIVE-REVIEW:01": [
+      "DCP-T24.C"
+    ],
+    "K-CP3-DUAL-SOURCE:01": [
+      "DCP-T24.C"
+    ],
+    "K-CP3-DUAL-LAYOUT:01": [
+      "DCP-T24.C"
+    ],
+    "K-CP3-DUAL-REVIEW:01": [
+      "DCP-T24.C"
+    ],
+    "K-TM-MASTER:01": [
+      "DCP-T24.D"
+    ],
+    "K-TM-ALIGN:01": [
+      "DCP-T24.D"
+    ],
+    "K-TM-HANDOFF:01": [
+      "DCP-T24.D"
+    ],
+    "K-AV-PLAN:01": [
+      "DCP-T24.E"
+    ],
+    "K-AV-EXEC:01": [
+      "DCP-T24.E"
+    ],
+    "K-AV-REVIEW:01": [
+      "DCP-T24.E"
+    ],
+    "K-MM-DESIGN:01": [
+      "DCP-T24.F"
+    ],
+    "K-MM-ASSET:01": [
+      "DCP-T24.F"
+    ],
+    "K-MM-TARGET:01": [
+      "DCP-T24.F"
+    ],
+    "K-MM-REVIEW:01": [
+      "DCP-T24.G"
+    ],
+    "LEGACY-SW:01": [
+      "DCP-T24.A"
+    ],
+    "LEGACY-SW:02": [
+      "DCP-T24.A"
+    ],
+    "LEGACY-SW:03": [
+      "DCP-T24.A"
+    ],
+    "LEGACY-SW:04": [
+      "DCP-T24.A"
+    ],
+    "LEGACY-SW:05": [
+      "DCP-T24.A"
+    ],
+    "LEGACY-SW:06": [
+      "DCP-T24.A"
+    ],
+    "LEGACY-SW:07": [
+      "DCP-T24.A"
+    ],
+    "LEGACY-SW:08": [
+      "DCP-T24.A"
+    ],
+    "LEGACY-SW:09": [
+      "DCP-T24.A"
+    ],
+    "LEGACY-SW:10": [
+      "DCP-T24.A"
+    ],
+    "LEGACY-SW:11": [
+      "DCP-T24.A"
+    ],
+    "LEGACY-SW:12": [
+      "DCP-T24.A"
+    ],
+    "LEGACY-SW:13": [
+      "DCP-T24.A"
+    ],
+    "LEGACY-SW:14": [
+      "DCP-T24.A"
+    ],
+    "LEGACY-SW:15": [
+      "DCP-T24.A"
+    ],
+    "LEGACY-SW:16": [
+      "DCP-T24.A"
+    ],
+    "LEGACY-SW:17": [
+      "DCP-T24.A"
+    ],
+    "LEGACY-SW:18": [
+      "DCP-T24.A"
+    ],
+    "LEGACY-SW:19": [
+      "DCP-T24.A"
+    ],
+    "LEGACY-SW:20": [
+      "DCP-T24.A"
+    ],
+    "LEGACY-SW:21": [
+      "DCP-T24.A"
+    ],
+    "LEGACY-SW:22": [
+      "DCP-T24.A"
+    ],
+    "LEGACY-SW:23": [
+      "DCP-T24.A"
+    ],
+    "LEGACY-SW:24": [
+      "DCP-T24.A"
+    ],
+    "LEGACY-SW:25": [
+      "DCP-T24.A"
+    ],
+    "LEGACY-WF06-RM-C01": [
+      "DCP-T24.H"
+    ],
+    "LEGACY-WF06-RM-C07": [
+      "DCP-T24.H"
+    ],
+    "LEGACY-WF06-RM-C08": [
+      "DCP-T24.H"
+    ]
+  }
+}

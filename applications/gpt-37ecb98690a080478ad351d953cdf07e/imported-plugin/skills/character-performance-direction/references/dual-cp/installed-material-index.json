@@ -1,0 +1,162 @@
+{
+  "materials": {
+    "RM-C01": {
+      "owner_relative_path": "references/RM-C01_visual_rhythm_support_module.md",
+      "owner_skill": "cinematic-direction-quality",
+      "path": "skills/cinematic-direction-quality/references/RM-C01_visual_rhythm_support_module.md",
+      "sha256": "89369beb529ad933e4f8e66181a06054f82aeaf12825b56586f6acf284c703be"
+    },
+    "RM-C02": {
+      "owner_relative_path": "references/RM-C02_camera_techniques_glossary.md",
+      "owner_skill": "cinematic-direction-quality",
+      "path": "skills/cinematic-direction-quality/references/RM-C02_camera_techniques_glossary.md",
+      "sha256": "553fc28b1bb5b431ddabe889872efe270e21bf255f35c96b9fb1ef0d4c8187ca"
+    },
+    "RM-C03": {
+      "owner_relative_path": "references/RM-C03_storyboard_composition_reference.md",
+      "owner_skill": "cinematic-direction-quality",
+      "path": "skills/cinematic-direction-quality/references/RM-C03_storyboard_composition_reference.md",
+      "sha256": "d8eab29365fe3652ea27104399038e2969402e392174e0281f6d387057bbd958"
+    },
+    "RM-C04": {
+      "owner_relative_path": "references/RM-C04_cinematic_lighting_mood_reference.md",
+      "owner_skill": "cinematic-direction-quality",
+      "path": "skills/cinematic-direction-quality/references/RM-C04_cinematic_lighting_mood_reference.md",
+      "sha256": "acead014b4a802ff69a347bf446362db07d3d26c2e629cfa5186a917b522ae2e"
+    },
+    "RM-C05": {
+      "owner_relative_path": "references/RM-C05_character_acting_reference.md",
+      "owner_skill": "cinematic-direction-quality",
+      "path": "skills/cinematic-direction-quality/references/RM-C05_character_acting_reference.md",
+      "sha256": "388cf093698265ab8a6d44d74cbf35314d2f2bec0bedefe753f14c40d80ce918"
+    },
+    "RM-C06": {
+      "owner_relative_path": "references/RM-C06_sound_music_cues_reference.md",
+      "owner_skill": "cinematic-direction-quality",
+      "path": "skills/cinematic-direction-quality/references/RM-C06_sound_music_cues_reference.md",
+      "sha256": "c0bd0fd2243dffe0e5304d32d68be25c55f4442f7806e10a1f580693b58246cd"
+    },
+    "RM-C07": {
+      "owner_relative_path": "references/RM-C07_dialogue_script_support_guide.md",
+      "owner_skill": "cinematic-direction-quality",
+      "path": "skills/cinematic-direction-quality/references/RM-C07_dialogue_script_support_guide.md",
+      "sha256": "911a88aa9a4d6b594b97c4233cb53ef5e10c9498fa541ba15f2f38ccbc389495"
+    },
+    "RM-C08": {
+      "owner_relative_path": "references/RM-C08_visual_style_options_reference.md",
+      "owner_skill": "cinematic-direction-quality",
+      "path": "skills/cinematic-direction-quality/references/RM-C08_visual_style_options_reference.md",
+      "sha256": "6447a81443b0e35492b2d313bf9135a1639e38831d24a308eb4df35bd0cfe02f"
+    },
+    "RM-CP01": {
+      "owner_relative_path": "references/E4.1_Knowledge_A_Character_Design_Visual_Continuity_v0.1.md",
+      "owner_skill": "character-performance-direction",
+      "path": "skills/character-performance-direction/references/E4.1_Knowledge_A_Character_Design_Visual_Continuity_v0.1.md",
+      "sha256": "f29472d4df9a288c0c78597ca48a22903a3d5eccee006304308a60a922027129"
+    },
+    "RM-CP02": {
+      "owner_relative_path": "references/E4.1_Knowledge_B_Semantic_Speech_Expressive_Performance_v0.1.md",
+      "owner_skill": "character-performance-direction",
+      "path": "skills/character-performance-direction/references/E4.1_Knowledge_B_Semantic_Speech_Expressive_Performance_v0.1.md",
+      "sha256": "ffe1fc807dc2c51929c4a6da4741022629d86c9d2c4d39bba7e2ba7be41e525b"
+    },
+    "RM-CP03": {
+      "owner_relative_path": "references/E4.1_Knowledge_C_Audiovisual_Performance_Quality_Review_v0.1.md",
+      "owner_skill": "character-performance-direction",
+      "path": "skills/character-performance-direction/references/E4.1_Knowledge_C_Audiovisual_Performance_Quality_Review_v0.1.md",
+      "sha256": "dd4cea46a9a989f9c940e830beff7fd8ce6ee741a5e5fc1affe7a4fefe29d208"
+    },
+    "RM-CP04": {
+      "owner_relative_path": "references/dual-cp/RM-CP04_Dual_Dialogue_Performance.md",
+      "owner_skill": "character-performance-direction",
+      "path": "skills/character-performance-direction/references/dual-cp/RM-CP04_Dual_Dialogue_Performance.md",
+      "sha256": "2094ffcc35532c7ff9c53e39119b2d1fb00eb62342f7bc49cf96d46e92ca9e81"
+    },
+    "RM-CP05": {
+      "owner_relative_path": "references/dual-cp/RM-CP05_Actual_Master_Timeline_and_AV_Continuity.md",
+      "owner_skill": "character-performance-direction",
+      "path": "skills/character-performance-direction/references/dual-cp/RM-CP05_Actual_Master_Timeline_and_AV_Continuity.md",
+      "sha256": "6f3f6de633e6dad8bb7d16c4c8b34237a85eaa6f580782ed2dab1e17d049512a"
+    },
+    "RM-CP06": {
+      "owner_relative_path": "references/dual-cp/RM-CP06_Multimedia_Visual_Composition.md",
+      "owner_skill": "character-performance-direction",
+      "path": "skills/character-performance-direction/references/dual-cp/RM-CP06_Multimedia_Visual_Composition.md",
+      "sha256": "3ce1ad60c4077152aebcc0ff2486dead7470dad0936adb99d9a0f322472587a3"
+    },
+    "RM-P01": {
+      "owner_relative_path": "references/RM-P01_canonical_production_specification_standard.md",
+      "owner_skill": "production-spec-packaging",
+      "path": "skills/production-spec-packaging/references/RM-P01_canonical_production_specification_standard.md",
+      "sha256": "3a9c270ebbed207475a1943fb44db302726f56749d30cf68cc428bdaf6a0f428"
+    },
+    "RM-P02": {
+      "owner_relative_path": "references/RM-P02_portable_production_package_standard.md",
+      "owner_skill": "production-spec-packaging",
+      "path": "skills/production-spec-packaging/references/RM-P02_portable_production_package_standard.md",
+      "sha256": "62b0e900be8fee0013d7db4476521bcb5cd800a270491faed438377c55bfbd45"
+    },
+    "RM-P03": {
+      "owner_relative_path": "references/RM-P03_target_capability_adaptation_standard.md",
+      "owner_skill": "target-capability-adaptation",
+      "path": "skills/target-capability-adaptation/references/RM-P03_target_capability_adaptation_standard.md",
+      "sha256": "55cb17de9295d99824d5843fc821a93c3e9431781f05b02639ffac469390aad2"
+    },
+    "RM-P04": {
+      "owner_relative_path": "references/RM-P04_production_execution_result_contract.md",
+      "owner_skill": "production-execution-review",
+      "path": "skills/production-execution-review/references/RM-P04_production_execution_result_contract.md",
+      "sha256": "e3925c8b799b35a6762f609e691de401f5d05b1b4af7c4abb341b2db402e9a75"
+    },
+    "RM-P05": {
+      "owner_relative_path": "references/RM-P05_project_state_asset_provenance_standard.md",
+      "owner_skill": "director-orchestrator-state",
+      "path": "skills/director-orchestrator-state/references/RM-P05_project_state_asset_provenance_standard.md",
+      "sha256": "1b73fa6896374f7226fed13ced8fa26779914578de2c39d13b34c14ebee681d7"
+    },
+    "RM-S01": {
+      "owner_relative_path": "references/RM-S01_bible_story_templates_list.md",
+      "owner_skill": "story-and-creative-development",
+      "path": "skills/story-and-creative-development/references/RM-S01_bible_story_templates_list.md",
+      "sha256": "2c2c0f84e86dd6c2c6ced31dd926e686fb7b6f325576eeb26d59ffe9aa902259"
+    },
+    "RM-S02": {
+      "owner_relative_path": "references/RM-S02_bible_story_template_rubric.md",
+      "owner_skill": "story-and-creative-development",
+      "path": "skills/story-and-creative-development/references/RM-S02_bible_story_template_rubric.md",
+      "sha256": "bba95fb28d6bb8536d2907e4acbb6ec5cbb7d0187e0d4c57ba131c28eedff2c8"
+    },
+    "RM-S03": {
+      "owner_relative_path": "references/RM-S03_inspirational_story_templates_list.md",
+      "owner_skill": "story-and-creative-development",
+      "path": "skills/story-and-creative-development/references/RM-S03_inspirational_story_templates_list.md",
+      "sha256": "c3016d5a0d5f3bff093fd6972efe2824cf0966031da3026845f3acdfbea84416"
+    },
+    "RM-S04": {
+      "owner_relative_path": "references/RM-S04_inspirational_story_rubric.md",
+      "owner_skill": "story-and-creative-development",
+      "path": "skills/story-and-creative-development/references/RM-S04_inspirational_story_rubric.md",
+      "sha256": "3eb9494827e82e7341032ca8a82c31114a7c37dbe2d7805a4194c3894dd2222b"
+    },
+    "RM-W01": {
+      "owner_relative_path": "references/RM-W01_Professional_Screenwriting_Fundamentals_v0.3.1_FDR-01_DRAFT.md",
+      "owner_skill": "professional-screenwriting",
+      "path": "skills/professional-screenwriting/references/RM-W01_Professional_Screenwriting_Fundamentals_v0.3.1_FDR-01_DRAFT.md",
+      "sha256": "bcc19b4fb62f6c82196e9b31cb8063f6cae193552e80cc40fd46090106c50b4c"
+    },
+    "RM-W02": {
+      "owner_relative_path": "references/RM-W02_Dramatic_Storytelling_and_Dialogue_v0.3.2_RIC-01_DRAFT.md",
+      "owner_skill": "professional-screenwriting",
+      "path": "skills/professional-screenwriting/references/RM-W02_Dramatic_Storytelling_and_Dialogue_v0.3.2_RIC-01_DRAFT.md",
+      "sha256": "4703476af7435fabfe0577d4bf28c6a2cddca47f2d736af346e8040e58b401d1"
+    },
+    "RM-W03": {
+      "owner_relative_path": "references/RM-W03_Screenplay_Evaluation_and_Controlled_Revision_v0.3.2_RIC-01_DRAFT.md",
+      "owner_skill": "professional-screenwriting",
+      "path": "skills/professional-screenwriting/references/RM-W03_Screenplay_Evaluation_and_Controlled_Revision_v0.3.2_RIC-01_DRAFT.md",
+      "sha256": "3c6ebd9f6574b9a47ccb3b1d0633e66e1bd4eef669a89e26384cbda620f1596b"
+    }
+  },
+  "new_material_rights": "DEC-E5 approved exact private-plugin distribution.",
+  "schema": "storyspirit-material-index-v1"
+}

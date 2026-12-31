@@ -1,10 +1,10 @@
 {
-  "file_count_excluding_manifest": 122,
+  "file_count_excluding_manifest": 137,
   "files": [
     {
       "path": ".codex-plugin/plugin.json",
-      "sha256": "0b12d183c50396a8af43bb3d1143d9646009749b0912de5be6d83e96851fa453",
-      "size": 2135
+      "sha256": "a010599ae85e171b079df24564088cd8a0868f4ecdfa6d878bf08946a5db00aa",
+      "size": 2345
     },
     {
       "path": "assets/gpt-icon.png",
@@ -15,6 +15,21 @@
       "path": "assets/verification/e5-silent-test.mp4",
       "sha256": "bfa3e0eb623a7c6f893c5da439df5bfc4784b46365715fea91c515af9ebcffb1",
       "size": 5039
+    },
+    {
+      "path": "docs/DUAL-CP-acceptance-matrix.json",
+      "sha256": "ed52886be1ed256126522c56139c673fe85ae5f8ba16cc9b8db5cc40b0b9e466",
+      "size": 137404
+    },
+    {
+      "path": "docs/DUAL-CP-approved-specification.md",
+      "sha256": "0666fd0f53cdddff13d7edec23ca9c7e410b8d43fb7cf7348f2458b7cdf81ed4",
+      "size": 28207
+    },
+    {
+      "path": "docs/DUAL-CP-requirement-traceability.json",
+      "sha256": "5370ba9359e5fef14977531ba21527a60d35bca3a031b9677adbe2d9ef9698ce",
+      "size": 95201
     },
     {
       "path": "docs/acceptance-tests.md",
@@ -208,8 +223,8 @@
     },
     {
       "path": "plugin.json",
-      "sha256": "3caf8749948c192e525638cb6aff54ed8e7fdbe827b4deddb319e3a6a1d9f495",
-      "size": 2415
+      "sha256": "8afe5639405b4af13c26c762ce1b7f09281f133e39becc818bd1785f719156a3",
+      "size": 2503
     },
     {
       "path": "scripts/production_engine.py",
@@ -228,13 +243,13 @@
     },
     {
       "path": "skills/character-performance-direction/SKILL.md",
-      "sha256": "6ac2c514c5e9073191f82a95a8bae5f2b9258afca1802864ef43b09cd3cf446a",
-      "size": 5820
+      "sha256": "748a022770c531c0a1b9d76ca926b3e08eb194df124462fff9a6bedb9c0dcfd4",
+      "size": 10624
     },
     {
       "path": "skills/character-performance-direction/agents/openai.yaml",
-      "sha256": "c38fcc1cc91435a119f1cd11ed6f2f652bce9f4fa9557970c4b9e06b5b74d12b",
-      "size": 241
+      "sha256": "be5b772b78f6db2e3da0080278e94432041f5e2f6de0d44abf0f3c81fb6958ed",
+      "size": 209
     },
     {
       "path": "skills/character-performance-direction/references/E3_Vibe_Character_Performance_Director_Delta_Behavioral_Design_v0.1.md",
@@ -275,6 +290,51 @@
       "path": "skills/character-performance-direction/references/consultation-bindings.json",
       "sha256": "fbe91b6ae1ff5181c88b60c945f279a19e52e8c0ce429c3a026d5f77de964b90",
       "size": 45139
+    },
+    {
+      "path": "skills/character-performance-direction/references/dual-cp/RM-CP04_Dual_Dialogue_Performance.md",
+      "sha256": "2094ffcc35532c7ff9c53e39119b2d1fb00eb62342f7bc49cf96d46e92ca9e81",
+      "size": 2451
+    },
+    {
+      "path": "skills/character-performance-direction/references/dual-cp/RM-CP05_Actual_Master_Timeline_and_AV_Continuity.md",
+      "sha256": "6f3f6de633e6dad8bb7d16c4c8b34237a85eaa6f580782ed2dab1e17d049512a",
+      "size": 2432
+    },
+    {
+      "path": "skills/character-performance-direction/references/dual-cp/RM-CP06_Multimedia_Visual_Composition.md",
+      "sha256": "3ce1ad60c4077152aebcc0ff2486dead7470dad0936adb99d9a0f322472587a3",
+      "size": 2395
+    },
+    {
+      "path": "skills/character-performance-direction/references/dual-cp/installed-material-index.json",
+      "sha256": "1a379d5a4e2b293f79ba96a85a28188a3f0f4f64f0e4beac6575ec7dda29c78a",
+      "size": 9626
+    },
+    {
+      "path": "skills/character-performance-direction/references/dual-cp/knowledge-behavior-registry.json",
+      "sha256": "24409995c15f64eda0fb3ab97ac4e026177e2bb00fddfb16fa43753914cdf0e2",
+      "size": 513028
+    },
+    {
+      "path": "skills/character-performance-direction/references/dual-cp/operation-contracts.json",
+      "sha256": "6d7538331fc8fd9c112925490ddf0ee25370fd265d1789549b036b58472005c9",
+      "size": 75367
+    },
+    {
+      "path": "skills/character-performance-direction/references/dual-cp/operation-records.md",
+      "sha256": "d64f2e3ec8981ee8be38fca23f77fba5fd2946b5c16b13d13a98120e7caeb2be",
+      "size": 3424
+    },
+    {
+      "path": "skills/character-performance-direction/references/dual-cp/wf-cp01.json",
+      "sha256": "947780d06df98e0f7cc3a52c82fd8e57cfb0a0f7fc7e45d27ea06197721e1883",
+      "size": 275637
+    },
+    {
+      "path": "skills/character-performance-direction/references/dual-cp/wf-cp03.json",
+      "sha256": "ed9b2d96908883a764683d5738e418d95254e9b9ca0e9415d221c21e793d0f0f",
+      "size": 172306
     },
     {
       "path": "skills/cinematic-direction-quality/SKILL.md",
@@ -343,8 +403,8 @@
     },
     {
       "path": "skills/director-orchestrator-state/SKILL.md",
-      "sha256": "ec38bff65400679d279ce216a8a423fcc09c670f5c9357d644b76c7cfe848e02",
-      "size": 7987
+      "sha256": "ff696f1fde00d674b02a7655ee91a1cfd76eac7f7fe62e62960663ac0167c762",
+      "size": 11325
     },
     {
       "path": "skills/director-orchestrator-state/agents/openai.yaml",
@@ -368,8 +428,8 @@
     },
     {
       "path": "skills/production-execution-review/SKILL.md",
-      "sha256": "50b0c37f0333023e38e201fb042f91c38fcae28cef99685bcb321a23009b9fff",
-      "size": 8053
+      "sha256": "2f4ffb2736e9088225cdd8588715b27d4e9c6f6fecdf2cd8964591c7fd70436f",
+      "size": 11914
     },
     {
       "path": "skills/production-execution-review/agents/openai.yaml",
@@ -433,8 +493,8 @@
     },
     {
       "path": "skills/production-spec-packaging/SKILL.md",
-      "sha256": "2317dbb997f85464e7a7a0a131d586af55cf9b3ebad4cebc6ca8fbda4395b937",
-      "size": 3642
+      "sha256": "4683a476d30589a872bbcd31461630d77208d8fa2c5e5617a1ff704fc89c6467",
+      "size": 6256
     },
     {
       "path": "skills/production-spec-packaging/agents/openai.yaml",
@@ -473,8 +533,8 @@
     },
     {
       "path": "skills/professional-screenwriting/SKILL.md",
-      "sha256": "ba868f713d5f82a4a3740a3ee52415ff1e7ff670d20f633781fa191e6572a42e",
-      "size": 7628
+      "sha256": "0c11a7e9a498bb4eac32f76430f77afe3347d3ca287900d8c8c5beb4a1900917",
+      "size": 8180
     },
     {
       "path": "skills/professional-screenwriting/agents/openai.yaml",
@@ -573,8 +633,8 @@
     },
     {
       "path": "skills/target-capability-adaptation/SKILL.md",
-      "sha256": "85edec6543192e7c591cbcbfbb0e9151b93b6fc6ebecf72da610c8d1e47f3ac7",
-      "size": 3625
+      "sha256": "0ec61ad61a4f40a795d5c4f85866ca1c727bcd19b7bf41f230707b6b82f9bcd5",
+      "size": 6429
     },
     {
       "path": "skills/target-capability-adaptation/agents/openai.yaml",
@@ -610,6 +670,21 @@
       "path": "tools/cp_checks.py",
       "sha256": "578a5dbb29902effbbe5d2f6b4dbdbf317eae968d3ceb701b3b5f42f96032732",
       "size": 12281
+    },
+    {
+      "path": "tools/dual_cp_checks.py",
+      "sha256": "03a0affec30dd77e5c5142f430068f5909ae16d2bb2cc8a5d7f917e65f57fae0",
+      "size": 17659
+    },
+    {
+      "path": "tools/dual_cp_media.py",
+      "sha256": "3e699e72e402fbcd60a68fb8a2e977c839a7487c7b635a59d74db7e1f142f969",
+      "size": 9606
+    },
+    {
+      "path": "tools/production_state_json.py",
+      "sha256": "43309d1522286d0bed51a31f21b6d6b6bfee7fa2b77d7cc4b9a0401fe305f25b",
+      "size": 1846
     }
   ]
 }

@@ -1,0 +1,58 @@
+{
+  "additional_notices_required": false,
+  "archive_sha256": "374712bcf46481c45334071afaa0185145c946d49a7b172d7c8cc78a53800a83",
+  "baseline_manifest_sha256": "65811ce0d5ff1715f4d26f60103fa43e872b26809edf04af032ccdb52a5e0ee7",
+  "baseline_marketplace_commit": "eee996404fe2e454b801f12f5e168bb6c7d34c65",
+  "baseline_tree_sha256": "e438a495666832da5c8f56eb4f1460905c31d813401b65b0d9e420eb7973c802",
+  "baseline_version": "1.0.6",
+  "delta_tool_contracts_sha256": "b661e3ac969ff1eadf051a7c2ea0a0a636fd1764e67c6fb9899b145e73eb19e7",
+  "delta_tool_count": 20,
+  "effective_inventory_sha256": "d5ec9d7dc2d6aa9b331e80f8fba2f2aeba94f35e1d9c62b51ad9154e374bab3e",
+  "effective_tool_count": 28,
+  "imported_tree_sha256": "5785625d4264006ff6be8aa3de63465c8d3c33555b66afd1877b67dde0858789",
+  "installed_runtime": "NOT VERIFIED",
+  "license": "MIT",
+  "marketplace_id": "obvious-one",
+  "sidecar_sha256": "15b722f0cc6b3531df437f31f6d7b0cb4ef9b59918e46666394158c5de77ebdc",
+  "status": "APPROVED",
+  "supporting_executables": [
+    {
+      "path": "docs/guard-stage-acceptance.py",
+      "role": "BUNDLED_TEST_UTILITY",
+      "sha256": "23148e8c3580fbd04db914f1f900dd9fb162f06ccdbe6d37440757173400ebd8",
+      "size": 6102
+    },
+    {
+      "path": "scripts/reference_consultation_probe.py",
+      "role": "BUNDLED_TEST_UTILITY",
+      "sha256": "ff9040a864d00ad7a3cfc734530a02c17e3fc7c8ab154e335eb9fa4cc7384b7d",
+      "size": 2208
+    },
+    {
+      "path": "skills/director-orchestrator-state/scripts/production_engine.py",
+      "role": "RUNTIME_HELPER",
+      "sha256": "8e30843103335cc79b6002e0bf43b47fa29b7c13b85f36e4007efd407e15c546",
+      "size": 3818
+    },
+    {
+      "path": "skills/production-execution-review/scripts/production_engine.py",
+      "role": "RUNTIME_HELPER",
+      "sha256": "8e30843103335cc79b6002e0bf43b47fa29b7c13b85f36e4007efd407e15c546",
+      "size": 3818
+    },
+    {
+      "path": "skills/production-spec-packaging/scripts/production_engine.py",
+      "role": "RUNTIME_HELPER",
+      "sha256": "8e30843103335cc79b6002e0bf43b47fa29b7c13b85f36e4007efd407e15c546",
+      "size": 3818
+    },
+    {
+      "path": "skills/target-capability-adaptation/scripts/production_engine.py",
+      "role": "RUNTIME_HELPER",
+      "sha256": "8e30843103335cc79b6002e0bf43b47fa29b7c13b85f36e4007efd407e15c546",
+      "size": 3818
+    }
+  ],
+  "target_runtime": "CODEX",
+  "zip_files": 140
+}

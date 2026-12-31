@@ -32,3 +32,7 @@ When local command execution and bundled-file access are available, follow [the 
 ## Requirement ownership
 
 SW-REQ-01..09, SW-REQ-11..16, SW-REQ-19..34; SW-REQ-10, SW-REQ-17, SW-REQ-18 are shared with the existing director and production Skills.
+
+## Preserved guard bindings
+
+Keep the existing P7 and P8 contracts. Use `screenplay-guard-p7`, `screenplay-guard-p8-entry`, `screenplay-guard-p8-draft`, `screenplay-guard-bridge` and `screenplay-guard-revision` for their corresponding exact stage, bridge and revision checks. Each tool uses the direct-local command in the [guard runtime contract](references/Screenplay_Guard_Runtime_Contract.md), reads JSON from stdin and returns its existing JSON result to this Skill. Do not infer stage approval or a successful resume from the guard's existence.
