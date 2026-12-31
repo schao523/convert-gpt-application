@@ -1,0 +1,2511 @@
+{
+  "requirements": [
+    {
+      "change": "add",
+      "id": "DCP-REQ-01",
+      "implementation_paths": [
+        "skills/director-orchestrator-state/SKILL.md",
+        "tools/dual_cp_checks.py"
+      ],
+      "knowledge_subcase_ids": [
+        "DCP-T24.J"
+      ],
+      "proposed_owners": [
+        "director-orchestrator-state"
+      ],
+      "routing_or_operation": "workflow-projection",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#DCP-REQ-01",
+      "test_ids": [
+        "DCP-T01",
+        "DCP-T03",
+        "DCP-T04",
+        "DCP-T27",
+        "DCP-T30"
+      ],
+      "verbatim": "\u5171\u7528 WF-CP01\u3001\u4fdd\u7559 G1\u2013G7\uff1bmode \u8207 task scope \u5206\u96e2\uff0c\u660e\u78ba\u9078 SINGLE/DUAL\uff1b\u672a\u9078\u4e0d\u731c\u3002",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "add",
+      "id": "DCP-REQ-02",
+      "implementation_paths": [
+        "skills/director-orchestrator-state/SKILL.md",
+        "tools/dual_cp_checks.py"
+      ],
+      "knowledge_subcase_ids": [
+        "DCP-T24.J"
+      ],
+      "proposed_owners": [
+        "director-orchestrator-state"
+      ],
+      "routing_or_operation": "workflow-projection",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#DCP-REQ-02",
+      "test_ids": [
+        "DCP-T01",
+        "DCP-T04",
+        "DCP-T20",
+        "DCP-T30"
+      ],
+      "verbatim": "\u820a\u55ae\u4eba\u5c08\u6848\u6309\u539f\u7248\u672c\u8cc7\u6599\u76f8\u5bb9\u8b80\u53d6\uff0c\u4e0d\u8b8a\u66f4\u6709\u6548\u63a5\u53d7\u3001\u539f\u59cb bytes \u6216\u5f37\u5236\u91cd\u65b0\u751f\u6210\uff0f\u88dc actual timeline\u3002",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "add",
+      "id": "DCP-REQ-03",
+      "implementation_paths": [
+        "skills/character-performance-direction/SKILL.md",
+        "tools/dual_cp_checks.py"
+      ],
+      "knowledge_subcase_ids": [
+        "DCP-T24.B"
+      ],
+      "proposed_owners": [
+        "character-performance-direction"
+      ],
+      "routing_or_operation": "speaker-turns",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#DCP-REQ-03",
+      "test_ids": [
+        "DCP-T03",
+        "DCP-T05",
+        "DCP-T06",
+        "DCP-T30"
+      ],
+      "verbatim": "DUAL \u9650\u5169\u500b distinct stable speaker IDs \u53ca\u5404\u81ea\u89d2\u8272\u3001\u8072\u97f3\u3001\u8a9e\u6c23\u3001\u8868\u60c5\u57fa\u6e96\u3002",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "add",
+      "id": "DCP-REQ-04",
+      "implementation_paths": [
+        "skills/character-performance-direction/SKILL.md",
+        "tools/dual_cp_checks.py"
+      ],
+      "knowledge_subcase_ids": [
+        "DCP-T24.B"
+      ],
+      "proposed_owners": [
+        "character-performance-direction"
+      ],
+      "routing_or_operation": "speaker-turns",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#DCP-REQ-04",
+      "test_ids": [
+        "DCP-T03",
+        "DCP-T05",
+        "DCP-T06",
+        "DCP-T24"
+      ],
+      "verbatim": "\u6bcf\u53e5 stable ID\u3001exact text \u6216\u5df2\u6279\u51c6\u6539\u7de8\u3001speaker\u3001planned start/end\u3001\u6f14\u7e79\u6307\u5c0e\u53ca listener gaze/expression/action\uff1b\u4f9d\u8a9e\u610f\u4fdd\u7559\u5167\u5bb9\u53ca\u9806\u5e8f\u3002",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "add",
+      "id": "DCP-REQ-05",
+      "implementation_paths": [
+        "skills/character-performance-direction/SKILL.md",
+        "tools/dual_cp_checks.py"
+      ],
+      "knowledge_subcase_ids": [
+        "DCP-T24.B"
+      ],
+      "proposed_owners": [
+        "character-performance-direction"
+      ],
+      "routing_or_operation": "speaker-turns",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#DCP-REQ-05",
+      "test_ids": [
+        "DCP-T03",
+        "DCP-T05",
+        "DCP-T06",
+        "DCP-T11"
+      ],
+      "verbatim": "planned turns \u4e0d\u91cd\u758a\u3001\u4e0d\u9006\u5e8f\u3001\u4e0d\u8d85\u754c\uff1b\u672a\u77e5\u5be6\u6e2c\u4e0d\u586b\uff1bplan \u8207 actual \u5206\u96e2\u3002",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "add",
+      "id": "DCP-REQ-06",
+      "implementation_paths": [
+        "skills/production-execution-review/SKILL.md",
+        "tools/dual_cp_checks.py"
+      ],
+      "knowledge_subcase_ids": [
+        "DCP-T24.C"
+      ],
+      "proposed_owners": [
+        "production-execution-review"
+      ],
+      "routing_or_operation": "av-evidence",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#DCP-REQ-06",
+      "test_ids": [
+        "DCP-T03",
+        "DCP-T07",
+        "DCP-T29"
+      ],
+      "verbatim": "\u771f\u5be6\u540c\u6846\u96d9\u4eba\u5f71\u97f3 G7 \u5be9\u67e5\u5305\u542b\u5169\u4eba\u8f2a\u6d41\u3001\u8072\u7dda\u3001\u53ef\u898b\u8aaa\u8a71\u8005\u53e3\u578b\u3001\u8046\u807d\u8005\u81ea\u7136\u53cd\u61c9\u3001\u5b8c\u6574\u53f0\u8a5e\uff1b\u7d50\u69cb\u901a\u904e\u4e0d\u4ee3\u8868\u5f71\u97f3\u901a\u904e\u3002",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "add",
+      "id": "DCP-REQ-07",
+      "implementation_paths": [
+        "skills/director-orchestrator-state/SKILL.md",
+        "tools/dual_cp_checks.py"
+      ],
+      "knowledge_subcase_ids": [
+        "DCP-T24.J"
+      ],
+      "proposed_owners": [
+        "director-orchestrator-state"
+      ],
+      "routing_or_operation": "workflow-projection",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#DCP-REQ-07",
+      "test_ids": [
+        "DCP-T01",
+        "DCP-T02",
+        "DCP-T03",
+        "DCP-T04",
+        "DCP-T23",
+        "DCP-T30"
+      ],
+      "verbatim": "\u7d14\u4eba\u7269\u53ef\u5b8c\u6210 END_ACCEPTED\uff1b\u53ef\u53e6\u958b CP03\uff0c\u4e0d\u6539\u539f\u6210\u529f\u7d42\u614b\u4e14\u4e0d\u65b0\u589e G8\u3002",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "add",
+      "id": "DCP-REQ-08",
+      "implementation_paths": [
+        "skills/character-performance-direction/SKILL.md",
+        "tools/dual_cp_checks.py"
+      ],
+      "knowledge_subcase_ids": [
+        "DCP-T24.C"
+      ],
+      "proposed_owners": [
+        "character-performance-direction"
+      ],
+      "routing_or_operation": "source-readiness",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#DCP-REQ-08",
+      "test_ids": [
+        "DCP-T08",
+        "DCP-T09",
+        "DCP-T10"
+      ],
+      "verbatim": "\u5408\u6cd5\u65e2\u6709 single/dual \u532f\u5165\uff0c\u5be6\u969b\u4f86\u6e90 readiness\uff0fmode\uff0f\u6b0a\u5229\uff0f\u5f71\u97f3\u5be9\u67e5\uff0c\u4e0d\u5192\u5145\u539f\u751f G1\u2013G7 \u6216\u672a\u6709\u7684\u539f\u7a3f\u3002",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "add",
+      "id": "DCP-REQ-09",
+      "implementation_paths": [
+        "skills/character-performance-direction/SKILL.md",
+        "tools/dual_cp_checks.py"
+      ],
+      "knowledge_subcase_ids": [
+        "DCP-T24.D"
+      ],
+      "proposed_owners": [
+        "character-performance-direction"
+      ],
+      "routing_or_operation": "master-timeline",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#DCP-REQ-09",
+      "test_ids": [
+        "DCP-T02",
+        "DCP-T03",
+        "DCP-T08",
+        "DCP-T09",
+        "DCP-T11",
+        "DCP-T24"
+      ],
+      "verbatim": "ActualMasterTimeline \u6bcf\u53e5\u5be6\u969b speaker/start/end/\u8b49\u64da\u8207 revision\uff1b\u53ef\u9760\u807d\u770b\u53ca Owner \u78ba\u8a8d\uff0cASR/energy/plan \u4e0d\u53ef\u81ea\u52d5\u63d0\u5347\u3002",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "add",
+      "id": "DCP-REQ-10",
+      "implementation_paths": [
+        "skills/production-execution-review/SKILL.md",
+        "tools/dual_cp_checks.py"
+      ],
+      "knowledge_subcase_ids": [
+        "DCP-T24.D",
+        "DCP-T24.E"
+      ],
+      "proposed_owners": [
+        "production-execution-review"
+      ],
+      "routing_or_operation": "media-clock",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#DCP-REQ-10",
+      "test_ids": [
+        "DCP-T02",
+        "DCP-T03",
+        "DCP-T08",
+        "DCP-T12",
+        "DCP-T13"
+      ],
+      "verbatim": "\u5171\u540c\u6709\u6548 presentation clock\u3001\u539f\u59cb PTS/timebase\u3001\u5be6\u969b coverage\u3001priming/padding/VFR/\u7aef\u9ede\uff0c\u8a18\u9304\u7cbe\u78ba\u6620\u5c04\u53ca\u6709\u6548\u6388\u6b0a\u653f\u7b56\u3002",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "add",
+      "id": "DCP-REQ-11",
+      "implementation_paths": [
+        "skills/character-performance-direction/SKILL.md",
+        "tools/dual_cp_checks.py"
+      ],
+      "knowledge_subcase_ids": [
+        "DCP-T24.D"
+      ],
+      "proposed_owners": [
+        "character-performance-direction"
+      ],
+      "routing_or_operation": "source-readiness",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#DCP-REQ-11",
+      "test_ids": [
+        "DCP-T02",
+        "DCP-T03",
+        "DCP-T08",
+        "DCP-T09",
+        "DCP-T10",
+        "DCP-T11",
+        "DCP-T20",
+        "DCP-T22",
+        "DCP-T23"
+      ],
+      "verbatim": "CP3-SOURCE_READY \u9700 current master/clock/confirmed timeline/\u6e90\u63a5\u53d7\u8207\u6b0a\u5229\u7684 EditHandoff\uff1b\u4e0d\u8db3\u50c5\u8349\u6848/HOLD\u3002",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "add",
+      "id": "DCP-REQ-12",
+      "implementation_paths": [
+        "skills/character-performance-direction/SKILL.md",
+        "tools/dual_cp_checks.py"
+      ],
+      "knowledge_subcase_ids": [
+        "DCP-T24.F",
+        "DCP-T24.G"
+      ],
+      "proposed_owners": [
+        "character-performance-direction"
+      ],
+      "routing_or_operation": "composition-plan",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#DCP-REQ-12",
+      "test_ids": [
+        "DCP-T02",
+        "DCP-T03",
+        "DCP-T10",
+        "DCP-T14",
+        "DCP-T15",
+        "DCP-T16",
+        "DCP-T24"
+      ],
+      "verbatim": "SCRIPTURE_SLIDE\u3001ILLUSTRATION\u3001PHOTO \u5be6\u969b\u975c\u614b\u7d20\u6750\uff1b\u7d93\u6587\u6587\u5b57/\u51fa\u8655/\u8b6f\u672c/\u9801\u5e8f\u6838\u5c0d\uff0c\u7d20\u6750\u6b0a\u5229\u3001\u53ef\u7528\u6027\u53ca\u5fc5\u8981\u5340\u57df\u9a57\u6838\u3002",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "add",
+      "id": "DCP-REQ-13",
+      "implementation_paths": [
+        "skills/character-performance-direction/SKILL.md",
+        "tools/dual_cp_checks.py"
+      ],
+      "knowledge_subcase_ids": [
+        "DCP-T24.C",
+        "DCP-T24.F",
+        "DCP-T24.G",
+        "DCP-T24.H"
+      ],
+      "proposed_owners": [
+        "character-performance-direction"
+      ],
+      "routing_or_operation": "composition-plan",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#DCP-REQ-13",
+      "test_ids": [
+        "DCP-T02",
+        "DCP-T03",
+        "DCP-T15",
+        "DCP-T24"
+      ],
+      "verbatim": "PERSON\u3001FULLSCREEN_ASSET\u3001PIP_ASSET_MAIN\u3001PIP_PERSON_MAIN\uff1b\u4fdd\u6301\u6bd4\u4f8b\u3001\u5716\u6587\u53ca\u5b8c\u6574\u96d9\u4eba\u756b\u9762\uff0c\u5be6\u969b\u6aa2\u67e5\u906e\u64cb\u3001\u53ef\u8b80\u6027\u53ca\u5b57\u5e55\u3002",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "add",
+      "id": "DCP-REQ-14",
+      "implementation_paths": [
+        "skills/character-performance-direction/SKILL.md",
+        "tools/dual_cp_checks.py"
+      ],
+      "knowledge_subcase_ids": [
+        "DCP-T24.F",
+        "DCP-T24.G",
+        "DCP-T24.H"
+      ],
+      "proposed_owners": [
+        "character-performance-direction"
+      ],
+      "routing_or_operation": "composition-plan",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#DCP-REQ-14",
+      "test_ids": [
+        "DCP-T02",
+        "DCP-T03",
+        "DCP-T14",
+        "DCP-T16",
+        "DCP-T17",
+        "DCP-T24"
+      ],
+      "verbatim": "AI \u4f9d confirmed actual \u8a9e\u610f\u5efa\u8b70\u4e8b\u4ef6\u6216\u4f7f\u7528\u8005\u81ea\u8a02\uff1b\u652f\u63f4\u6539\u7d20\u6750\u3001\u63d2\u5165\u9ede\u3001\u7d50\u675f/\u6301\u7e8c\u3001\u56de\u5207\u3001\u4f4d\u7f6e\uff0c\u6574\u8868\u6838\u51c6\u3002",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "add",
+      "id": "DCP-REQ-15",
+      "implementation_paths": [
+        "skills/character-performance-direction/SKILL.md",
+        "tools/dual_cp_checks.py"
+      ],
+      "knowledge_subcase_ids": [
+        "DCP-T24.E"
+      ],
+      "proposed_owners": [
+        "character-performance-direction"
+      ],
+      "routing_or_operation": "composition-plan",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#DCP-REQ-15",
+      "test_ids": [
+        "DCP-T02",
+        "DCP-T03",
+        "DCP-T13",
+        "DCP-T16",
+        "DCP-T17"
+      ],
+      "verbatim": "\u975e\u91cd\u758a\u534a\u958b interval\u3001\u660e\u78ba\u7bc4\u570d\u3001PERSON fill\u3001exact END_OF_MASTER\uff1b\u932f\u8aa4\u660e\u793a\uff0c\u4e0d\u975c\u9ed8\u91cd\u6392\u3002",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "add",
+      "id": "DCP-REQ-16",
+      "implementation_paths": [
+        "skills/production-execution-review/SKILL.md",
+        "tools/dual_cp_checks.py"
+      ],
+      "knowledge_subcase_ids": [
+        "DCP-T24.E"
+      ],
+      "proposed_owners": [
+        "production-execution-review"
+      ],
+      "routing_or_operation": "av-evidence",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#DCP-REQ-16",
+      "test_ids": [
+        "DCP-T02",
+        "DCP-T03",
+        "DCP-T08",
+        "DCP-T12",
+        "DCP-T18"
+      ],
+      "verbatim": "\u539f\u8072\u55ae\u4e00\u4e14\u9023\u7e8c\uff0c\u7121\u65b0\u589e\u3001\u5207\u63a5\u3001\u8b8a\u901f\u3001\u91cd\u64ad\u6216\u812b\u96e2\u539f\u6642\u9418\uff1b\u76ee\u6a19\u5fc5\u8981\u8f49\u78bc\u4e0d\u6539\u5167\u5bb9\uff0c\u4ee5\u5be6\u969b\u9a57\u8b49\u3002",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "add",
+      "id": "DCP-REQ-17",
+      "implementation_paths": [
+        "skills/production-execution-review/SKILL.md",
+        "tools/dual_cp_checks.py"
+      ],
+      "knowledge_subcase_ids": [
+        "DCP-T24.C",
+        "DCP-T24.E",
+        "DCP-T24.G"
+      ],
+      "proposed_owners": [
+        "production-execution-review"
+      ],
+      "routing_or_operation": "av-evidence",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#DCP-REQ-17",
+      "test_ids": [
+        "DCP-T02",
+        "DCP-T03",
+        "DCP-T08",
+        "DCP-T12",
+        "DCP-T13",
+        "DCP-T15",
+        "DCP-T19"
+      ],
+      "verbatim": "\u6240\u6709\u53ef\u898b\u4eba\u7269\u5305\u542b PiP \u5747\u53d6\u540c\u4e00 presentation t\uff1b\u5be6\u969b\u5207\u63db\u91cf\u5316\u53ca\u56de\u5207\u8b49\u64da\uff0c\u4e0d\u91cd\u64ad/\u51cd\u7d50\u975e\u6388\u6b0a\u5f71\u683c\u3002",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "add",
+      "id": "DCP-REQ-18",
+      "implementation_paths": [
+        "skills/production-spec-packaging/SKILL.md",
+        "tools/dual_cp_checks.py",
+        "skills/target-capability-adaptation/SKILL.md"
+      ],
+      "knowledge_subcase_ids": [
+        "DCP-T24.B",
+        "DCP-T24.F"
+      ],
+      "proposed_owners": [
+        "production-spec-packaging",
+        "target-capability-adaptation"
+      ],
+      "routing_or_operation": "target-handoff",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#DCP-REQ-18",
+      "test_ids": [
+        "DCP-T03",
+        "DCP-T21",
+        "DCP-T22",
+        "DCP-T23"
+      ],
+      "verbatim": "L1 provider-neutral\u3001L2 derived\u3001L3 verified \u53ef\u9078\uff1b\u7121\u80fd\u529b\u6216\u7f3a\u6b0a/\u5be9\u6279\u6642 handoff/HOLD\uff0c\u4e0d\u5047\u7a31\u6210\u7247\uff1bCapCut Desktop preference \u975e\u552f\u4e00\u4f9d\u8cf4\u3002",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "add",
+      "id": "DCP-REQ-19",
+      "implementation_paths": [
+        "skills/director-orchestrator-state/SKILL.md",
+        "tools/dual_cp_checks.py"
+      ],
+      "knowledge_subcase_ids": [
+        "DCP-T24.J",
+        "DCP-T24.K"
+      ],
+      "proposed_owners": [
+        "director-orchestrator-state"
+      ],
+      "routing_or_operation": "revision-and-scope",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#DCP-REQ-19",
+      "test_ids": [
+        "DCP-T01",
+        "DCP-T20",
+        "DCP-T29",
+        "DCP-T30"
+      ],
+      "verbatim": "\u4f9d\u8cf4\u8b8a\u66f4\u6a19 downstream stale\uff1b\u4e0d\u6539\u6e90\u6216\u6b77\u53f2\u63a5\u53d7\uff0c\u975e\u76f8\u4f9d\u4fee\u6539\u4e0d\u5931\u6548\u7121\u95dc\u6210\u679c\u3002",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "add",
+      "id": "DCP-REQ-20",
+      "implementation_paths": [
+        "skills/director-orchestrator-state/SKILL.md",
+        "tools/dual_cp_checks.py"
+      ],
+      "knowledge_subcase_ids": [
+        "DCP-T24.E",
+        "DCP-T24.K"
+      ],
+      "proposed_owners": [
+        "director-orchestrator-state"
+      ],
+      "routing_or_operation": "revision-and-scope",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#DCP-REQ-20",
+      "test_ids": [
+        "DCP-T02",
+        "DCP-T03",
+        "DCP-T10",
+        "DCP-T16",
+        "DCP-T20",
+        "DCP-T21",
+        "DCP-T22",
+        "DCP-T23",
+        "DCP-T29",
+        "DCP-T30"
+      ],
+      "verbatim": "SOURCE_READY/PLAN/EXEC/FINAL \u56db\u95dc\u7368\u7acb\uff1b\u78ba\u5207 scope\u3001\u8cbb\u7528\uff0f\u4e0a\u50b3\uff0fjob\uff0f\u8def\u5f91\u53ca\u7d50\u679c\u6279\u51c6\uff1b\u6062\u5fa9\u67e5\u6838\u672a\u77e5 job \u4e0d\u76f2 retry\u3002",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "add",
+      "id": "DCP-REQ-21",
+      "implementation_paths": [
+        "skills/production-execution-review/SKILL.md",
+        "tools/dual_cp_checks.py"
+      ],
+      "knowledge_subcase_ids": [
+        "DCP-T24.C",
+        "DCP-T24.E",
+        "DCP-T24.G",
+        "DCP-T24.H"
+      ],
+      "proposed_owners": [
+        "production-execution-review"
+      ],
+      "routing_or_operation": "av-evidence",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#DCP-REQ-21",
+      "test_ids": [
+        "DCP-T02",
+        "DCP-T03",
+        "DCP-T07",
+        "DCP-T08",
+        "DCP-T09",
+        "DCP-T18",
+        "DCP-T19",
+        "DCP-T23",
+        "DCP-T29"
+      ],
+      "verbatim": "\u6210\u7247\u5ba2\u89c0\u6aa2\u67e5\u52a0\u5b8c\u6574\u771f\u4eba\u8996\u807d\uff0c\u9010\u9805 accept\uff1b\u6e90\u5c0d\u767d/\u5634\u578b/\u8a9e\u610f/\u8046\u807d/\u7d20\u6750/\u539f\u8072/\u540c\u6642\u523b\u53ca\u5951\u7d04\u672a\u8b49\u6642\u4e0d\u53ef\u5ba3\u7a31\u6210\u529f\u3002",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "add",
+      "id": "DCP-REQ-22",
+      "implementation_paths": [
+        "skills/production-execution-review/SKILL.md"
+      ],
+      "knowledge_subcase_ids": [],
+      "proposed_owners": [
+        "production-execution-review"
+      ],
+      "routing_or_operation": "native acceptance scenarios",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#DCP-REQ-22",
+      "test_ids": [
+        "DCP-T01",
+        "DCP-T02",
+        "DCP-T03",
+        "DCP-T08",
+        "DCP-T29"
+      ],
+      "verbatim": "\u4e09\u689d\u6700\u4f4e\u8def\u5f91\u5be6\u969b\u5019\u9078\u7248\u53ef\u8ffd\u6eaf\uff1b\u539f\u751f\u8207 import \u5206\u958b\u9a57\u8b49\uff1bE0 \u6b77\u53f2\u6a23\u7247\u6216\u6a21\u64ec\u4e0d\u53ef\u66ff\u4ee3\u3002",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "add",
+      "id": "DCP-REQ-23",
+      "implementation_paths": [
+        "skills/character-performance-direction/SKILL.md",
+        "skills/character-performance-direction/references/dual-cp/knowledge-behavior-registry.json"
+      ],
+      "knowledge_subcase_ids": [
+        "DCP-T24.A",
+        "DCP-T24.B",
+        "DCP-T24.C",
+        "DCP-T24.D",
+        "DCP-T24.E",
+        "DCP-T24.F",
+        "DCP-T24.G",
+        "DCP-T24.H",
+        "DCP-T24.I",
+        "DCP-T24.J",
+        "DCP-T24.K",
+        "DCP-T28.A"
+      ],
+      "proposed_owners": [
+        "character-performance-direction"
+      ],
+      "routing_or_operation": "conditional knowledge consultation",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#DCP-REQ-23",
+      "test_ids": [
+        "DCP-T03",
+        "DCP-T05",
+        "DCP-T14",
+        "DCP-T15",
+        "DCP-T24",
+        "DCP-T27"
+      ],
+      "verbatim": "\u5be6\u969b\u76f8\u95dc\u5c08\u696d\u53c3\u8003\u8aee\u8a62\uff1b\u65e2\u6709 required/conditional map \u5ef6\u7e8c\uff0c\u65b0\u589e\u96d9\u4eba\uff0f\u6642\u8ef8\uff0f\u7de8\u6392\u6750\u6599\u5728\u89f8\u767c\u6642\u4f7f\u7528\uff0c\u4e0d\u5728\u7121\u95dc\u4efb\u52d9\u5f37\u5236\u3002",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "add",
+      "id": "DCP-REQ-24",
+      "implementation_paths": [
+        "skills/director-orchestrator-state/SKILL.md"
+      ],
+      "knowledge_subcase_ids": [
+        "DCP-T24.A",
+        "DCP-T24.H",
+        "DCP-T24.I",
+        "DCP-T24.J",
+        "DCP-T28.A"
+      ],
+      "proposed_owners": [
+        "director-orchestrator-state"
+      ],
+      "routing_or_operation": "baseline preservation and legacy regressions",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#DCP-REQ-24",
+      "test_ids": [
+        "DCP-T01",
+        "DCP-T04",
+        "DCP-T21",
+        "DCP-T24",
+        "DCP-T25",
+        "DCP-T26",
+        "DCP-T27",
+        "DCP-T28",
+        "DCP-T30"
+      ],
+      "verbatim": "86 inherited requirements\uff0828 core/34 SW/24 CP\uff09\u53ca\u6240\u6709 guards\u3001\u65e2\u6709\u6545\u4e8b/\u97f3\u6a02\u6a21\u5f0f/\u5c40\u90e8\u652f\u7dda/L1\u20133 \u4e0d\u9000\u5316\uff1b\u5be6\u4f5c\u4fdd\u7559\u8a2d\u8a08\u5f48\u6027\u3002",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "REQ-001",
+      "implementation_paths": [
+        "skills/story-and-creative-development/SKILL.md"
+      ],
+      "proposed_owners": [
+        "story-and-creative-development"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#REQ-001",
+      "test_ids": [
+        "T-01",
+        "T-15",
+        "DCP-T27"
+      ],
+      "verbatim": "Preserve plugin name and core creative identity.",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "REQ-002",
+      "implementation_paths": [
+        "skills/story-and-creative-development/SKILL.md",
+        "skills/cinematic-direction-quality/SKILL.md"
+      ],
+      "proposed_owners": [
+        "story-and-creative-development",
+        "cinematic-direction-quality"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#REQ-002",
+      "test_ids": [
+        "T-01",
+        "T-02",
+        "T-16",
+        "T-18",
+        "DCP-T27"
+      ],
+      "verbatim": "Preserve existing story/storyboard/cinematic capability.",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "REQ-003",
+      "implementation_paths": [
+        "skills/director-orchestrator-state/SKILL.md"
+      ],
+      "proposed_owners": [
+        "director-orchestrator-state"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#REQ-003",
+      "test_ids": [
+        "T-03",
+        "DCP-T27"
+      ],
+      "verbatim": "Use creation-first, target-neutral workflow.",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "REQ-004",
+      "implementation_paths": [
+        "skills/director-orchestrator-state/SKILL.md"
+      ],
+      "proposed_owners": [
+        "director-orchestrator-state"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#REQ-004",
+      "test_ids": [
+        "T-03",
+        "T-04",
+        "DCP-T27"
+      ],
+      "verbatim": "Establish approved Director Project before production realization.",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "REQ-005",
+      "implementation_paths": [
+        "skills/production-spec-packaging/SKILL.md"
+      ],
+      "proposed_owners": [
+        "production-spec-packaging"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#REQ-005",
+      "test_ids": [
+        "T-04",
+        "T-19",
+        "DCP-T27"
+      ],
+      "verbatim": "Create canonical provider-neutral Production Specification.",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "REQ-006",
+      "implementation_paths": [
+        "skills/story-and-creative-development/SKILL.md",
+        "skills/cinematic-direction-quality/SKILL.md",
+        "skills/production-spec-packaging/SKILL.md"
+      ],
+      "proposed_owners": [
+        "story-and-creative-development",
+        "cinematic-direction-quality",
+        "production-spec-packaging"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#REQ-006",
+      "test_ids": [
+        "T-04",
+        "T-13",
+        "T-16",
+        "DCP-T27"
+      ],
+      "verbatim": "Support asset and continuity planning.",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "REQ-007",
+      "implementation_paths": [
+        "skills/production-spec-packaging/SKILL.md"
+      ],
+      "proposed_owners": [
+        "production-spec-packaging"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#REQ-007",
+      "test_ids": [
+        "T-05",
+        "T-19",
+        "DCP-T27"
+      ],
+      "verbatim": "L1 portable package is mandatory.",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "REQ-008",
+      "implementation_paths": [
+        "skills/target-capability-adaptation/SKILL.md"
+      ],
+      "proposed_owners": [
+        "target-capability-adaptation"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#REQ-008",
+      "test_ids": [
+        "T-06",
+        "T-08",
+        "T-20",
+        "DCP-T27"
+      ],
+      "verbatim": "L2 target-aware export is first-class.",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "REQ-009",
+      "implementation_paths": [
+        "skills/production-execution-review/SKILL.md"
+      ],
+      "proposed_owners": [
+        "production-execution-review"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#REQ-009",
+      "test_ids": [
+        "T-09",
+        "T-21",
+        "DCP-T27"
+      ],
+      "verbatim": "L3 direct execution is optional/runtime-dependent.",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "REQ-010",
+      "implementation_paths": [
+        "skills/production-execution-review/SKILL.md"
+      ],
+      "proposed_owners": [
+        "production-execution-review"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#REQ-010",
+      "test_ids": [
+        "T-10",
+        "DCP-T27"
+      ],
+      "verbatim": "L3 unavailable falls back to L2.",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "REQ-011",
+      "implementation_paths": [
+        "skills/production-spec-packaging/SKILL.md",
+        "skills/target-capability-adaptation/SKILL.md"
+      ],
+      "proposed_owners": [
+        "production-spec-packaging",
+        "target-capability-adaptation"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#REQ-011",
+      "test_ids": [
+        "T-06",
+        "T-08",
+        "DCP-T27"
+      ],
+      "verbatim": "Target adaptation cannot silently rewrite canonical source.",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "REQ-012",
+      "implementation_paths": [
+        "skills/target-capability-adaptation/SKILL.md"
+      ],
+      "proposed_owners": [
+        "target-capability-adaptation"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#REQ-012",
+      "test_ids": [
+        "T-07",
+        "DCP-T27"
+      ],
+      "verbatim": "Material semantic loss must be disclosed.",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "REQ-013",
+      "implementation_paths": [
+        "skills/target-capability-adaptation/SKILL.md"
+      ],
+      "proposed_owners": [
+        "target-capability-adaptation"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#REQ-013",
+      "test_ids": [
+        "T-14",
+        "T-20",
+        "DCP-T27"
+      ],
+      "verbatim": "Current provider capabilities must not be fabricated from stale static references.",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "REQ-014",
+      "implementation_paths": [
+        "skills/director-orchestrator-state/SKILL.md",
+        "skills/production-spec-packaging/SKILL.md"
+      ],
+      "proposed_owners": [
+        "director-orchestrator-state",
+        "production-spec-packaging"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#REQ-014",
+      "test_ids": [
+        "T-04",
+        "T-08",
+        "T-11",
+        "DCP-T27"
+      ],
+      "verbatim": "Maintain project/version/provenance relationships.",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "REQ-015",
+      "implementation_paths": [
+        "skills/director-orchestrator-state/SKILL.md",
+        "skills/production-spec-packaging/SKILL.md"
+      ],
+      "proposed_owners": [
+        "director-orchestrator-state",
+        "production-spec-packaging"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#REQ-015",
+      "test_ids": [
+        "T-11",
+        "DCP-T27"
+      ],
+      "verbatim": "Detect stale downstream artifacts.",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "REQ-016",
+      "implementation_paths": [
+        "skills/cinematic-direction-quality/SKILL.md",
+        "skills/production-execution-review/SKILL.md"
+      ],
+      "proposed_owners": [
+        "cinematic-direction-quality",
+        "production-execution-review"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#REQ-016",
+      "test_ids": [
+        "T-12",
+        "DCP-T27"
+      ],
+      "verbatim": "Support production-result evaluation.",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "REQ-017",
+      "implementation_paths": [
+        "skills/director-orchestrator-state/SKILL.md",
+        "skills/story-and-creative-development/SKILL.md"
+      ],
+      "proposed_owners": [
+        "director-orchestrator-state",
+        "story-and-creative-development"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#REQ-017",
+      "test_ids": [
+        "T-01",
+        "T-15",
+        "DCP-T27"
+      ],
+      "verbatim": "Preserve backward-compatible user intents where reasonable.",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "REQ-018",
+      "implementation_paths": [
+        "skills/story-and-creative-development/SKILL.md",
+        "skills/cinematic-direction-quality/SKILL.md",
+        "skills/production-spec-packaging/SKILL.md",
+        "skills/target-capability-adaptation/SKILL.md"
+      ],
+      "proposed_owners": [
+        "story-and-creative-development",
+        "cinematic-direction-quality",
+        "production-spec-packaging",
+        "target-capability-adaptation"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#REQ-018",
+      "test_ids": [
+        "T-02",
+        "T-16",
+        "T-17",
+        "T-18",
+        "T-19",
+        "T-20",
+        "T-21",
+        "T-22",
+        "DCP-T27"
+      ],
+      "verbatim": "Use mapped professional references at relevant behavioral decisions.",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "REQ-019",
+      "implementation_paths": [
+        "docs/architecture-decisions.md"
+      ],
+      "proposed_owners": [
+        "docs/architecture-decisions.md (Workbench architecture boundary)"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#REQ-019",
+      "test_ids": [
+        "T-04",
+        "T-05",
+        "DCP-T27",
+        "DCP-T28"
+      ],
+      "verbatim": "Do not prescribe Workbench Skill Architecture.",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "REQ-020",
+      "implementation_paths": [
+        "skills/director-orchestrator-state/SKILL.md",
+        "skills/production-execution-review/SKILL.md"
+      ],
+      "proposed_owners": [
+        "director-orchestrator-state",
+        "production-execution-review"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#REQ-020",
+      "test_ids": [
+        "T-09",
+        "T-21",
+        "DCP-T27"
+      ],
+      "verbatim": "Require human authorization before consequential L3 production actions.",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "REQ-021",
+      "implementation_paths": [
+        "skills/story-and-creative-development/SKILL.md",
+        "skills/cinematic-direction-quality/SKILL.md",
+        "skills/production-spec-packaging/SKILL.md",
+        "skills/target-capability-adaptation/SKILL.md",
+        "skills/production-execution-review/SKILL.md"
+      ],
+      "proposed_owners": [
+        "story-and-creative-development",
+        "cinematic-direction-quality",
+        "production-spec-packaging",
+        "target-capability-adaptation",
+        "production-execution-review"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#REQ-021",
+      "test_ids": [
+        "T-16",
+        "T-17",
+        "T-19",
+        "T-20",
+        "T-21",
+        "DCP-T27"
+      ],
+      "verbatim": "Each reference-dependent workflow declares when and why reference consultation is required.",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "REQ-022",
+      "implementation_paths": [
+        "skills/story-and-creative-development/SKILL.md",
+        "skills/cinematic-direction-quality/SKILL.md",
+        "skills/production-spec-packaging/SKILL.md",
+        "skills/target-capability-adaptation/SKILL.md",
+        "skills/production-execution-review/SKILL.md"
+      ],
+      "proposed_owners": [
+        "story-and-creative-development",
+        "cinematic-direction-quality",
+        "production-spec-packaging",
+        "target-capability-adaptation",
+        "production-execution-review"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#REQ-022",
+      "test_ids": [
+        "T-16",
+        "T-17",
+        "T-19",
+        "T-20",
+        "T-21",
+        "DCP-T27"
+      ],
+      "verbatim": "Each reference-dependent IM identifies Required, Conditional, and Optional references as applicable.",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "REQ-023",
+      "implementation_paths": [
+        "skills/story-and-creative-development/SKILL.md",
+        "skills/cinematic-direction-quality/SKILL.md",
+        "skills/production-spec-packaging/SKILL.md",
+        "skills/target-capability-adaptation/SKILL.md",
+        "skills/production-execution-review/SKILL.md"
+      ],
+      "proposed_owners": [
+        "story-and-creative-development",
+        "cinematic-direction-quality",
+        "production-spec-packaging",
+        "target-capability-adaptation",
+        "production-execution-review"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#REQ-023",
+      "test_ids": [
+        "T-16",
+        "T-17",
+        "T-18",
+        "T-19",
+        "T-20",
+        "T-21",
+        "DCP-T27",
+        "DCP-T28"
+      ],
+      "verbatim": "Section 13 is the authoritative Reference Material Usage Map.",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "REQ-024",
+      "implementation_paths": [
+        "skills/story-and-creative-development/SKILL.md",
+        "skills/cinematic-direction-quality/SKILL.md",
+        "skills/production-spec-packaging/SKILL.md",
+        "skills/target-capability-adaptation/SKILL.md",
+        "skills/production-execution-review/SKILL.md"
+      ],
+      "proposed_owners": [
+        "story-and-creative-development",
+        "cinematic-direction-quality",
+        "production-spec-packaging",
+        "target-capability-adaptation",
+        "production-execution-review"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#REQ-024",
+      "test_ids": [
+        "T-16",
+        "T-17",
+        "T-18",
+        "T-19",
+        "T-20",
+        "T-21",
+        "T-22",
+        "DCP-T27"
+      ],
+      "verbatim": "Required-reference compliance requires actual runtime consultation, not package presence.",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "REQ-025",
+      "implementation_paths": [
+        "skills/story-and-creative-development/SKILL.md",
+        "skills/cinematic-direction-quality/SKILL.md",
+        "skills/production-spec-packaging/SKILL.md",
+        "skills/target-capability-adaptation/SKILL.md",
+        "skills/production-execution-review/SKILL.md"
+      ],
+      "proposed_owners": [
+        "story-and-creative-development",
+        "cinematic-direction-quality",
+        "production-spec-packaging",
+        "target-capability-adaptation",
+        "production-execution-review"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#REQ-025",
+      "test_ids": [
+        "T-17",
+        "DCP-T27"
+      ],
+      "verbatim": "Conditional references become mandatory when their documented trigger occurs.",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "REQ-026",
+      "implementation_paths": [
+        "skills/target-capability-adaptation/SKILL.md",
+        "skills/production-execution-review/SKILL.md"
+      ],
+      "proposed_owners": [
+        "target-capability-adaptation",
+        "production-execution-review"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#REQ-026",
+      "test_ids": [
+        "T-14",
+        "T-20",
+        "T-21",
+        "DCP-T27"
+      ],
+      "verbatim": "Current provider capabilities must be verified independently from static professional reference materials when necessary.",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "REQ-027",
+      "implementation_paths": [
+        "skills/director-orchestrator-state/SKILL.md",
+        "skills/production-spec-packaging/SKILL.md",
+        "skills/target-capability-adaptation/SKILL.md",
+        "skills/production-execution-review/SKILL.md"
+      ],
+      "proposed_owners": [
+        "director-orchestrator-state",
+        "production-spec-packaging",
+        "target-capability-adaptation",
+        "production-execution-review"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#REQ-027",
+      "test_ids": [
+        "T-16",
+        "T-19",
+        "T-20",
+        "T-21",
+        "T-22",
+        "DCP-T27"
+      ],
+      "verbatim": "Workbench implementation must preserve traceability from behavioral requirement through runtime reference consultation and verification evidence.",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "REQ-028",
+      "implementation_paths": [
+        "skills/target-capability-adaptation/SKILL.md"
+      ],
+      "proposed_owners": [
+        "target-capability-adaptation"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#REQ-028",
+      "test_ids": [
+        "T-16",
+        "T-22",
+        "DCP-T27",
+        "DCP-T28"
+      ],
+      "verbatim": "Reference requirements do not prescribe Skill count, Skill ownership, Skill-to-reference binding, or runtime loading mechanism.",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "SW-REQ-01",
+      "implementation_paths": [
+        "skills/professional-screenwriting/SKILL.md"
+      ],
+      "proposed_owners": [
+        "professional-screenwriting"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#SW-REQ-01",
+      "test_ids": [
+        "SW-T01"
+      ],
+      "verbatim": "Plan genre- and purpose-adaptive stories without imposing mandatory dramatic formula",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "SW-REQ-02",
+      "implementation_paths": [
+        "skills/professional-screenwriting/SKILL.md"
+      ],
+      "proposed_owners": [
+        "professional-screenwriting"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#SW-REQ-02",
+      "test_ids": [
+        "SW-T01"
+      ],
+      "verbatim": "Generate filmable screenplay scenes with stable scene IDs, action/dialogue, estimated timing and source labels",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "SW-REQ-03",
+      "implementation_paths": [
+        "skills/professional-screenwriting/SKILL.md"
+      ],
+      "proposed_owners": [
+        "professional-screenwriting"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#SW-REQ-03",
+      "test_ids": [
+        "SW-T03"
+      ],
+      "verbatim": "Evaluate cause/effect, motive, pressure, stakes and scene function with local evidence",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "SW-REQ-04",
+      "implementation_paths": [
+        "skills/professional-screenwriting/SKILL.md"
+      ],
+      "proposed_owners": [
+        "professional-screenwriting"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#SW-REQ-04",
+      "test_ids": [
+        "SW-T04"
+      ],
+      "verbatim": "Support subtext, differentiated voices, useful dialogue and local scope",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "SW-REQ-05",
+      "implementation_paths": [
+        "skills/professional-screenwriting/SKILL.md"
+      ],
+      "proposed_owners": [
+        "professional-screenwriting"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#SW-REQ-05",
+      "test_ids": [
+        "SW-T04"
+      ],
+      "verbatim": "Separate diagnosis from revision; report evidence, severity, alternatives, tradeoffs and regression analysis",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "SW-REQ-06",
+      "implementation_paths": [
+        "skills/professional-screenwriting/SKILL.md"
+      ],
+      "proposed_owners": [
+        "professional-screenwriting"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#SW-REQ-06",
+      "test_ids": [
+        "SW-T05"
+      ],
+      "verbatim": "Require exact owner approval of professional screenplay before canonical screenplay-derived storyboard; preserve revisions and stale propagation",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "SW-REQ-07",
+      "implementation_paths": [
+        "skills/professional-screenwriting/SKILL.md"
+      ],
+      "proposed_owners": [
+        "professional-screenwriting"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#SW-REQ-07",
+      "test_ids": [
+        "SW-T06"
+      ],
+      "verbatim": "Trace all approved screenplay scenes, meaningful beats, dialogue and constraints into storyboard dispositions",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "SW-REQ-08",
+      "implementation_paths": [
+        "skills/professional-screenwriting/SKILL.md"
+      ],
+      "proposed_owners": [
+        "professional-screenwriting"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#SW-REQ-08",
+      "test_ids": [
+        "SW-T01"
+      ],
+      "verbatim": "Distinguish verified Scripture exact text, interpretation, paraphrase and imagined staging; prevent false biblical attribution",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "SW-REQ-09",
+      "implementation_paths": [
+        "skills/professional-screenwriting/SKILL.md"
+      ],
+      "proposed_owners": [
+        "professional-screenwriting"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#SW-REQ-09",
+      "test_ids": [
+        "SW-T08"
+      ],
+      "verbatim": "Read required professional knowledge during the actual workflow and report consultation/failures truthfully",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "SW-REQ-10",
+      "implementation_paths": [
+        "skills/professional-screenwriting/SKILL.md"
+      ],
+      "proposed_owners": [
+        "professional-screenwriting"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#SW-REQ-10",
+      "test_ids": [
+        "SW-T07"
+      ],
+      "verbatim": "Preserve current Director modes, approvals, target neutrality, L1/L2/L3 and R03.1 design decisions",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "SW-REQ-11",
+      "implementation_paths": [
+        "skills/professional-screenwriting/SKILL.md"
+      ],
+      "proposed_owners": [
+        "professional-screenwriting"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#SW-REQ-11",
+      "test_ids": [
+        "SW-T11"
+      ],
+      "verbatim": "Recommend professional flow for new narrative while visibly offering direct Quick Storyboard option",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "SW-REQ-12",
+      "implementation_paths": [
+        "skills/professional-screenwriting/SKILL.md"
+      ],
+      "proposed_owners": [
+        "professional-screenwriting"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#SW-REQ-12",
+      "test_ids": [
+        "SW-T11"
+      ],
+      "verbatim": "Explicit Quick Storyboard bypass must not require SW screenplay draft, critic or SW-G2; legacy gates continue",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "SW-REQ-13",
+      "implementation_paths": [
+        "skills/professional-screenwriting/SKILL.md"
+      ],
+      "proposed_owners": [
+        "professional-screenwriting"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#SW-REQ-13",
+      "test_ids": [
+        "SW-T10"
+      ],
+      "verbatim": "Support critique-only import and targeted scene/dialogue revisions with scope limits",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "SW-REQ-14",
+      "implementation_paths": [
+        "skills/professional-screenwriting/SKILL.md"
+      ],
+      "proposed_owners": [
+        "professional-screenwriting"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#SW-REQ-14",
+      "test_ids": [
+        "SW-T10"
+      ],
+      "verbatim": "Distinguish Fast Draft screenplay from Quick Storyboard and from owner-approved screenplay",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "SW-REQ-15",
+      "implementation_paths": [
+        "skills/professional-screenwriting/SKILL.md"
+      ],
+      "proposed_owners": [
+        "professional-screenwriting"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#SW-REQ-15",
+      "test_ids": [
+        "SW-T05"
+      ],
+      "verbatim": "Support explicit review/revise/reject/stop/pause/resume with preserved state and no inferred approval",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "SW-REQ-16",
+      "implementation_paths": [
+        "skills/professional-screenwriting/SKILL.md"
+      ],
+      "proposed_owners": [
+        "professional-screenwriting"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#SW-REQ-16",
+      "test_ids": [
+        "SW-T13"
+      ],
+      "verbatim": "Provide evidence-bound before/after quality checks that can identify new problems and avoid falsely proving audience impact",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "SW-REQ-17",
+      "implementation_paths": [
+        "skills/professional-screenwriting/SKILL.md"
+      ],
+      "proposed_owners": [
+        "professional-screenwriting"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#SW-REQ-17",
+      "test_ids": [
+        "SW-T14"
+      ],
+      "verbatim": "Keep non-narrative music mode optional to screenplay while enabling narrative music scripts when wanted",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "SW-REQ-18",
+      "implementation_paths": [
+        "skills/professional-screenwriting/SKILL.md"
+      ],
+      "proposed_owners": [
+        "professional-screenwriting"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#SW-REQ-18",
+      "test_ids": [
+        "SW-T09"
+      ],
+      "verbatim": "Apply state/asset/canonical provenance and downstream selective staleness on post-approval changes",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "SW-REQ-19",
+      "implementation_paths": [
+        "skills/professional-screenwriting/SKILL.md"
+      ],
+      "proposed_owners": [
+        "professional-screenwriting"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#SW-REQ-19",
+      "test_ids": [
+        "SW-T15"
+      ],
+      "verbatim": "Respect source rights and privacy; distinguish rights for inspection, edit, quote, derivation, redistribute and never promise source exactness without verification",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "SW-REQ-20",
+      "implementation_paths": [
+        "skills/professional-screenwriting/SKILL.md"
+      ],
+      "proposed_owners": [
+        "professional-screenwriting"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#SW-REQ-20",
+      "test_ids": [
+        "SW-T07"
+      ],
+      "verbatim": "Separate screenplay quality, Plugin functional conformance and external production evidence; retain actual authorization gates",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "SW-REQ-21",
+      "implementation_paths": [
+        "skills/professional-screenwriting/SKILL.md"
+      ],
+      "proposed_owners": [
+        "professional-screenwriting"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#SW-REQ-21",
+      "test_ids": [
+        "SW-T17"
+      ],
+      "verbatim": "Separate facts, interpretation, alternate cause and verification need in critique findings, anchored to the source",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "SW-REQ-22",
+      "implementation_paths": [
+        "skills/professional-screenwriting/SKILL.md"
+      ],
+      "proposed_owners": [
+        "professional-screenwriting"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#SW-REQ-22",
+      "test_ids": [
+        "SW-T18"
+      ],
+      "verbatim": "Use anchored optional 1\u20135 ratings, N/A/insufficient evidence; keep applicable hard gates separate from artistic scores",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "SW-REQ-23",
+      "implementation_paths": [
+        "skills/professional-screenwriting/SKILL.md"
+      ],
+      "proposed_owners": [
+        "professional-screenwriting"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#SW-REQ-23",
+      "test_ids": [
+        "SW-T17"
+      ],
+      "verbatim": "Repair priority: mandatory gates \u2192 causality/knowledge \u2192 pacing/dialogue \u2192 polish, considering effort and dependencies",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "SW-REQ-24",
+      "implementation_paths": [
+        "skills/professional-screenwriting/SKILL.md"
+      ],
+      "proposed_owners": [
+        "professional-screenwriting"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#SW-REQ-24",
+      "test_ids": [
+        "SW-T20"
+      ],
+      "verbatim": "Maintain separate proposal/application states and verify each change with a five-state disposition and evidence class",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "SW-REQ-25",
+      "implementation_paths": [
+        "skills/professional-screenwriting/SKILL.md"
+      ],
+      "proposed_owners": [
+        "professional-screenwriting"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#SW-REQ-25",
+      "test_ids": [
+        "SW-T20"
+      ],
+      "verbatim": "Run change-sensitive regression checks and block handoff when a required cross-scene dependency fails/is not checked",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "SW-REQ-26",
+      "implementation_paths": [
+        "skills/professional-screenwriting/SKILL.md"
+      ],
+      "proposed_owners": [
+        "professional-screenwriting"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#SW-REQ-26",
+      "test_ids": [
+        "SW-T22"
+      ],
+      "verbatim": "Distinguish local textual correction from independently supported creative quality gains; preserve reader disagreement",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "SW-REQ-27",
+      "implementation_paths": [
+        "skills/professional-screenwriting/SKILL.md"
+      ],
+      "proposed_owners": [
+        "professional-screenwriting"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#SW-REQ-27",
+      "test_ids": [
+        "SW-T23"
+      ],
+      "verbatim": "Exact screenplay approval and bridge non-bypass guards, including bridge retry/resume via P7 only",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "SW-REQ-28",
+      "implementation_paths": [
+        "skills/professional-screenwriting/SKILL.md"
+      ],
+      "proposed_owners": [
+        "professional-screenwriting"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#SW-REQ-28",
+      "test_ids": [
+        "SW-T24"
+      ],
+      "verbatim": "Distinguish proposal acceptance, apply authority, applied draft and mandatory R6 verify; no report-only canonical approval",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "SW-REQ-29",
+      "implementation_paths": [
+        "skills/professional-screenwriting/SKILL.md"
+      ],
+      "proposed_owners": [
+        "professional-screenwriting"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#SW-REQ-29",
+      "test_ids": [
+        "SW-T25"
+      ],
+      "verbatim": "Reproducible frozen fixtures, bounded partial critique and no handoff readiness from missing context",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "SW-REQ-30",
+      "implementation_paths": [
+        "skills/professional-screenwriting/SKILL.md"
+      ],
+      "proposed_owners": [
+        "professional-screenwriting"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#SW-REQ-30",
+      "test_ids": [
+        "SW-T26"
+      ],
+      "verbatim": "Canonical six gate IDs, exact action applicability and P7/P8 evidence; legacy aliases and editorial NONE cannot pass",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "SW-REQ-31",
+      "implementation_paths": [
+        "skills/professional-screenwriting/SKILL.md"
+      ],
+      "proposed_owners": [
+        "professional-screenwriting"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#SW-REQ-31",
+      "test_ids": [
+        "SW-T27"
+      ],
+      "verbatim": "20 per-ID use conditions and inspectable access + correct-use records; missing required refs block protected claims; RC-SW suite",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "SW-REQ-32",
+      "implementation_paths": [
+        "skills/professional-screenwriting/SKILL.md"
+      ],
+      "proposed_owners": [
+        "professional-screenwriting"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#SW-REQ-32",
+      "test_ids": [
+        "SW-T28"
+      ],
+      "verbatim": "Fast Draft script-derived beat map is valid lineage alternative with exact P7 approval; no invented prior Beat Sheet",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "SW-REQ-33",
+      "implementation_paths": [
+        "skills/professional-screenwriting/SKILL.md"
+      ],
+      "proposed_owners": [
+        "professional-screenwriting"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#SW-REQ-33",
+      "test_ids": [
+        "SW-T29"
+      ],
+      "verbatim": "Imported screenplay can enter Critic without rewriting; bridge requires source/rights/map and exact owner approval",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "SW-REQ-34",
+      "implementation_paths": [
+        "skills/professional-screenwriting/SKILL.md"
+      ],
+      "proposed_owners": [
+        "professional-screenwriting"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#SW-REQ-34",
+      "test_ids": [
+        "SW-T30"
+      ],
+      "verbatim": "Silent dramatic narrative uses visual RM-W02 reasoning with dialogue N/A; nonnarrative can skip with reason",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "CP-REQ-01",
+      "implementation_paths": [
+        "skills/character-performance-direction/SKILL.md"
+      ],
+      "proposed_owners": [
+        "character-performance-direction"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#CP-REQ-01",
+      "test_ids": [
+        "CP-T01",
+        "CP-T04",
+        "CP-T16",
+        "CP-R02",
+        "CP-R03",
+        "CP-R07",
+        "CP-T28"
+      ],
+      "verbatim": "\u8fa8\u8b58\u7368\u7acb\u89d2\u8272\u6f14\u7e79\u3001\u65e2\u6709\u6545\u4e8b\u53ca\u5c40\u90e8\u9700\u6c42\uff1b\u55ae\u4eba\u7368\u7acb\u4efb\u52d9\u4e0d\u5f37\u5236\u7de8\u5287\u6216\u4e94\u81f3\u5341\u5e55\uff1b\u65e2\u6709\u6545\u4e8b\u53ca\u5176 gates \u4e0d\u53d7\u5f71\u97ff\u3002 \u53ea\u9020\u578b\u53ca\u53ea\u5be9\u65e2\u6709\u5f71\u7247\u7684\u660e\u78ba\u610f\u5716\u8d70\u6709\u754c\u9694\u96e2\u652f\u7dda\uff1b\u7121\u9700\u767c\u660e\u53e3\u64ad\u6216\u5f37\u8feb\u5b8c\u6574\u751f\u6210\u3002",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "CP-REQ-02",
+      "implementation_paths": [
+        "skills/character-performance-direction/SKILL.md"
+      ],
+      "proposed_owners": [
+        "character-performance-direction"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#CP-REQ-02",
+      "test_ids": [
+        "CP-T01",
+        "CP-T06",
+        "CP-T07",
+        "CP-T14",
+        "CP-T16",
+        "CP-T21"
+      ],
+      "verbatim": "\u8a18\u9304\u7cbe\u78ba\u53e3\u64ad\u539f\u6587\u8207\u7248\u6b21\uff1b\u6240\u6709\u53e3\u64ad\u6bb5\u843d\u7121\u589e\u3001\u6f0f\u3001\u6539\u3001\u91cd\u8907\u6216\u8abf\u5e8f\uff0c\u975e\u53e3\u64ad\u6307\u4ee4\u5206\u96e2\uff1b\u53e6\u7248\u6539\u7a3f\u9808\u660e\u78ba\u6838\u51c6\u3002",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "CP-REQ-03",
+      "implementation_paths": [
+        "skills/character-performance-direction/SKILL.md"
+      ],
+      "proposed_owners": [
+        "character-performance-direction"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#CP-REQ-03",
+      "test_ids": [
+        "CP-T02",
+        "CP-T03",
+        "CP-T04",
+        "CP-T19",
+        "CP-T22",
+        "CP-T23"
+      ],
+      "verbatim": "\u652f\u63f4\u539f\u5275\u865b\u69cb\u89d2\u8272\u3001\u672c\u4eba/\u6388\u6b0a\u7167\u7247\u3001\u6cbf\u7528\u5df2\u6838\u51c6\u6545\u4e8b\u89d2\u8272\uff1b\u8fa8\u660e\u4eba\u7269/\u7d20\u6750\u4f86\u6e90\u3001\u6b0a\u5229\u3001\u7f3a\u4ef6\u8207\u5916\u90e8\u80fd\u529b\u3002 \u4f9d K-CHAR \u7684 RM-CP01\u3001P01/P05 \u8207\u98a8\u683c/\u8868\u6f14 knowledge\uff1b\u5916\u90e8\u5716\u50cf/\u53c3\u8003\u80fd\u529b\u53ca action \u67e5 K-CHAR-ACTION\u3002",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "CP-REQ-04",
+      "implementation_paths": [
+        "skills/character-performance-direction/SKILL.md"
+      ],
+      "proposed_owners": [
+        "character-performance-direction"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#CP-REQ-04",
+      "test_ids": [
+        "CP-T02",
+        "CP-T03",
+        "CP-T04",
+        "CP-T16",
+        "CP-T20",
+        "CP-R08",
+        "CP-T22"
+      ],
+      "verbatim": "\u89d2\u8272\u8cc7\u6599\u5305\u62ec\u7a69\u5b9a\u8eab\u4efd/\u7248\u6b21\u3001\u9020\u578b\u3001\u670d\u88dd\u3001\u8996\u89ba\u98a8\u683c\u3001\u6027\u683c\u3001\u8a9e\u97f3\u3001\u6f14\u7e79\u7279\u8cea\u3001\u4f86\u6e90\u53ca\u53c3\u8003\u7d20\u6750\u72c0\u614b\u3002 \u4f9d Knowledge A \u8a2d\u8a08\u53ef\u8fa8\u8b58\u7279\u5fb5\u3001\u5141\u8a31\u8b8a\u7570\u53ca\u7528\u9014\u76f8\u7b26\u7684\u9020\u578b\uff1b\u6587\u5b57\u6982\u5ff5\u3001\u5be6\u5716\u3001\u65e2\u6709\u89d2\u8272\u7248\u6b21\u6e05\u695a\u5206\u9694\u3002",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "CP-REQ-05",
+      "implementation_paths": [
+        "skills/character-performance-direction/SKILL.md"
+      ],
+      "proposed_owners": [
+        "character-performance-direction"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#CP-REQ-05",
+      "test_ids": [
+        "CP-T02",
+        "CP-T03",
+        "CP-T04",
+        "CP-T05",
+        "CP-T07",
+        "CP-T16",
+        "CP-T20",
+        "CP-T22",
+        "CP-T23"
+      ],
+      "verbatim": "\u7531 owner \u6838\u51c6\u7576\u524d\u89d2\u8272\u8cc7\u6599\u53ca\u5be6\u969b\u8996\u89ba\u4f9d\u64da\uff1b\u6587\u5b57\u6982\u5ff5\u6279\u51c6\u4e0d\u7b49\u65bc\u5be6\u5716\u6279\u51c6\uff0c\u5be6\u969b\u5f71\u7247\u5916\u89c0\u9700\u56de\u5be9\uff1b\u6539\u89d2\u8272\u9700\u91cd\u6838\u3002",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "CP-REQ-06",
+      "implementation_paths": [
+        "skills/character-performance-direction/SKILL.md"
+      ],
+      "proposed_owners": [
+        "character-performance-direction"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#CP-REQ-06",
+      "test_ids": [
+        "CP-T01",
+        "CP-T06",
+        "CP-T16",
+        "CP-T18",
+        "CP-T20",
+        "CP-T21",
+        "CP-T24",
+        "CP-T26"
+      ],
+      "verbatim": "\u4ee5\u539f\u6587\u8a9e\u7fa9\u3001\u89d2\u8272\u53ca\u7528\u9014\u6307\u5c0e\u8a9e\u8abf\u3001\u7bc0\u594f\u3001\u91cd\u97f3\u3001\u505c\u9813\u3001\u8868\u60c5\u3001\u773c\u795e\u3001\u59ff\u614b/\u624b\u52e2\uff1b\u8996\u9700\u8981\u52a0\u93e1\u982d/\u8072\u97f3\u7d04\u675f\uff0c\u5206\u958b\u53e3\u64ad\u8207 cues\u3002 K-PERF \u6062\u5fa9 P01/P05 \u4e26\u5fc5\u8b80 C05/C07/C06\uff08\u53e3\u64ad\u5373\u89f8\u767c\uff09\uff0cRM-CP02 \u53ca\u5f62\u6210\u9a57\u6536\u610f\u5716\u7528 RM-CP03\uff1b\u4f9d K-CREATIVE \u89f8\u767c material rhythm/camera/framing/light/style\u3002",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "CP-REQ-07",
+      "implementation_paths": [
+        "skills/character-performance-direction/SKILL.md"
+      ],
+      "proposed_owners": [
+        "character-performance-direction"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#CP-REQ-07",
+      "test_ids": [
+        "CP-T01",
+        "CP-T06",
+        "CP-T16",
+        "CP-T21"
+      ],
+      "verbatim": "\u4ee5\u6307\u5b9a\u8a9e\u8a00\u70ba\u6e96\uff1b\u83ef\u8a9e\u512a\u5148\u81ea\u7136\u53f0\u7063\u83ef\u8a9e\uff1b\u8655\u7406\u5c08\u540d\u3001\u505c\u9813\u53ca\u4f30\u8a08\u6642\u9577\uff0c\u885d\u7a81\u9808\u63d0\u51fa\u5ef6\u9577\u3001\u5206\u6bb5\u6216\u7d93\u6838\u51c6\u53e6\u7248\u6539\u7a3f\u3002 \u4f9d RM-CP02 \u7684\u81ea\u7136\u53f0\u7063\u83ef\u8a9e/\u76ee\u6a19\u8a9e\u8a00\u3001\u8b80\u97f3\u5f85\u78ba\u8a8d\u3001\u8a9e\u901f/\u91cd\u97f3/\u505c\u9813\u8207\u6587\u5b57\u5206\u96e2\u6307\u5f15\uff0c\u4e0d\u628a\u5b9a\u6027\u8a2d\u8a08\u8996\u70ba\u7cbe\u5bc6\u63a7\u5236\u3002",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "CP-REQ-08",
+      "implementation_paths": [
+        "skills/character-performance-direction/SKILL.md"
+      ],
+      "proposed_owners": [
+        "character-performance-direction"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#CP-REQ-08",
+      "test_ids": [
+        "CP-T01",
+        "CP-T07",
+        "CP-T08",
+        "CP-T10",
+        "CP-T15",
+        "CP-T16",
+        "CP-R03",
+        "CP-R05",
+        "CP-R08",
+        "CP-T28"
+      ],
+      "verbatim": "\u9075\u5faa WF-CP01 \u6838\u51c6\u5716\uff1b\u5b8c\u6574\u6210\u7247\u6210\u529f\u5fc5\u7d93 G1\u2013G7\uff08G5 \u5141\u8a31\u660e\u78ba\u7565\u904e\u5c0f\u6a23\uff09\uff1b\u6bcf\u500b\u6279\u51c6\u9069\u7528\u7cbe\u78ba\u8cc7\u6599\u8207\u7248\u6b21\u3002",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "CP-REQ-09",
+      "implementation_paths": [
+        "skills/character-performance-direction/SKILL.md"
+      ],
+      "proposed_owners": [
+        "character-performance-direction"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#CP-REQ-09",
+      "test_ids": [
+        "CP-T01",
+        "CP-T08",
+        "CP-T11",
+        "CP-T16",
+        "CP-T18",
+        "CP-T20",
+        "CP-R04",
+        "CP-T25"
+      ],
+      "verbatim": "\u64f4\u5145\u65e2\u6709 Canonical Director Project/Production Specification\uff1b\u4fdd\u7559\u8eab\u4efd/\u7248\u6b21\u3001\u7d20\u6750\u3001\u539f\u6587\u3001\u8868\u6f14\u3001\u4f9d\u8cf4\u3001\u9a57\u6536\uff1bL1 \u7121 provider \u4f9d\u8cf4\u3002",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "CP-REQ-10",
+      "implementation_paths": [
+        "skills/character-performance-direction/SKILL.md"
+      ],
+      "proposed_owners": [
+        "character-performance-direction"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#CP-REQ-10",
+      "test_ids": [
+        "CP-T09",
+        "CP-T11",
+        "CP-T12",
+        "CP-T16",
+        "CP-T18",
+        "CP-R04",
+        "CP-T25"
+      ],
+      "verbatim": "\u5148\u6b63\u5178\u5f8c\u76ee\u6a19\uff1b\u78ba\u8a8d\u7576\u524d\u6a21\u578b\u3001\u6a21\u5f0f\u3001\u53c3\u8003\u3001\u8a9e\u8a00\u3001\u5507\u540c\u6b65\u3001\u6642\u9577/\u89e3\u6790\u5ea6\u3001\u63a7\u5236\u5f37\u5ea6\u3001\u5de5\u5177\u53ca\u5831\u50f9\uff0c\u6d3e\u751f L2 \u7559\u5b58\u8b49\u64da\u3002 \u7528 RM-CP03 \u660e\u78ba\u8a2d\u8a08\u6838\u5fc3\u9a57\u6536\u8207\u76ee\u6a19\u5dee\u7570\uff0c\u4e0d\u7528\u77e5\u8b58\u672c\u8eab\u4f5c\u80fd\u529b\u8b49\u64da\u3002",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "CP-REQ-11",
+      "implementation_paths": [
+        "skills/character-performance-direction/SKILL.md"
+      ],
+      "proposed_owners": [
+        "character-performance-direction"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#CP-REQ-11",
+      "test_ids": [
+        "CP-T09",
+        "CP-T12",
+        "CP-T20",
+        "CP-R04",
+        "CP-T25"
+      ],
+      "verbatim": "\u5c0d\u8981\u6c42\u5206\u985e\u76f8\u5bb9\u3001\u90e8\u5206\u3001\u4e0d\u652f\u63f4\u6216\u672a\u77e5\uff1b\u89d2\u8272\u3001\u539f\u6587\u3001\u8a9e\u97f3\u6216\u6f14\u7e79\u6838\u5fc3\u8b8a\u66f4\u56de\u4e0a\u6e38\u6838\u51c6\uff1b\u5176\u4ed6\u91cd\u8981\u5dee\u7570\u9700\u660e\u78ba\u6c7a\u5b9a\u3002",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "CP-REQ-12",
+      "implementation_paths": [
+        "skills/character-performance-direction/SKILL.md"
+      ],
+      "proposed_owners": [
+        "character-performance-direction"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#CP-REQ-12",
+      "test_ids": [
+        "CP-T10",
+        "CP-T16"
+      ],
+      "verbatim": "\u5efa\u8b70\u4f4e\u6210\u672c\u5c0f\u6a23\uff0c\u4f7f\u7528\u8005\u53ef\u660e\u78ba\u7565\u904e\uff1b\u5c0f\u6a23\u53f0\u8a5e\u3001\u9020\u578b\u3001\u767c\u97f3/\u5634\u578b\u56de\u5be9\u9650\u5c0f\u6a23\uff1b\u6b63\u5f0f\u5168\u7247\u53e6\u6279\u51c6\u3002",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "CP-REQ-13",
+      "implementation_paths": [
+        "skills/character-performance-direction/SKILL.md"
+      ],
+      "proposed_owners": [
+        "character-performance-direction"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#CP-REQ-13",
+      "test_ids": [
+        "CP-T03",
+        "CP-T05",
+        "CP-T07",
+        "CP-T10",
+        "CP-T11",
+        "CP-T12",
+        "CP-T16",
+        "CP-T19",
+        "CP-T23"
+      ],
+      "verbatim": "\u6bcf\u6b21 consequential action \u5148\u5c55\u793a\u76ee\u7684\u3001\u7d20\u6750/\u4e0a\u50b3\u3001\u76ee\u6a19/\u64cd\u4f5c\u3001\u5831\u50f9\u3001\u9810\u7b97\u8207\u91cd\u8a66\u7bc4\u570d\uff0c\u53d6\u5f97\u7cbe\u78ba\u6838\u51c6\u3002\u5916\u90e8\u4ea4\u63a5\u74b0\u5883\u4ecd\u9808\u78ba\u8a8d\u5be6\u969b\u52d5\u4f5c\u3002 \u5916\u90e8\u89d2\u8272\u5716/\u53c3\u8003\u4ea6\u9069\u7528 RM-P03/P04/P05 \u7684\u5be6\u969b\u80fd\u529b\u3001\u52d5\u4f5c/\u8cbb\u7528/\u5916\u50b3\u6279\u51c6\u53ca\u4f86\u6e90\u898f\u5247\u3002",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "CP-REQ-14",
+      "implementation_paths": [
+        "skills/character-performance-direction/SKILL.md"
+      ],
+      "proposed_owners": [
+        "character-performance-direction"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#CP-REQ-14",
+      "test_ids": [
+        "CP-T11",
+        "CP-T12",
+        "CP-T13",
+        "CP-T16",
+        "CP-R04"
+      ],
+      "verbatim": "\u8a18\u9304\u5be6\u969b\u4f5c\u696d\u3001\u8f38\u5165/\u89d2\u8272/\u76ee\u6a19\u7248\u6b21\u3001\u7d50\u679c\u53ca\u5df2\u77e5\u8cbb\u7528\u3001\u8017\u6642\u8207\u4e0d\u78ba\u5b9a\uff1b\u90e8\u5206/\u5931\u6557/\u672a\u56de\u50b3\u5982\u5be6\u6a19\u793a\uff1b\u672a\u77e5\u57f7\u884c\u72c0\u614b\u4e0d\u76f2\u91cd\u8a66\u3002",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "CP-REQ-15",
+      "implementation_paths": [
+        "skills/character-performance-direction/SKILL.md"
+      ],
+      "proposed_owners": [
+        "character-performance-direction"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#CP-REQ-15",
+      "test_ids": [
+        "CP-T08",
+        "CP-T09",
+        "CP-T11",
+        "CP-T16",
+        "CP-R04"
+      ],
+      "verbatim": "\u53ea\u6709\u5df2\u9a57\u8b49\u53ef\u7528\u4e14\u5df2\u6388\u6b0a\u7684\u76ee\u6a19\u624d\u76f4\u63a5\u57f7\u884c\uff1b\u5426\u5247\u63d0\u4f9b L1/L2\u3001Windows Codex/CapCut \u6216\u4eba\u5de5\u4ea4\u63a5\u53ef\u8ffd\u6eaf\u8cc7\u8a0a\uff1b\u7b49\u5f85\u5be6\u969b\u56de\u50b3\u3002",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "CP-REQ-16",
+      "implementation_paths": [
+        "skills/character-performance-direction/SKILL.md"
+      ],
+      "proposed_owners": [
+        "character-performance-direction"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#CP-REQ-16",
+      "test_ids": [
+        "CP-T05",
+        "CP-T13",
+        "CP-T14",
+        "CP-T16",
+        "CP-T28"
+      ],
+      "verbatim": "\u4ee5\u5be6\u969b\u6210\u7247\u8207\u6838\u51c6\u7248\u6b21\u6838\u5c0d\u6642\u9577\u3001\u6bd4\u4f8b\u3001\u89e3\u6790\u5ea6\u3001\u5f71\u97f3\u6d41\u3001\u53ef\u64ad\u653e\u6027\u3001\u6587\u4ef6/\u7d50\u679c\u95dc\u806f\u53ca\u53ef\u5f97\u5be6\u6263\u3002",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "CP-REQ-17",
+      "implementation_paths": [
+        "skills/character-performance-direction/SKILL.md"
+      ],
+      "proposed_owners": [
+        "character-performance-direction"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#CP-REQ-17",
+      "test_ids": [
+        "CP-T05",
+        "CP-T13",
+        "CP-T14",
+        "CP-T15",
+        "CP-T16",
+        "CP-T18",
+        "CP-T24",
+        "CP-T28"
+      ],
+      "verbatim": "\u53ef\u9760\u771f\u4eba\u6216\u5be6\u969b\u97f3\u8996\u8a0a\u5224\u8b80\u78ba\u8a8d\u539f\u6587\u3001\u76ee\u6a19\u8a9e\u8a00\u81ea\u7136\u5ea6\u3001\u5634\u578b\u3001\u8a9e\u7fa9\u60c5\u7dd2\u3001\u89d2\u8272\u5916\u89c0\u3001\u8072\u7dda/\u624b\u52e2\u9023\u7e8c\u6027\u3001\u975e\u9810\u671f\u97f3\u8a0a\uff1b\u5340\u5206\u89c0\u5bdf/Owner \u56de\u5831/\u672a\u77e5\u3002 \u4f9d K-REVIEW \u67e5 RM-CP01/02/03 \u548c\u6709\u95dc C/P \u77e5\u8b58\uff1b\u5be6\u969b\u8072\u756b\u624d\u80fd\u9a57\u8b49\u6838\u5fc3\u54c1\u8cea\u3002review-only \u5141\u8a31\u6709\u754c\u5831\u544a\u3002",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "CP-REQ-18",
+      "implementation_paths": [
+        "skills/character-performance-direction/SKILL.md"
+      ],
+      "proposed_owners": [
+        "character-performance-direction"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#CP-REQ-18",
+      "test_ids": [
+        "CP-T07",
+        "CP-T14",
+        "CP-T15",
+        "CP-T16",
+        "CP-R05",
+        "CP-T28"
+      ],
+      "verbatim": "\u5be9\u67e5\u5df2\u6838\u51c6\u8981\u6c42\u8207\u5177\u9ad4\u7d50\u679c\uff1bOwner \u5c0d\u6307\u5b9a\u5b8c\u6574\u6210\u7247\u7248\u6b21\u660e\u78ba\u63a5\u53d7\u624d END_ACCEPTED\uff1b\u91cd\u8981\u7f3a\u53e3\u56de\u4fee/\u88dc\u8b49\uff1b\u767c\u5e03\u7368\u7acb\u6388\u6b0a\u3002",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "CP-REQ-19",
+      "implementation_paths": [
+        "skills/character-performance-direction/SKILL.md"
+      ],
+      "proposed_owners": [
+        "character-performance-direction"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#CP-REQ-19",
+      "test_ids": [
+        "CP-T04",
+        "CP-T06",
+        "CP-T07",
+        "CP-T08",
+        "CP-T17",
+        "CP-T20",
+        "CP-R03",
+        "CP-R05",
+        "CP-R08",
+        "CP-T27"
+      ],
+      "verbatim": "\u539f\u6587\u3001\u89d2\u8272\u3001\u6f14\u7e79\u3001\u6b63\u5178\u3001L2\u3001\u4f5c\u696d\u8207\u7d50\u679c\u5177\u7a69\u5b9a\u8eab\u4efd/\u7248\u6b21\u548c\u4f9d\u8cf4\uff1b\u8b8a\u66f4\u4f7f\u76f8\u4f9d\u6838\u51c6\u8207\u7d50\u679c\u904e\u671f\uff0c\u90e8\u5206\u672a\u53d7\u5f71\u97ff\u8cc7\u6599\u4fdd\u7559\u3002",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "CP-REQ-20",
+      "implementation_paths": [
+        "skills/character-performance-direction/SKILL.md"
+      ],
+      "proposed_owners": [
+        "character-performance-direction"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#CP-REQ-20",
+      "test_ids": [
+        "CP-T12",
+        "CP-T17",
+        "CP-T27"
+      ],
+      "verbatim": "\u6d41\u7a0b\u5177\u6709\u660e\u793a wait/stop/pause/resume/failure/retry/partial/declined/unrecoverable\uff1b\u6bcf\u56de\u5408\u6700\u591a\u4e00\u9805\u95dc\u9375\u554f\u984c\uff0c\u4e0d\u91cd\u554f\u5df2\u7b54\uff0c\u4fdd\u7559\u5f85\u6c7a\u8207 job \u72c0\u614b\u3002",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "CP-REQ-21",
+      "implementation_paths": [
+        "skills/character-performance-direction/SKILL.md"
+      ],
+      "proposed_owners": [
+        "character-performance-direction"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#CP-REQ-21",
+      "test_ids": [
+        "CP-T02",
+        "CP-T18",
+        "CP-R06",
+        "CP-T21",
+        "CP-T22",
+        "CP-T23",
+        "CP-T24",
+        "CP-T25",
+        "CP-T26",
+        "CP-T27",
+        "CP-T28",
+        "CP-T29"
+      ],
+      "verbatim": "\u4f9d E4 Usage Map \u95b1\u8b80\u89f8\u767c RM\uff0c\u8a18\u9304\u53ef\u67e5\u6838\u7684\u6750\u6599 ID\u3001\u4f86\u6e90\u7248\u6b21\u3001\u61c9\u7528\u4f4d\u7f6e/\u6c7a\u7b56\u53ca\u9650\u5236\uff1b\u5916\u90e8\u80fd\u529b\u53e6\u67e5\u7576\u524d\u8b49\u64da\u3002 \u4f9d E4 v0.2 Usage Map \u53ca Workflow Blueprint \u7684 10 decision groups\u300151 distinct uses\uff0c\u5728\u6c7a\u7b56\u524d\u5be6\u969b\u67e5 triggered required \u6750\u6599\uff1b\u6b63\u5178 P \u898f\u5247\u7528 exact structured retrieval\u3001C/CP \u7528 advisory\uff0c\u7f3a\u4ef6\u3001\u885d\u7a81\u3001\u8de8\u968e\u6bb5/\u7248\u6b21\u91cd\u6838\u5747\u8655\u7406\u3002\u65b0\u589e RM-CP01/02/03 \u6838\u51c6\u5f8c\u6309\u89f8\u767c\u5fc5\u8b80\u3002",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "CP-REQ-22",
+      "implementation_paths": [
+        "skills/character-performance-direction/SKILL.md"
+      ],
+      "proposed_owners": [
+        "character-performance-direction"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#CP-REQ-22",
+      "test_ids": [
+        "CP-T03",
+        "CP-T15",
+        "CP-T17",
+        "CP-T19",
+        "CP-T23"
+      ],
+      "verbatim": "\u672c\u4eba/\u6388\u6b0a\u7d20\u6750\u3001\u4e0d\u5047\u5192\u3001\u4e0d\u8aa4\u5c0e\u3001\u6700\u5c0f\u5fc5\u8981\u8cc7\u6599\uff1b\u5916\u90e8\u4e0a\u50b3\u3001\u8072\u97f3/\u8096\u50cf\u5229\u7528\u3001\u767c\u5e03\u6216\u64f4\u5f35\u6b0a\u9650\u5404\u9700\u76f8\u61c9\u540c\u610f\uff1b\u4e0d\u5b58\u5e33\u5bc6\u65bc\u4ea4\u63a5\u3002",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "CP-REQ-23",
+      "implementation_paths": [
+        "skills/character-performance-direction/SKILL.md"
+      ],
+      "proposed_owners": [
+        "character-performance-direction"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#CP-REQ-23",
+      "test_ids": [
+        "CP-T04",
+        "CP-R01",
+        "CP-R02",
+        "CP-R03",
+        "CP-R04",
+        "CP-R05",
+        "CP-R06",
+        "CP-R07",
+        "CP-R08",
+        "CP-T26",
+        "CP-T29"
+      ],
+      "verbatim": "\u4fdd\u7559 Quick\u3001Professional/SW-01\u3001\u6545\u4e8b\u5275\u4f5c\u3001Bible/inspirational\u3001\u975e\u6558\u4e8b\u97f3\u6a02\u3001Director Bundle\u3001\u65e2\u6709\u6b63\u5178/L1\u2013L3\u3001R5/R6/rough/final/publication\u3002\u65b0\u6a21\u5f0f\u4e0d\u5f97\u7e5e\u904e\u539f gate\u3002",
+      "verification_state": "EXPECTED"
+    },
+    {
+      "change": "preserve",
+      "id": "CP-REQ-24",
+      "implementation_paths": [
+        "skills/character-performance-direction/SKILL.md"
+      ],
+      "proposed_owners": [
+        "character-performance-direction"
+      ],
+      "routing_or_operation": "Preserve existing route, data and applicable deterministic checks.",
+      "runtime_result": "NOT VERIFIED",
+      "source": "approved/E4_DUAL_CP_Requirement_Acceptance_Matrix_v0.2_DRAFT.json#CP-REQ-24",
+      "test_ids": [
+        "CP-R01",
+        "CP-R06",
+        "CP-R08",
+        "CP-T29"
+      ],
+      "verbatim": "\u4ee5 Owner \u4e0a\u50b3\u7684\u5be6\u969b 1.0.5 ZIP \u53ca 113 \u6210\u54e1\u96dc\u6e4a\u4f5c\u5de5\u4f5c\u57fa\u6e96\uff0c\u5be6\u4f5c\u524d\u6838\u5c0d\u3001\u4fdd\u7559\u539f identity\u3001\u539f audience\u3001\u7121\u95dc\u8cc7\u7522\u8207\u5c08\u696d\u8cc7\u6599\uff1b\u8b8a\u66f4\u6e05\u518a/\u56de\u6b78\u3002",
+      "verification_state": "EXPECTED"
+    }
+  ]
+}

@@ -1,21 +1,27 @@
 {
   "added": [
-    "assets/verification/e5-silent-test.mp4",
-    "skills/character-performance-direction/SKILL.md",
-    "skills/character-performance-direction/agents/openai.yaml",
-    "skills/character-performance-direction/references/E3_Vibe_Character_Performance_Director_Delta_Behavioral_Design_v0.1.md",
-    "skills/character-performance-direction/references/E4.1_Knowledge_A_Character_Design_Visual_Continuity_v0.1.md",
-    "skills/character-performance-direction/references/E4.1_Knowledge_B_Semantic_Speech_Expressive_Performance_v0.1.md",
-    "skills/character-performance-direction/references/E4.1_Knowledge_C_Audiovisual_Performance_Quality_Review_v0.1.md",
-    "skills/character-performance-direction/references/E4_Vibe_Character_Performance_Director_Delta_Plugin_Design_Specification_v0.2.md",
-    "skills/character-performance-direction/references/E4_Vibe_Character_Performance_Director_Reference_Material_Evaluation_Usage_Map_v0.2.md",
-    "skills/character-performance-direction/references/E4_Vibe_Character_Performance_Director_Workflow_Blueprint_v0.2.json",
-    "skills/character-performance-direction/references/consultation-bindings.json",
-    "tools/cp_checks.py"
+    "docs/DUAL-CP-acceptance-matrix.json",
+    "docs/DUAL-CP-approved-specification.md",
+    "docs/DUAL-CP-requirement-traceability.json",
+    "skills/character-performance-direction/references/dual-cp/RM-CP04_Dual_Dialogue_Performance.md",
+    "skills/character-performance-direction/references/dual-cp/RM-CP05_Actual_Master_Timeline_and_AV_Continuity.md",
+    "skills/character-performance-direction/references/dual-cp/RM-CP06_Multimedia_Visual_Composition.md",
+    "skills/character-performance-direction/references/dual-cp/installed-material-index.json",
+    "skills/character-performance-direction/references/dual-cp/knowledge-behavior-registry.json",
+    "skills/character-performance-direction/references/dual-cp/operation-contracts.json",
+    "skills/character-performance-direction/references/dual-cp/operation-records.md",
+    "skills/character-performance-direction/references/dual-cp/wf-cp01.json",
+    "skills/character-performance-direction/references/dual-cp/wf-cp03.json",
+    "tools/dual_cp_checks.py",
+    "tools/dual_cp_media.py",
+    "tools/production_state_json.py"
   ],
   "application_tool_artifacts": [
-    "assets/verification/e5-silent-test.mp4",
-    "tools/cp_checks.py"
+    "skills/character-performance-direction/references/dual-cp/wf-cp01.json",
+    "skills/character-performance-direction/references/dual-cp/wf-cp03.json",
+    "tools/dual_cp_checks.py",
+    "tools/dual_cp_media.py",
+    "tools/production_state_json.py"
   ],
   "application_tool_contracts": [
     {
@@ -49,18 +55,105 @@
     {
       "contract_sha256": "05dd242c8d7052ae4e9b08db2518ddbcf5354ce95259c1e7fc9bc883f3e8e23b",
       "tool_id": "cp-target-adaptation"
+    },
+    {
+      "contract_sha256": "5d963c357f383e53c5245d208f0577cf89e139167ca457649a91e0a95a9547fd",
+      "tool_id": "dual-cp-av-evidence"
+    },
+    {
+      "contract_sha256": "7e8bd4d139f534ab6bdb58ab25f89d589f34701353a0dd629c3650add621da5c",
+      "tool_id": "dual-cp-composition-plan"
+    },
+    {
+      "contract_sha256": "3bb58add49226d8394bcf2c0627e4fa6847be668187a85aae9db99948147b196",
+      "tool_id": "dual-cp-master-timeline"
+    },
+    {
+      "contract_sha256": "6dc2dd3dd30c961cb4ebde7e7ca09e72e2271dbcd4db0f9c42dd44abaefa8df8",
+      "tool_id": "dual-cp-media-clock"
+    },
+    {
+      "contract_sha256": "4be74d3aadc62b5b142f85755d2ad9e0e4629854914c1ccc56938c0051e11ecf",
+      "tool_id": "dual-cp-revision-and-scope"
+    },
+    {
+      "contract_sha256": "27d29359530148a81d6ca33d824005282a2a4fa7078985f238d3e02ffb58d292",
+      "tool_id": "dual-cp-source-readiness"
+    },
+    {
+      "contract_sha256": "b221831d2dac3e75f91e74466df248f11eab205327a9b404c1284e6556990bb2",
+      "tool_id": "dual-cp-speaker-turns"
+    },
+    {
+      "contract_sha256": "dfbfd9bb2641f3380fd3f068cd14adb7d071458a6daeb023b1db91c1e6cb9ed7",
+      "tool_id": "dual-cp-target-handoff"
+    },
+    {
+      "contract_sha256": "84dae46e1a327ecae6e222a4a285d0ce37b220a97e4f03d4e923d4b6cb7b57cf",
+      "tool_id": "dual-cp-workflow-projection"
+    },
+    {
+      "contract_sha256": "35eff7ceaf53b97130f5c511720260fc8d935a6f0f1fe811ab9376972f9c08ed",
+      "tool_id": "production-state-asset-check"
+    },
+    {
+      "contract_sha256": "c9a97d3c32b94310f0f51ff258b3ae599be4489d4c625ddb521ca4263838773b",
+      "tool_id": "production-state-compatibility"
+    },
+    {
+      "contract_sha256": "ffc776bfc49f7c6ee0a84fb116dff2d62d632ae59a6f3f9823342f29da393ddc",
+      "tool_id": "production-state-execution-state"
+    },
+    {
+      "contract_sha256": "0a8f2d7e93a460f3bf7580249429f67cde9d0ec4b9707d9e79035af61cf40201",
+      "tool_id": "production-state-package-check"
+    },
+    {
+      "contract_sha256": "d3edeadf6e4d214e30fd135fb821b5a203077c0f9e64f213f3d8ecbe2671fc1f",
+      "tool_id": "production-state-provenance"
+    },
+    {
+      "contract_sha256": "3771adc2a7995c27073a595444a58980094654cefcaca253737cea362a2ae76f",
+      "tool_id": "production-state-state-check"
+    },
+    {
+      "contract_sha256": "4b6c8967b0e6d2200339a429576ad6b2886dc93fe147f154e79cadf84d55f302",
+      "tool_id": "screenplay-guard-bridge"
+    },
+    {
+      "contract_sha256": "e70dfb80227623f6856b96506e43dc2d936e71c1b6de8beed6239b929dd8a18f",
+      "tool_id": "screenplay-guard-p7"
+    },
+    {
+      "contract_sha256": "f9e7c8adf85b87c10aa7d0617d43225662da91e6a5265a5d400345068fe8d336",
+      "tool_id": "screenplay-guard-p8-draft"
+    },
+    {
+      "contract_sha256": "e7f510674d9c454087178e423df3bbce0a1e8302a80d6878e2d376ac844f8780",
+      "tool_id": "screenplay-guard-p8-entry"
+    },
+    {
+      "contract_sha256": "61e4e79b270c94c8a3093aba5038ae553029f9c451b74fbe31733edcb44da48e",
+      "tool_id": "screenplay-guard-revision"
     }
   ],
-  "baseline_tree_sha256": "ba1484687f90f196e31755a2f1ed9e342ba7a0caa63e69974d02bdf7f9a29354",
+  "baseline_tree_sha256": "e438a495666832da5c8f56eb4f1460905c31d813401b65b0d9e420eb7973c802",
   "changed": [
     ".codex-plugin/plugin.json",
     "CONTENT-MANIFEST.json",
     "plugin.json",
-    "skills/director-orchestrator-state/SKILL.md"
+    "skills/character-performance-direction/SKILL.md",
+    "skills/character-performance-direction/agents/openai.yaml",
+    "skills/director-orchestrator-state/SKILL.md",
+    "skills/production-execution-review/SKILL.md",
+    "skills/production-spec-packaging/SKILL.md",
+    "skills/professional-screenwriting/SKILL.md",
+    "skills/target-capability-adaptation/SKILL.md"
   ],
-  "plan_sha256": "114ec91d34a3ed0276f7434878993acd09139b97b380a347202fd688ae79e6e7",
+  "plan_sha256": "fdcedd96bdc68e5752a117a2cde2df2e92b7d70c92711631952e968ab07a2a1d",
   "preserved": [
     "assets/gpt-icon.png",
+    "assets/verification/e5-silent-test.mp4",
     "docs/acceptance-tests.md",
     "docs/application-tool-binding.json",
     "docs/application-tool-contract.json",
@@ -102,6 +195,14 @@
     "scripts/production_engine.py",
     "scripts/reference_consultation_probe.py",
     "scripts/screenplay_guard.py",
+    "skills/character-performance-direction/references/E3_Vibe_Character_Performance_Director_Delta_Behavioral_Design_v0.1.md",
+    "skills/character-performance-direction/references/E4.1_Knowledge_A_Character_Design_Visual_Continuity_v0.1.md",
+    "skills/character-performance-direction/references/E4.1_Knowledge_B_Semantic_Speech_Expressive_Performance_v0.1.md",
+    "skills/character-performance-direction/references/E4.1_Knowledge_C_Audiovisual_Performance_Quality_Review_v0.1.md",
+    "skills/character-performance-direction/references/E4_Vibe_Character_Performance_Director_Delta_Plugin_Design_Specification_v0.2.md",
+    "skills/character-performance-direction/references/E4_Vibe_Character_Performance_Director_Reference_Material_Evaluation_Usage_Map_v0.2.md",
+    "skills/character-performance-direction/references/E4_Vibe_Character_Performance_Director_Workflow_Blueprint_v0.2.json",
+    "skills/character-performance-direction/references/consultation-bindings.json",
     "skills/cinematic-direction-quality/SKILL.md",
     "skills/cinematic-direction-quality/agents/openai.yaml",
     "skills/cinematic-direction-quality/lookup/knowledge-index.json",
@@ -119,7 +220,6 @@
     "skills/director-orchestrator-state/lookup/knowledge-index.json",
     "skills/director-orchestrator-state/references/RM-P05_project_state_asset_provenance_standard.md",
     "skills/director-orchestrator-state/scripts/production_engine.py",
-    "skills/production-execution-review/SKILL.md",
     "skills/production-execution-review/agents/openai.yaml",
     "skills/production-execution-review/lookup/knowledge-index.json",
     "skills/production-execution-review/references/RM-C02_camera_techniques_glossary.md",
@@ -132,7 +232,6 @@
     "skills/production-execution-review/references/RM-P04_production_execution_result_contract.md",
     "skills/production-execution-review/references/RM-P05_project_state_asset_provenance_standard.md",
     "skills/production-execution-review/scripts/production_engine.py",
-    "skills/production-spec-packaging/SKILL.md",
     "skills/production-spec-packaging/agents/openai.yaml",
     "skills/production-spec-packaging/lookup/knowledge-index.json",
     "skills/production-spec-packaging/references/RM-C08_visual_style_options_reference.md",
@@ -140,7 +239,6 @@
     "skills/production-spec-packaging/references/RM-P02_portable_production_package_standard.md",
     "skills/production-spec-packaging/references/RM-P05_project_state_asset_provenance_standard.md",
     "skills/production-spec-packaging/scripts/production_engine.py",
-    "skills/professional-screenwriting/SKILL.md",
     "skills/professional-screenwriting/agents/openai.yaml",
     "skills/professional-screenwriting/references/RM-W01_Professional_Screenwriting_Fundamentals_v0.3.1_FDR-01_DRAFT.md",
     "skills/professional-screenwriting/references/RM-W02_Dramatic_Storytelling_and_Dialogue_v0.3.2_RIC-01_DRAFT.md",
@@ -160,13 +258,13 @@
     "skills/story-and-creative-development/references/RM-S02_bible_story_template_rubric.md",
     "skills/story-and-creative-development/references/RM-S03_inspirational_story_templates_list.md",
     "skills/story-and-creative-development/references/RM-S04_inspirational_story_rubric.md",
-    "skills/target-capability-adaptation/SKILL.md",
     "skills/target-capability-adaptation/agents/openai.yaml",
     "skills/target-capability-adaptation/lookup/knowledge-index.json",
     "skills/target-capability-adaptation/references/RM-P01_canonical_production_specification_standard.md",
     "skills/target-capability-adaptation/references/RM-P03_target_capability_adaptation_standard.md",
     "skills/target-capability-adaptation/references/RM-P05_project_state_asset_provenance_standard.md",
-    "skills/target-capability-adaptation/scripts/production_engine.py"
+    "skills/target-capability-adaptation/scripts/production_engine.py",
+    "tools/cp_checks.py"
   ],
   "removed": [],
   "schema": "plugin-builder-change-manifest-v1"
