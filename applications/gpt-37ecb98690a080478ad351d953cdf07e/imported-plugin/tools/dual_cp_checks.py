@@ -78,6 +78,50 @@ def check_workflow(data):
     return [], {'next_state': target, 'mode': mode, 'legacy_read_only_projection': projected}
 
 
+def validate_approved_speaker_mapping(data, speakers, turns):
+    """Compare against independently retained G1 speaker assignment; never derive approval from draft turns."""
+    record = data.get('approved_speaker_by_utterance')
+    if record is None:
+        return ['APPROVED_SPEAKER_MAPPING_REQUIRED']
+    if not isinstance(record, dict):
+        return ['APPROVED_SPEAKER_MAPPING_INVALID']
+    current_source_revision = data.get('current_source_revision')
+    current_approval_revision = data.get('current_speaker_approval_revision')
+    if not identifier(current_source_revision) or not identifier(current_approval_revision):
+        return ['CURRENT_SPEAKER_APPROVAL_REFERENCE_REQUIRED']
+    if (record.get('source_revision') != current_source_revision
+            or record.get('source_sha256') != data['approved_source_sha256']):
+        return ['APPROVED_SPEAKER_MAPPING_STALE']
+    assignments = record.get('utterances')
+    if not isinstance(assignments, list) or not assignments:
+        return ['APPROVED_SPEAKER_MAPPING_INVALID']
+    approved = {}
+    for row in assignments:
+        if (not isinstance(row, dict) or not identifier(row.get('utterance_id'))
+                or not identifier(row.get('speaker_id')) or row['speaker_id'] not in speakers
+                or type(row.get('source_start')) is not int or type(row.get('source_end')) is not int
+                or not 0 <= row['source_start'] < row['source_end'] <= len(data['source_text'])
+                or row['utterance_id'] in approved):
+            return ['APPROVED_SPEAKER_MAPPING_INVALID']
+        approved[row['utterance_id']] = row
+    revision = digest({'source_revision': record['source_revision'],
+                       'source_sha256': record['source_sha256'], 'utterances': assignments})
+    if revision != current_approval_revision:
+        return ['APPROVED_SPEAKER_MAPPING_STALE']
+    if not locked_approval(record.get('approval'), 'G1_SPEAKER_ASSIGNMENT', revision):
+        return ['APPROVED_SPEAKER_APPROVAL_MISSING_OR_STALE']
+    if set(approved) != {turn['id'] for turn in turns}:
+        return ['APPROVED_SPEAKER_MAPPING_COVERAGE_MISMATCH']
+    issues = []
+    for turn in turns:
+        row = approved[turn['id']]
+        if (row['source_start'], row['source_end']) != (turn['source_start'], turn['source_end']):
+            issues.append('APPROVED_SPEAKER_SPAN_MISMATCH:' + turn['id'])
+        if row['speaker_id'] != turn['speaker_id']:
+            issues.append('APPROVED_SPEAKER_MISMATCH:' + turn['id'])
+    return issues
+
+
 def validate_speakers(data):
     mode, roster, turns, text = (data[key] for key in ('mode', 'roster', 'turns', 'source_text'))
     if data.get('approved_source_sha256') != hashlib.sha256(text.encode('utf-8')).hexdigest():
@@ -111,6 +155,10 @@ def validate_speakers(data):
         previous_end, previous_span = end, hi
     if actual_spans != locked_spans or used != speakers:
         return ['LOCKED_SPEECH_OR_SPEAKER_COVERAGE_INCOMPLETE'], {}
+    if mode == 'DUAL':
+        issues = validate_approved_speaker_mapping(data, speakers, turns)
+        if issues:
+            return issues, {}
     return [], {'turn_ids': [item['id'] for item in turns], 'mode': mode, 'speaker_count': len(speakers)}
 
 
