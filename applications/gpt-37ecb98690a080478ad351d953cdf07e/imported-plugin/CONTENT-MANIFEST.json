@@ -3,7 +3,7 @@
   "files": [
     {
       "path": ".codex-plugin/plugin.json",
-      "sha256": "a010599ae85e171b079df24564088cd8a0868f4ecdfa6d878bf08946a5db00aa",
+      "sha256": "c393412895c5c42f74f0b7da6d31a14dbcf3f2ff2c233c8f0cb3e3f666f94183",
       "size": 2345
     },
     {
@@ -223,7 +223,7 @@
     },
     {
       "path": "plugin.json",
-      "sha256": "8afe5639405b4af13c26c762ce1b7f09281f133e39becc818bd1785f719156a3",
+      "sha256": "6d12ef757ba21eb81f9906f02b747d78aab4849c8aeff87653efa2acee78582f",
       "size": 2503
     },
     {
@@ -243,8 +243,8 @@
     },
     {
       "path": "skills/character-performance-direction/SKILL.md",
-      "sha256": "748a022770c531c0a1b9d76ca926b3e08eb194df124462fff9a6bedb9c0dcfd4",
-      "size": 10624
+      "sha256": "f376c7c658922898add06dc91d02c62630d2ac506883ab2b842a4fa38e583137",
+      "size": 11510
     },
     {
       "path": "skills/character-performance-direction/agents/openai.yaml",
@@ -318,13 +318,13 @@
     },
     {
       "path": "skills/character-performance-direction/references/dual-cp/operation-contracts.json",
-      "sha256": "6d7538331fc8fd9c112925490ddf0ee25370fd265d1789549b036b58472005c9",
-      "size": 75367
+      "sha256": "8242d29d77f55f497653f3324278328b7e79f777201f2b4c179e39431230d222",
+      "size": 78373
     },
     {
       "path": "skills/character-performance-direction/references/dual-cp/operation-records.md",
-      "sha256": "d64f2e3ec8981ee8be38fca23f77fba5fd2946b5c16b13d13a98120e7caeb2be",
-      "size": 3424
+      "sha256": "1b46714c83c3634a9068abfeb1345ab4cc8f5f54d309faa6c1cec1818d782eef",
+      "size": 5606
     },
     {
       "path": "skills/character-performance-direction/references/dual-cp/wf-cp01.json",
@@ -673,8 +673,8 @@
     },
     {
       "path": "tools/dual_cp_checks.py",
-      "sha256": "03a0affec30dd77e5c5142f430068f5909ae16d2bb2cc8a5d7f917e65f57fae0",
-      "size": 17659
+      "sha256": "9aaccedb2cba6756a1c9c31f8e0e2156db3c3439de658b30e1737e720d70a54c",
+      "size": 20334
     },
     {
       "path": "tools/dual_cp_media.py",

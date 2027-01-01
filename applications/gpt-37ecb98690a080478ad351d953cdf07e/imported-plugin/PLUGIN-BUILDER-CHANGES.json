@@ -1,27 +1,7 @@
 {
-  "added": [
-    "docs/DUAL-CP-acceptance-matrix.json",
-    "docs/DUAL-CP-approved-specification.md",
-    "docs/DUAL-CP-requirement-traceability.json",
-    "skills/character-performance-direction/references/dual-cp/RM-CP04_Dual_Dialogue_Performance.md",
-    "skills/character-performance-direction/references/dual-cp/RM-CP05_Actual_Master_Timeline_and_AV_Continuity.md",
-    "skills/character-performance-direction/references/dual-cp/RM-CP06_Multimedia_Visual_Composition.md",
-    "skills/character-performance-direction/references/dual-cp/installed-material-index.json",
-    "skills/character-performance-direction/references/dual-cp/knowledge-behavior-registry.json",
-    "skills/character-performance-direction/references/dual-cp/operation-contracts.json",
-    "skills/character-performance-direction/references/dual-cp/operation-records.md",
-    "skills/character-performance-direction/references/dual-cp/wf-cp01.json",
-    "skills/character-performance-direction/references/dual-cp/wf-cp03.json",
-    "tools/dual_cp_checks.py",
-    "tools/dual_cp_media.py",
-    "tools/production_state_json.py"
-  ],
+  "added": [],
   "application_tool_artifacts": [
-    "skills/character-performance-direction/references/dual-cp/wf-cp01.json",
-    "skills/character-performance-direction/references/dual-cp/wf-cp03.json",
-    "tools/dual_cp_checks.py",
-    "tools/dual_cp_media.py",
-    "tools/production_state_json.py"
+    "tools/dual_cp_checks.py"
   ],
   "application_tool_contracts": [
     {
@@ -81,7 +61,7 @@
       "tool_id": "dual-cp-source-readiness"
     },
     {
-      "contract_sha256": "b221831d2dac3e75f91e74466df248f11eab205327a9b404c1284e6556990bb2",
+      "contract_sha256": "e74720c9c1e3545e9ffbf222cb12fe16f74a8a2ca65d03e8ca167fe215f5196e",
       "tool_id": "dual-cp-speaker-turns"
     },
     {
@@ -137,23 +117,23 @@
       "tool_id": "screenplay-guard-revision"
     }
   ],
-  "baseline_tree_sha256": "e438a495666832da5c8f56eb4f1460905c31d813401b65b0d9e420eb7973c802",
+  "baseline_tree_sha256": "5785625d4264006ff6be8aa3de63465c8d3c33555b66afd1877b67dde0858789",
   "changed": [
     ".codex-plugin/plugin.json",
     "CONTENT-MANIFEST.json",
     "plugin.json",
     "skills/character-performance-direction/SKILL.md",
-    "skills/character-performance-direction/agents/openai.yaml",
-    "skills/director-orchestrator-state/SKILL.md",
-    "skills/production-execution-review/SKILL.md",
-    "skills/production-spec-packaging/SKILL.md",
-    "skills/professional-screenwriting/SKILL.md",
-    "skills/target-capability-adaptation/SKILL.md"
+    "skills/character-performance-direction/references/dual-cp/operation-contracts.json",
+    "skills/character-performance-direction/references/dual-cp/operation-records.md",
+    "tools/dual_cp_checks.py"
   ],
-  "plan_sha256": "fdcedd96bdc68e5752a117a2cde2df2e92b7d70c92711631952e968ab07a2a1d",
+  "plan_sha256": "ad4df91355b04c005da97a27b4c85a95027bbd25ef94ab97b7a81c08bf066e11",
   "preserved": [
     "assets/gpt-icon.png",
     "assets/verification/e5-silent-test.mp4",
+    "docs/DUAL-CP-acceptance-matrix.json",
+    "docs/DUAL-CP-approved-specification.md",
+    "docs/DUAL-CP-requirement-traceability.json",
     "docs/acceptance-tests.md",
     "docs/application-tool-binding.json",
     "docs/application-tool-contract.json",
@@ -195,6 +175,7 @@
     "scripts/production_engine.py",
     "scripts/reference_consultation_probe.py",
     "scripts/screenplay_guard.py",
+    "skills/character-performance-direction/agents/openai.yaml",
     "skills/character-performance-direction/references/E3_Vibe_Character_Performance_Director_Delta_Behavioral_Design_v0.1.md",
     "skills/character-performance-direction/references/E4.1_Knowledge_A_Character_Design_Visual_Continuity_v0.1.md",
     "skills/character-performance-direction/references/E4.1_Knowledge_B_Semantic_Speech_Expressive_Performance_v0.1.md",
@@ -203,6 +184,13 @@
     "skills/character-performance-direction/references/E4_Vibe_Character_Performance_Director_Reference_Material_Evaluation_Usage_Map_v0.2.md",
     "skills/character-performance-direction/references/E4_Vibe_Character_Performance_Director_Workflow_Blueprint_v0.2.json",
     "skills/character-performance-direction/references/consultation-bindings.json",
+    "skills/character-performance-direction/references/dual-cp/RM-CP04_Dual_Dialogue_Performance.md",
+    "skills/character-performance-direction/references/dual-cp/RM-CP05_Actual_Master_Timeline_and_AV_Continuity.md",
+    "skills/character-performance-direction/references/dual-cp/RM-CP06_Multimedia_Visual_Composition.md",
+    "skills/character-performance-direction/references/dual-cp/installed-material-index.json",
+    "skills/character-performance-direction/references/dual-cp/knowledge-behavior-registry.json",
+    "skills/character-performance-direction/references/dual-cp/wf-cp01.json",
+    "skills/character-performance-direction/references/dual-cp/wf-cp03.json",
     "skills/cinematic-direction-quality/SKILL.md",
     "skills/cinematic-direction-quality/agents/openai.yaml",
     "skills/cinematic-direction-quality/lookup/knowledge-index.json",
@@ -216,10 +204,12 @@
     "skills/cinematic-direction-quality/references/RM-C08_visual_style_options_reference.md",
     "skills/cinematic-direction-quality/references/RM-S02_bible_story_template_rubric.md",
     "skills/cinematic-direction-quality/references/RM-S04_inspirational_story_rubric.md",
+    "skills/director-orchestrator-state/SKILL.md",
     "skills/director-orchestrator-state/agents/openai.yaml",
     "skills/director-orchestrator-state/lookup/knowledge-index.json",
     "skills/director-orchestrator-state/references/RM-P05_project_state_asset_provenance_standard.md",
     "skills/director-orchestrator-state/scripts/production_engine.py",
+    "skills/production-execution-review/SKILL.md",
     "skills/production-execution-review/agents/openai.yaml",
     "skills/production-execution-review/lookup/knowledge-index.json",
     "skills/production-execution-review/references/RM-C02_camera_techniques_glossary.md",
@@ -232,6 +222,7 @@
     "skills/production-execution-review/references/RM-P04_production_execution_result_contract.md",
     "skills/production-execution-review/references/RM-P05_project_state_asset_provenance_standard.md",
     "skills/production-execution-review/scripts/production_engine.py",
+    "skills/production-spec-packaging/SKILL.md",
     "skills/production-spec-packaging/agents/openai.yaml",
     "skills/production-spec-packaging/lookup/knowledge-index.json",
     "skills/production-spec-packaging/references/RM-C08_visual_style_options_reference.md",
@@ -239,6 +230,7 @@
     "skills/production-spec-packaging/references/RM-P02_portable_production_package_standard.md",
     "skills/production-spec-packaging/references/RM-P05_project_state_asset_provenance_standard.md",
     "skills/production-spec-packaging/scripts/production_engine.py",
+    "skills/professional-screenwriting/SKILL.md",
     "skills/professional-screenwriting/agents/openai.yaml",
     "skills/professional-screenwriting/references/RM-W01_Professional_Screenwriting_Fundamentals_v0.3.1_FDR-01_DRAFT.md",
     "skills/professional-screenwriting/references/RM-W02_Dramatic_Storytelling_and_Dialogue_v0.3.2_RIC-01_DRAFT.md",
@@ -258,13 +250,16 @@
     "skills/story-and-creative-development/references/RM-S02_bible_story_template_rubric.md",
     "skills/story-and-creative-development/references/RM-S03_inspirational_story_templates_list.md",
     "skills/story-and-creative-development/references/RM-S04_inspirational_story_rubric.md",
+    "skills/target-capability-adaptation/SKILL.md",
     "skills/target-capability-adaptation/agents/openai.yaml",
     "skills/target-capability-adaptation/lookup/knowledge-index.json",
     "skills/target-capability-adaptation/references/RM-P01_canonical_production_specification_standard.md",
     "skills/target-capability-adaptation/references/RM-P03_target_capability_adaptation_standard.md",
     "skills/target-capability-adaptation/references/RM-P05_project_state_asset_provenance_standard.md",
     "skills/target-capability-adaptation/scripts/production_engine.py",
-    "tools/cp_checks.py"
+    "tools/cp_checks.py",
+    "tools/dual_cp_media.py",
+    "tools/production_state_json.py"
   ],
   "removed": [],
   "schema": "plugin-builder-change-manifest-v1"

@@ -51,156 +51,6 @@
         "INSTALLED_REALIZATION",
         "BEHAVIOR"
       ],
-      "id": "dual-cp-av-evidence-capability",
-      "realization_need": "TOOL_REQUIRED",
-      "requirement_ids": [
-        "DCP-REQ-06",
-        "DCP-REQ-16",
-        "DCP-REQ-17",
-        "DCP-REQ-21"
-      ],
-      "runtime_targets": [
-        "ChatGPT Work Local/Desktop",
-        "Codex"
-      ],
-      "schema": "plugin-builder-capability-v1",
-      "skill_bindings": [
-        "production-execution-review"
-      ],
-      "tool_id": "dual-cp-av-evidence"
-    },
-    {
-      "evidence_targets": [
-        "STRUCTURE",
-        "OPERATION",
-        "INSTALLED_REALIZATION",
-        "BEHAVIOR"
-      ],
-      "id": "dual-cp-composition-plan-capability",
-      "realization_need": "TOOL_REQUIRED",
-      "requirement_ids": [
-        "DCP-REQ-12",
-        "DCP-REQ-13",
-        "DCP-REQ-14",
-        "DCP-REQ-15"
-      ],
-      "runtime_targets": [
-        "ChatGPT Work Local/Desktop",
-        "Codex"
-      ],
-      "schema": "plugin-builder-capability-v1",
-      "skill_bindings": [
-        "character-performance-direction"
-      ],
-      "tool_id": "dual-cp-composition-plan"
-    },
-    {
-      "evidence_targets": [
-        "STRUCTURE",
-        "OPERATION",
-        "INSTALLED_REALIZATION",
-        "BEHAVIOR"
-      ],
-      "id": "dual-cp-master-timeline-capability",
-      "realization_need": "TOOL_REQUIRED",
-      "requirement_ids": [
-        "DCP-REQ-09",
-        "DCP-REQ-10",
-        "DCP-REQ-11"
-      ],
-      "runtime_targets": [
-        "ChatGPT Work Local/Desktop",
-        "Codex"
-      ],
-      "schema": "plugin-builder-capability-v1",
-      "skill_bindings": [
-        "character-performance-direction"
-      ],
-      "tool_id": "dual-cp-master-timeline"
-    },
-    {
-      "evidence_targets": [
-        "STRUCTURE",
-        "OPERATION",
-        "INSTALLED_REALIZATION",
-        "BEHAVIOR"
-      ],
-      "id": "dual-cp-media-clock-capability",
-      "realization_need": "TOOL_REQUIRED",
-      "requirement_ids": [
-        "DCP-REQ-08",
-        "DCP-REQ-09",
-        "DCP-REQ-10",
-        "DCP-REQ-16",
-        "DCP-REQ-17",
-        "DCP-REQ-21"
-      ],
-      "runtime_targets": [
-        "ChatGPT Work Local/Desktop",
-        "Codex"
-      ],
-      "schema": "plugin-builder-capability-v1",
-      "skill_bindings": [
-        "production-execution-review"
-      ],
-      "tool_id": "dual-cp-media-clock"
-    },
-    {
-      "evidence_targets": [
-        "STRUCTURE",
-        "OPERATION",
-        "INSTALLED_REALIZATION",
-        "BEHAVIOR"
-      ],
-      "id": "dual-cp-revision-and-scope-capability",
-      "realization_need": "TOOL_REQUIRED",
-      "requirement_ids": [
-        "DCP-REQ-18",
-        "DCP-REQ-19",
-        "DCP-REQ-20"
-      ],
-      "runtime_targets": [
-        "ChatGPT Work Local/Desktop",
-        "Codex"
-      ],
-      "schema": "plugin-builder-capability-v1",
-      "skill_bindings": [
-        "director-orchestrator-state"
-      ],
-      "tool_id": "dual-cp-revision-and-scope"
-    },
-    {
-      "evidence_targets": [
-        "STRUCTURE",
-        "OPERATION",
-        "INSTALLED_REALIZATION",
-        "BEHAVIOR"
-      ],
-      "id": "dual-cp-source-readiness-capability",
-      "realization_need": "TOOL_REQUIRED",
-      "requirement_ids": [
-        "DCP-REQ-07",
-        "DCP-REQ-08",
-        "DCP-REQ-11",
-        "DCP-REQ-20"
-      ],
-      "runtime_targets": [
-        "ChatGPT Work Local/Desktop",
-        "Codex"
-      ],
-      "schema": "plugin-builder-capability-v1",
-      "skill_bindings": [
-        "character-performance-direction"
-      ],
-      "tool_id": "dual-cp-source-readiness"
-    },
-    {
-      "evidence_targets": [
-        "STRUCTURE",
-        "OPERATION",
-        "INSTALLED_REALIZATION",
-        "BEHAVIOR"
-      ],
       "id": "dual-cp-speaker-turns-capability",
       "realization_need": "TOOL_REQUIRED",
       "requirement_ids": [
@@ -217,401 +67,6 @@
         "character-performance-direction"
       ],
       "tool_id": "dual-cp-speaker-turns"
-    },
-    {
-      "evidence_targets": [
-        "STRUCTURE",
-        "OPERATION",
-        "INSTALLED_REALIZATION",
-        "BEHAVIOR"
-      ],
-      "id": "dual-cp-target-handoff-capability",
-      "realization_need": "TOOL_REQUIRED",
-      "requirement_ids": [
-        "DCP-REQ-15",
-        "DCP-REQ-16",
-        "DCP-REQ-17",
-        "DCP-REQ-18"
-      ],
-      "runtime_targets": [
-        "ChatGPT Work Local/Desktop",
-        "Codex"
-      ],
-      "schema": "plugin-builder-capability-v1",
-      "skill_bindings": [
-        "production-spec-packaging",
-        "target-capability-adaptation"
-      ],
-      "tool_id": "dual-cp-target-handoff"
-    },
-    {
-      "evidence_targets": [
-        "STRUCTURE",
-        "OPERATION",
-        "INSTALLED_REALIZATION",
-        "BEHAVIOR"
-      ],
-      "id": "dual-cp-workflow-projection-capability",
-      "realization_need": "TOOL_REQUIRED",
-      "requirement_ids": [
-        "DCP-REQ-01",
-        "DCP-REQ-02",
-        "DCP-REQ-07",
-        "DCP-REQ-20"
-      ],
-      "runtime_targets": [
-        "ChatGPT Work Local/Desktop",
-        "Codex"
-      ],
-      "schema": "plugin-builder-capability-v1",
-      "skill_bindings": [
-        "director-orchestrator-state"
-      ],
-      "tool_id": "dual-cp-workflow-projection"
-    },
-    {
-      "evidence_targets": [
-        "STRUCTURE",
-        "OPERATION",
-        "INSTALLED_REALIZATION",
-        "BEHAVIOR"
-      ],
-      "id": "production-state-asset-check-capability",
-      "realization_need": "TOOL_REQUIRED",
-      "requirement_ids": [
-        "REQ-005",
-        "REQ-007",
-        "REQ-008",
-        "REQ-009",
-        "REQ-010",
-        "REQ-011",
-        "REQ-012",
-        "REQ-014",
-        "REQ-015",
-        "REQ-020",
-        "REQ-027"
-      ],
-      "runtime_targets": [
-        "ChatGPT Work Local/Desktop",
-        "Codex"
-      ],
-      "schema": "plugin-builder-capability-v1",
-      "skill_bindings": [
-        "director-orchestrator-state",
-        "production-spec-packaging",
-        "target-capability-adaptation",
-        "production-execution-review"
-      ],
-      "tool_id": "production-state-asset-check"
-    },
-    {
-      "evidence_targets": [
-        "STRUCTURE",
-        "OPERATION",
-        "INSTALLED_REALIZATION",
-        "BEHAVIOR"
-      ],
-      "id": "production-state-compatibility-capability",
-      "realization_need": "TOOL_REQUIRED",
-      "requirement_ids": [
-        "REQ-005",
-        "REQ-007",
-        "REQ-008",
-        "REQ-009",
-        "REQ-010",
-        "REQ-011",
-        "REQ-012",
-        "REQ-014",
-        "REQ-015",
-        "REQ-020",
-        "REQ-027"
-      ],
-      "runtime_targets": [
-        "ChatGPT Work Local/Desktop",
-        "Codex"
-      ],
-      "schema": "plugin-builder-capability-v1",
-      "skill_bindings": [
-        "director-orchestrator-state",
-        "production-spec-packaging",
-        "target-capability-adaptation",
-        "production-execution-review"
-      ],
-      "tool_id": "production-state-compatibility"
-    },
-    {
-      "evidence_targets": [
-        "STRUCTURE",
-        "OPERATION",
-        "INSTALLED_REALIZATION",
-        "BEHAVIOR"
-      ],
-      "id": "production-state-execution-state-capability",
-      "realization_need": "TOOL_REQUIRED",
-      "requirement_ids": [
-        "REQ-005",
-        "REQ-007",
-        "REQ-008",
-        "REQ-009",
-        "REQ-010",
-        "REQ-011",
-        "REQ-012",
-        "REQ-014",
-        "REQ-015",
-        "REQ-020",
-        "REQ-027"
-      ],
-      "runtime_targets": [
-        "ChatGPT Work Local/Desktop",
-        "Codex"
-      ],
-      "schema": "plugin-builder-capability-v1",
-      "skill_bindings": [
-        "director-orchestrator-state",
-        "production-spec-packaging",
-        "target-capability-adaptation",
-        "production-execution-review"
-      ],
-      "tool_id": "production-state-execution-state"
-    },
-    {
-      "evidence_targets": [
-        "STRUCTURE",
-        "OPERATION",
-        "INSTALLED_REALIZATION",
-        "BEHAVIOR"
-      ],
-      "id": "production-state-package-check-capability",
-      "realization_need": "TOOL_REQUIRED",
-      "requirement_ids": [
-        "REQ-005",
-        "REQ-007",
-        "REQ-008",
-        "REQ-009",
-        "REQ-010",
-        "REQ-011",
-        "REQ-012",
-        "REQ-014",
-        "REQ-015",
-        "REQ-020",
-        "REQ-027"
-      ],
-      "runtime_targets": [
-        "ChatGPT Work Local/Desktop",
-        "Codex"
-      ],
-      "schema": "plugin-builder-capability-v1",
-      "skill_bindings": [
-        "director-orchestrator-state",
-        "production-spec-packaging",
-        "target-capability-adaptation",
-        "production-execution-review"
-      ],
-      "tool_id": "production-state-package-check"
-    },
-    {
-      "evidence_targets": [
-        "STRUCTURE",
-        "OPERATION",
-        "INSTALLED_REALIZATION",
-        "BEHAVIOR"
-      ],
-      "id": "production-state-provenance-capability",
-      "realization_need": "TOOL_REQUIRED",
-      "requirement_ids": [
-        "REQ-005",
-        "REQ-007",
-        "REQ-008",
-        "REQ-009",
-        "REQ-010",
-        "REQ-011",
-        "REQ-012",
-        "REQ-014",
-        "REQ-015",
-        "REQ-020",
-        "REQ-027"
-      ],
-      "runtime_targets": [
-        "ChatGPT Work Local/Desktop",
-        "Codex"
-      ],
-      "schema": "plugin-builder-capability-v1",
-      "skill_bindings": [
-        "director-orchestrator-state",
-        "production-spec-packaging",
-        "target-capability-adaptation",
-        "production-execution-review"
-      ],
-      "tool_id": "production-state-provenance"
-    },
-    {
-      "evidence_targets": [
-        "STRUCTURE",
-        "OPERATION",
-        "INSTALLED_REALIZATION",
-        "BEHAVIOR"
-      ],
-      "id": "production-state-state-check-capability",
-      "realization_need": "TOOL_REQUIRED",
-      "requirement_ids": [
-        "REQ-005",
-        "REQ-007",
-        "REQ-008",
-        "REQ-009",
-        "REQ-010",
-        "REQ-011",
-        "REQ-012",
-        "REQ-014",
-        "REQ-015",
-        "REQ-020",
-        "REQ-027"
-      ],
-      "runtime_targets": [
-        "ChatGPT Work Local/Desktop",
-        "Codex"
-      ],
-      "schema": "plugin-builder-capability-v1",
-      "skill_bindings": [
-        "director-orchestrator-state",
-        "production-spec-packaging",
-        "target-capability-adaptation",
-        "production-execution-review"
-      ],
-      "tool_id": "production-state-state-check"
-    },
-    {
-      "evidence_targets": [
-        "STRUCTURE",
-        "OPERATION",
-        "INSTALLED_REALIZATION",
-        "BEHAVIOR"
-      ],
-      "id": "screenplay-contract-p7",
-      "realization_need": "TOOL_REQUIRED",
-      "requirement_ids": [
-        "SW-REQ-06",
-        "SW-REQ-24",
-        "SW-REQ-27",
-        "SW-REQ-30",
-        "SW-REQ-31",
-        "SW-REQ-32"
-      ],
-      "runtime_targets": [
-        "ChatGPT Work Local/Desktop",
-        "Codex"
-      ],
-      "schema": "plugin-builder-capability-v1",
-      "skill_bindings": [
-        "professional-screenwriting",
-        "director-orchestrator-state"
-      ],
-      "tool_id": "screenplay-guard-p7"
-    },
-    {
-      "evidence_targets": [
-        "STRUCTURE",
-        "OPERATION",
-        "INSTALLED_REALIZATION",
-        "BEHAVIOR"
-      ],
-      "id": "screenplay-contract-p8-draft",
-      "realization_need": "TOOL_REQUIRED",
-      "requirement_ids": [
-        "SW-REQ-06",
-        "SW-REQ-24",
-        "SW-REQ-27",
-        "SW-REQ-30",
-        "SW-REQ-31",
-        "SW-REQ-32"
-      ],
-      "runtime_targets": [
-        "ChatGPT Work Local/Desktop",
-        "Codex"
-      ],
-      "schema": "plugin-builder-capability-v1",
-      "skill_bindings": [
-        "professional-screenwriting",
-        "director-orchestrator-state"
-      ],
-      "tool_id": "screenplay-guard-p8-draft"
-    },
-    {
-      "evidence_targets": [
-        "STRUCTURE",
-        "OPERATION",
-        "INSTALLED_REALIZATION",
-        "BEHAVIOR"
-      ],
-      "id": "screenplay-contract-p8-entry",
-      "realization_need": "TOOL_REQUIRED",
-      "requirement_ids": [
-        "SW-REQ-06",
-        "SW-REQ-24",
-        "SW-REQ-27",
-        "SW-REQ-30",
-        "SW-REQ-31",
-        "SW-REQ-32"
-      ],
-      "runtime_targets": [
-        "ChatGPT Work Local/Desktop",
-        "Codex"
-      ],
-      "schema": "plugin-builder-capability-v1",
-      "skill_bindings": [
-        "professional-screenwriting",
-        "director-orchestrator-state"
-      ],
-      "tool_id": "screenplay-guard-p8-entry"
-    },
-    {
-      "evidence_targets": [
-        "STRUCTURE",
-        "OPERATION",
-        "INSTALLED_REALIZATION",
-        "BEHAVIOR"
-      ],
-      "id": "screenplay-guard-bridge-capability",
-      "realization_need": "TOOL_REQUIRED",
-      "requirement_ids": [
-        "SW-REQ-06",
-        "SW-REQ-24",
-        "SW-REQ-27",
-        "SW-REQ-30",
-        "SW-REQ-31",
-        "SW-REQ-32"
-      ],
-      "runtime_targets": [
-        "ChatGPT Work Local/Desktop",
-        "Codex"
-      ],
-      "schema": "plugin-builder-capability-v1",
-      "skill_bindings": [
-        "professional-screenwriting"
-      ],
-      "tool_id": "screenplay-guard-bridge"
-    },
-    {
-      "evidence_targets": [
-        "STRUCTURE",
-        "OPERATION",
-        "INSTALLED_REALIZATION",
-        "BEHAVIOR"
-      ],
-      "id": "screenplay-guard-revision-capability",
-      "realization_need": "TOOL_REQUIRED",
-      "requirement_ids": [
-        "SW-REQ-33",
-        "SW-REQ-34"
-      ],
-      "runtime_targets": [
-        "ChatGPT Work Local/Desktop",
-        "Codex"
-      ],
-      "schema": "plugin-builder-capability-v1",
-      "skill_bindings": [
-        "professional-screenwriting"
-      ],
-      "tool_id": "screenplay-guard-revision"
     },
     {
       "evidence_targets": [
@@ -928,12 +383,12 @@
       "tool_id": null
     }
   ],
-  "capabilities_sha256": "ec650d727fcd0ca4203b0ddcb0c960a37b93de0c3892385eb5c9a855552c0c08",
-  "content_tree_sha256": "5a924f31d3313e9f7d0dc466bef3f9b08258b02c83c2a9c5469c59a86689d476",
+  "capabilities_sha256": "fbf78c18bf2b5f03181cb64ef63e1248cb866411651fac7f2a4e83e6a1e47284",
+  "content_tree_sha256": "bd5fdee9415c7cce99b243c191f5998fae81c1d45e9feda6a8e69544299813a2",
   "dependencies_sha256": "a08b00030922e43b5a49ddaed0d8c328f12c1add5920be7ed05acf03d412e4e5",
   "effective_inventory": {
-    "baseline_manifest_sha256": "65811ce0d5ff1715f4d26f60103fa43e872b26809edf04af032ccdb52a5e0ee7",
-    "baseline_tree_sha256": "e438a495666832da5c8f56eb4f1460905c31d813401b65b0d9e420eb7973c802",
+    "baseline_manifest_sha256": "b1fd6a89616447b6f1a53a0566d0f4743a068c9c2a1b7d666fe4f1540c03d146",
+    "baseline_tree_sha256": "5785625d4264006ff6be8aa3de63465c8d3c33555b66afd1877b67dde0858789",
     "capabilities": [
       {
         "evidence_targets": [
@@ -2072,80 +1527,201 @@
         "baseline_contract_sha256": "456f9d514696a82e18461eaadbec4a5a4bc5db6cb6c5d8ce525508b1dd412de3",
         "decision": "KEEP",
         "effective_contract_sha256": "456f9d514696a82e18461eaadbec4a5a4bc5db6cb6c5d8ce525508b1dd412de3",
-        "evidence": "Keep exact v1.0.6 tool and binding bytes.",
+        "evidence": "Preserve exact baseline contract. Shared module edits affect only the speaker-turns dispatch.",
         "tool_id": "cp-action-authorization"
       },
       {
         "baseline_contract_sha256": "eae4f13314b94090e4f48ba6384690cfe758a47390d6a6fbb73081a289f1dd45",
         "decision": "KEEP",
         "effective_contract_sha256": "eae4f13314b94090e4f48ba6384690cfe758a47390d6a6fbb73081a289f1dd45",
-        "evidence": "Keep exact v1.0.6 tool and binding bytes.",
+        "evidence": "Preserve exact baseline contract. Shared module edits affect only the speaker-turns dispatch.",
         "tool_id": "cp-character-basis"
       },
       {
         "baseline_contract_sha256": "357fa6d9c386eb7ac16dc89155b01b98cb081bd3adf4122416597b5d2617c8ef",
         "decision": "KEEP",
         "effective_contract_sha256": "357fa6d9c386eb7ac16dc89155b01b98cb081bd3adf4122416597b5d2617c8ef",
-        "evidence": "Keep exact v1.0.6 tool and binding bytes.",
+        "evidence": "Preserve exact baseline contract. Shared module edits affect only the speaker-turns dispatch.",
         "tool_id": "cp-dependency-staleness"
       },
       {
         "baseline_contract_sha256": "c8828e4434abd181cda78927b14ada49ff8042718a99bc1227150ee05b6c6b9a",
         "decision": "KEEP",
         "effective_contract_sha256": "c8828e4434abd181cda78927b14ada49ff8042718a99bc1227150ee05b6c6b9a",
-        "evidence": "Keep exact v1.0.6 tool and binding bytes.",
+        "evidence": "Preserve exact baseline contract. Shared module edits affect only the speaker-turns dispatch.",
         "tool_id": "cp-exact-source"
       },
       {
         "baseline_contract_sha256": "fe62f3ec5364c58797f60458c49c715b100f56bc8527f86d54ae1cf5581c3bea",
         "decision": "KEEP",
         "effective_contract_sha256": "fe62f3ec5364c58797f60458c49c715b100f56bc8527f86d54ae1cf5581c3bea",
-        "evidence": "Keep exact v1.0.6 tool and binding bytes.",
+        "evidence": "Preserve exact baseline contract. Shared module edits affect only the speaker-turns dispatch.",
         "tool_id": "cp-media-evidence"
       },
       {
         "baseline_contract_sha256": "f175cf3854e5df403a608706aea5bc6d6d827b1ab6a30508d0ff3376a55bdf4a",
         "decision": "KEEP",
         "effective_contract_sha256": "f175cf3854e5df403a608706aea5bc6d6d827b1ab6a30508d0ff3376a55bdf4a",
-        "evidence": "Keep exact v1.0.6 tool and binding bytes.",
+        "evidence": "Preserve exact baseline contract. Shared module edits affect only the speaker-turns dispatch.",
         "tool_id": "cp-portable-package"
       },
       {
         "baseline_contract_sha256": "c432b658d797e37e9799873aa456792b3a7d87d43afb98d27350a530424f6914",
         "decision": "KEEP",
         "effective_contract_sha256": "c432b658d797e37e9799873aa456792b3a7d87d43afb98d27350a530424f6914",
-        "evidence": "Keep exact v1.0.6 tool and binding bytes.",
+        "evidence": "Preserve exact baseline contract. Shared module edits affect only the speaker-turns dispatch.",
         "tool_id": "cp-stage-transition"
       },
       {
         "baseline_contract_sha256": "05dd242c8d7052ae4e9b08db2518ddbcf5354ce95259c1e7fc9bc883f3e8e23b",
         "decision": "KEEP",
         "effective_contract_sha256": "05dd242c8d7052ae4e9b08db2518ddbcf5354ce95259c1e7fc9bc883f3e8e23b",
-        "evidence": "Keep exact v1.0.6 tool and binding bytes.",
+        "evidence": "Preserve exact baseline contract. Shared module edits affect only the speaker-turns dispatch.",
         "tool_id": "cp-target-adaptation"
+      },
+      {
+        "baseline_contract_sha256": "5d963c357f383e53c5245d208f0577cf89e139167ca457649a91e0a95a9547fd",
+        "decision": "KEEP",
+        "effective_contract_sha256": "5d963c357f383e53c5245d208f0577cf89e139167ca457649a91e0a95a9547fd",
+        "evidence": "Preserve exact baseline contract. Shared module edits affect only the speaker-turns dispatch.",
+        "tool_id": "dual-cp-av-evidence"
+      },
+      {
+        "baseline_contract_sha256": "7e8bd4d139f534ab6bdb58ab25f89d589f34701353a0dd629c3650add621da5c",
+        "decision": "KEEP",
+        "effective_contract_sha256": "7e8bd4d139f534ab6bdb58ab25f89d589f34701353a0dd629c3650add621da5c",
+        "evidence": "Preserve exact baseline contract. Shared module edits affect only the speaker-turns dispatch.",
+        "tool_id": "dual-cp-composition-plan"
+      },
+      {
+        "baseline_contract_sha256": "3bb58add49226d8394bcf2c0627e4fa6847be668187a85aae9db99948147b196",
+        "decision": "KEEP",
+        "effective_contract_sha256": "3bb58add49226d8394bcf2c0627e4fa6847be668187a85aae9db99948147b196",
+        "evidence": "Preserve exact baseline contract. Shared module edits affect only the speaker-turns dispatch.",
+        "tool_id": "dual-cp-master-timeline"
+      },
+      {
+        "baseline_contract_sha256": "6dc2dd3dd30c961cb4ebde7e7ca09e72e2271dbcd4db0f9c42dd44abaefa8df8",
+        "decision": "KEEP",
+        "effective_contract_sha256": "6dc2dd3dd30c961cb4ebde7e7ca09e72e2271dbcd4db0f9c42dd44abaefa8df8",
+        "evidence": "Preserve exact baseline contract. Shared module edits affect only the speaker-turns dispatch.",
+        "tool_id": "dual-cp-media-clock"
+      },
+      {
+        "baseline_contract_sha256": "4be74d3aadc62b5b142f85755d2ad9e0e4629854914c1ccc56938c0051e11ecf",
+        "decision": "KEEP",
+        "effective_contract_sha256": "4be74d3aadc62b5b142f85755d2ad9e0e4629854914c1ccc56938c0051e11ecf",
+        "evidence": "Preserve exact baseline contract. Shared module edits affect only the speaker-turns dispatch.",
+        "tool_id": "dual-cp-revision-and-scope"
+      },
+      {
+        "baseline_contract_sha256": "27d29359530148a81d6ca33d824005282a2a4fa7078985f238d3e02ffb58d292",
+        "decision": "KEEP",
+        "effective_contract_sha256": "27d29359530148a81d6ca33d824005282a2a4fa7078985f238d3e02ffb58d292",
+        "evidence": "Preserve exact baseline contract. Shared module edits affect only the speaker-turns dispatch.",
+        "tool_id": "dual-cp-source-readiness"
+      },
+      {
+        "baseline_contract_sha256": "b221831d2dac3e75f91e74466df248f11eab205327a9b404c1284e6556990bb2",
+        "decision": "MODIFY",
+        "effective_contract_sha256": "e74720c9c1e3545e9ffbf222cb12fe16f74a8a2ca65d03e8ca167fe215f5196e",
+        "evidence": "SS107-V01 exact proposed contract",
+        "tool_id": "dual-cp-speaker-turns"
+      },
+      {
+        "baseline_contract_sha256": "dfbfd9bb2641f3380fd3f068cd14adb7d071458a6daeb023b1db91c1e6cb9ed7",
+        "decision": "KEEP",
+        "effective_contract_sha256": "dfbfd9bb2641f3380fd3f068cd14adb7d071458a6daeb023b1db91c1e6cb9ed7",
+        "evidence": "Preserve exact baseline contract. Shared module edits affect only the speaker-turns dispatch.",
+        "tool_id": "dual-cp-target-handoff"
+      },
+      {
+        "baseline_contract_sha256": "84dae46e1a327ecae6e222a4a285d0ce37b220a97e4f03d4e923d4b6cb7b57cf",
+        "decision": "KEEP",
+        "effective_contract_sha256": "84dae46e1a327ecae6e222a4a285d0ce37b220a97e4f03d4e923d4b6cb7b57cf",
+        "evidence": "Preserve exact baseline contract. Shared module edits affect only the speaker-turns dispatch.",
+        "tool_id": "dual-cp-workflow-projection"
+      },
+      {
+        "baseline_contract_sha256": "35eff7ceaf53b97130f5c511720260fc8d935a6f0f1fe811ab9376972f9c08ed",
+        "decision": "KEEP",
+        "effective_contract_sha256": "35eff7ceaf53b97130f5c511720260fc8d935a6f0f1fe811ab9376972f9c08ed",
+        "evidence": "Preserve exact baseline contract. Shared module edits affect only the speaker-turns dispatch.",
+        "tool_id": "production-state-asset-check"
+      },
+      {
+        "baseline_contract_sha256": "c9a97d3c32b94310f0f51ff258b3ae599be4489d4c625ddb521ca4263838773b",
+        "decision": "KEEP",
+        "effective_contract_sha256": "c9a97d3c32b94310f0f51ff258b3ae599be4489d4c625ddb521ca4263838773b",
+        "evidence": "Preserve exact baseline contract. Shared module edits affect only the speaker-turns dispatch.",
+        "tool_id": "production-state-compatibility"
+      },
+      {
+        "baseline_contract_sha256": "ffc776bfc49f7c6ee0a84fb116dff2d62d632ae59a6f3f9823342f29da393ddc",
+        "decision": "KEEP",
+        "effective_contract_sha256": "ffc776bfc49f7c6ee0a84fb116dff2d62d632ae59a6f3f9823342f29da393ddc",
+        "evidence": "Preserve exact baseline contract. Shared module edits affect only the speaker-turns dispatch.",
+        "tool_id": "production-state-execution-state"
+      },
+      {
+        "baseline_contract_sha256": "0a8f2d7e93a460f3bf7580249429f67cde9d0ec4b9707d9e79035af61cf40201",
+        "decision": "KEEP",
+        "effective_contract_sha256": "0a8f2d7e93a460f3bf7580249429f67cde9d0ec4b9707d9e79035af61cf40201",
+        "evidence": "Preserve exact baseline contract. Shared module edits affect only the speaker-turns dispatch.",
+        "tool_id": "production-state-package-check"
+      },
+      {
+        "baseline_contract_sha256": "d3edeadf6e4d214e30fd135fb821b5a203077c0f9e64f213f3d8ecbe2671fc1f",
+        "decision": "KEEP",
+        "effective_contract_sha256": "d3edeadf6e4d214e30fd135fb821b5a203077c0f9e64f213f3d8ecbe2671fc1f",
+        "evidence": "Preserve exact baseline contract. Shared module edits affect only the speaker-turns dispatch.",
+        "tool_id": "production-state-provenance"
+      },
+      {
+        "baseline_contract_sha256": "3771adc2a7995c27073a595444a58980094654cefcaca253737cea362a2ae76f",
+        "decision": "KEEP",
+        "effective_contract_sha256": "3771adc2a7995c27073a595444a58980094654cefcaca253737cea362a2ae76f",
+        "evidence": "Preserve exact baseline contract. Shared module edits affect only the speaker-turns dispatch.",
+        "tool_id": "production-state-state-check"
+      },
+      {
+        "baseline_contract_sha256": "4b6c8967b0e6d2200339a429576ad6b2886dc93fe147f154e79cadf84d55f302",
+        "decision": "KEEP",
+        "effective_contract_sha256": "4b6c8967b0e6d2200339a429576ad6b2886dc93fe147f154e79cadf84d55f302",
+        "evidence": "Preserve exact baseline contract. Shared module edits affect only the speaker-turns dispatch.",
+        "tool_id": "screenplay-guard-bridge"
+      },
+      {
+        "baseline_contract_sha256": "e70dfb80227623f6856b96506e43dc2d936e71c1b6de8beed6239b929dd8a18f",
+        "decision": "KEEP",
+        "effective_contract_sha256": "e70dfb80227623f6856b96506e43dc2d936e71c1b6de8beed6239b929dd8a18f",
+        "evidence": "Preserve exact baseline contract. Shared module edits affect only the speaker-turns dispatch.",
+        "tool_id": "screenplay-guard-p7"
+      },
+      {
+        "baseline_contract_sha256": "f9e7c8adf85b87c10aa7d0617d43225662da91e6a5265a5d400345068fe8d336",
+        "decision": "KEEP",
+        "effective_contract_sha256": "f9e7c8adf85b87c10aa7d0617d43225662da91e6a5265a5d400345068fe8d336",
+        "evidence": "Preserve exact baseline contract. Shared module edits affect only the speaker-turns dispatch.",
+        "tool_id": "screenplay-guard-p8-draft"
+      },
+      {
+        "baseline_contract_sha256": "e7f510674d9c454087178e423df3bbce0a1e8302a80d6878e2d376ac844f8780",
+        "decision": "KEEP",
+        "effective_contract_sha256": "e7f510674d9c454087178e423df3bbce0a1e8302a80d6878e2d376ac844f8780",
+        "evidence": "Preserve exact baseline contract. Shared module edits affect only the speaker-turns dispatch.",
+        "tool_id": "screenplay-guard-p8-entry"
+      },
+      {
+        "baseline_contract_sha256": "61e4e79b270c94c8a3093aba5038ae553029f9c451b74fbe31733edcb44da48e",
+        "decision": "KEEP",
+        "effective_contract_sha256": "61e4e79b270c94c8a3093aba5038ae553029f9c451b74fbe31733edcb44da48e",
+        "evidence": "Preserve exact baseline contract. Shared module edits affect only the speaker-turns dispatch.",
+        "tool_id": "screenplay-guard-revision"
       }
     ],
     "delta_tool_ids": [
-      "dual-cp-av-evidence",
-      "dual-cp-composition-plan",
-      "dual-cp-master-timeline",
-      "dual-cp-media-clock",
-      "dual-cp-revision-and-scope",
-      "dual-cp-source-readiness",
-      "dual-cp-speaker-turns",
-      "dual-cp-target-handoff",
-      "dual-cp-workflow-projection",
-      "production-state-asset-check",
-      "production-state-compatibility",
-      "production-state-execution-state",
-      "production-state-package-check",
-      "production-state-provenance",
-      "production-state-state-check",
-      "screenplay-guard-bridge",
-      "screenplay-guard-p7",
-      "screenplay-guard-p8-draft",
-      "screenplay-guard-p8-entry",
-      "screenplay-guard-revision"
+      "dual-cp-speaker-turns"
     ],
     "executable_roles": {
       "docs/guard-stage-acceptance.py": {
@@ -7884,6 +7460,32 @@
         "fixtures": {
           "input": {
             "approved_source_sha256": "3692beb139421d799b008e4c628f2b4423145e073c3753f858cb2dd6568c4ab6",
+            "approved_speaker_by_utterance": {
+              "approval": {
+                "decision": "APPROVE",
+                "receipt_id": "SYNTHETIC-SS107-FIXTURE-G1",
+                "revision": "0978da7f9a73454145e864862915a82735d2fcf7cb44c67791b40ea782af0c17",
+                "subject": "G1_SPEAKER_ASSIGNMENT"
+              },
+              "source_revision": "FIXTURE-SOURCE-v1",
+              "source_sha256": "3692beb139421d799b008e4c628f2b4423145e073c3753f858cb2dd6568c4ab6",
+              "utterances": [
+                {
+                  "source_end": 3,
+                  "source_start": 0,
+                  "speaker_id": "a",
+                  "utterance_id": "t1"
+                },
+                {
+                  "source_end": 8,
+                  "source_start": 4,
+                  "speaker_id": "b",
+                  "utterance_id": "t2"
+                }
+              ]
+            },
+            "current_source_revision": "FIXTURE-SOURCE-v1",
+            "current_speaker_approval_revision": "0978da7f9a73454145e864862915a82735d2fcf7cb44c67791b40ea782af0c17",
             "locked_spoken_spans": [
               {
                 "end": 3,
@@ -7960,6 +7562,85 @@
           "additionalProperties": false,
           "properties": {
             "approved_source_sha256": {
+              "pattern": "^[a-f0-9]{64}$",
+              "type": "string"
+            },
+            "approved_speaker_by_utterance": {
+              "additionalProperties": false,
+              "description": "Independent Owner-approved G1 assignment snapshot linked to exact source revision, SHA-256 and utterance spans. All snapshot, row and receipt fields are semantically mandatory for DUAL; partial/absent values are admitted so the helper returns a precise HOLD. Optional for SINGLE.",
+              "properties": {
+                "approval": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "decision": {
+                      "enum": [
+                        "APPROVE",
+                        "HOLD",
+                        "REJECT"
+                      ]
+                    },
+                    "receipt_id": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "revision": {
+                      "pattern": "^[a-f0-9]{64}$",
+                      "type": "string"
+                    },
+                    "subject": {
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  },
+                  "required": [],
+                  "type": "object"
+                },
+                "source_revision": {
+                  "minLength": 1,
+                  "type": "string"
+                },
+                "source_sha256": {
+                  "pattern": "^[a-f0-9]{64}$",
+                  "type": "string"
+                },
+                "utterances": {
+                  "items": {
+                    "additionalProperties": false,
+                    "properties": {
+                      "source_end": {
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "source_start": {
+                        "minimum": 0,
+                        "type": "integer"
+                      },
+                      "speaker_id": {
+                        "minLength": 1,
+                        "type": "string"
+                      },
+                      "utterance_id": {
+                        "minLength": 1,
+                        "type": "string"
+                      }
+                    },
+                    "required": [],
+                    "type": "object"
+                  },
+                  "minItems": 0,
+                  "type": "array"
+                }
+              },
+              "required": [],
+              "type": "object"
+            },
+            "current_source_revision": {
+              "description": "For DUAL only: current exact source revision from independently maintained approved project state. Required semantically; missing returns HOLD.",
+              "minLength": 1,
+              "type": "string"
+            },
+            "current_speaker_approval_revision": {
+              "description": "For DUAL only: current G1 speaker-assignment revision from independent saved approval state. Never compute it from the offered turns.",
               "pattern": "^[a-f0-9]{64}$",
               "type": "string"
             },
@@ -8111,7 +7792,7 @@
           ],
           "id": "dual-cp-speaker-turns",
           "idempotent": true,
-          "input_schema_sha256": "f25108efce43877bc47173dcd127e821c6d6133cc9266cf24995ec3d2ff92ef4",
+          "input_schema_sha256": "256e63e6eb01dbc5700904cc6412bf66dd3a409de43d15a30eb449cc735dee69",
           "output_schema_sha256": "156fbb4fb83c75dcf6cb104e462313d443e27cd9e55074ce46de26a695a3d5f0",
           "protocol": "JSON_STDIN_STDOUT",
           "side_effect_class": "READ_ONLY"
@@ -12309,7 +11990,7 @@
       }
     ]
   },
-  "effective_inventory_sha256": "d5ec9d7dc2d6aa9b331e80f8fba2f2aeba94f35e1d9c62b51ad9154e374bab3e",
+  "effective_inventory_sha256": "88ce2992abdd5f4d179f5791ea0e2e4199a926ee1ba5ab20b0980f89cc941840",
   "expected_members": [
     ".codex-plugin/plugin.json",
     "CONTENT-MANIFEST.json",
@@ -12613,18 +12294,18 @@
   "members": [
     {
       "path": ".codex-plugin/plugin.json",
-      "sha256": "a010599ae85e171b079df24564088cd8a0868f4ecdfa6d878bf08946a5db00aa",
+      "sha256": "c393412895c5c42f74f0b7da6d31a14dbcf3f2ff2c233c8f0cb3e3f666f94183",
       "size": 2345
     },
     {
       "path": "CONTENT-MANIFEST.json",
-      "sha256": "1a098c5181a6ee958fd2a4393f38102f82eb12b8236dfaeec2bfa43b0c22cc20",
+      "sha256": "525437737354bc94ead9e9a5007a533ca11d9124341d3c2645ea66af4cd8241c",
       "size": 27675
     },
     {
       "path": "PLUGIN-BUILDER-CHANGES.json",
-      "sha256": "37a394a0ce8b47d3b3b8875f60a72cd142b2cd3f63a12d66353689771bf2ae51",
-      "size": 15170
+      "sha256": "f76f9b8604afdfa437c9ff0d35067c19ff8212d83b278d79d173d302e1f3399a",
+      "size": 14944
     },
     {
       "path": "assets/gpt-icon.png",
@@ -12843,7 +12524,7 @@
     },
     {
       "path": "plugin.json",
-      "sha256": "8afe5639405b4af13c26c762ce1b7f09281f133e39becc818bd1785f719156a3",
+      "sha256": "6d12ef757ba21eb81f9906f02b747d78aab4849c8aeff87653efa2acee78582f",
       "size": 2503
     },
     {
@@ -12863,8 +12544,8 @@
     },
     {
       "path": "skills/character-performance-direction/SKILL.md",
-      "sha256": "748a022770c531c0a1b9d76ca926b3e08eb194df124462fff9a6bedb9c0dcfd4",
-      "size": 10624
+      "sha256": "f376c7c658922898add06dc91d02c62630d2ac506883ab2b842a4fa38e583137",
+      "size": 11510
     },
     {
       "path": "skills/character-performance-direction/agents/openai.yaml",
@@ -12938,13 +12619,13 @@
     },
     {
       "path": "skills/character-performance-direction/references/dual-cp/operation-contracts.json",
-      "sha256": "6d7538331fc8fd9c112925490ddf0ee25370fd265d1789549b036b58472005c9",
-      "size": 75367
+      "sha256": "8242d29d77f55f497653f3324278328b7e79f777201f2b4c179e39431230d222",
+      "size": 78373
     },
     {
       "path": "skills/character-performance-direction/references/dual-cp/operation-records.md",
-      "sha256": "d64f2e3ec8981ee8be38fca23f77fba5fd2946b5c16b13d13a98120e7caeb2be",
-      "size": 3424
+      "sha256": "1b46714c83c3634a9068abfeb1345ab4cc8f5f54d309faa6c1cec1818d782eef",
+      "size": 5606
     },
     {
       "path": "skills/character-performance-direction/references/dual-cp/wf-cp01.json",
@@ -13293,8 +12974,8 @@
     },
     {
       "path": "tools/dual_cp_checks.py",
-      "sha256": "03a0affec30dd77e5c5142f430068f5909ae16d2bb2cc8a5d7f917e65f57fae0",
-      "size": 17659
+      "sha256": "9aaccedb2cba6756a1c9c31f8e0e2156db3c3439de658b30e1737e720d70a54c",
+      "size": 20334
     },
     {
       "path": "tools/dual_cp_media.py",
@@ -13309,321 +12990,13 @@
   ],
   "operation": "update",
   "permissions_sha256": "d3ed23367c3d95c2f6cd2e41f7054e6b54410b6bec823f229f3e9449b651eea5",
-  "plan_sha256": "fdcedd96bdc68e5752a117a2cde2df2e92b7d70c92711631952e968ab07a2a1d",
-  "preflight_evidence_sha256": "95b7602d5f2d3c2fea7cb003f1d724071dc7e52b5565fed0aa25bce54a09e929",
+  "plan_sha256": "ad4df91355b04c005da97a27b4c85a95027bbd25ef94ab97b7a81c08bf066e11",
+  "preflight_evidence_sha256": "b860bc604156699f1c719255eb637d19d930b1431610063d5d3aaf5797471839",
   "realizations": [
     {
       "adapter_id": "direct-local",
       "adapter_version": "2",
       "dependency_ids": [
-        "local-python",
-        "local-pyav"
-      ],
-      "evidence_policy": "DEFERRED_ALLOWED",
-      "execution_location": "USER_DEVICE",
-      "exposed_capability": "dual-cp-av-evidence",
-      "feasibility_state": "FEASIBLE_WITH_SETUP",
-      "mechanism": "DIRECT_LOCAL",
-      "operation_id": "dual-cp-av-evidence",
-      "permission_ids": [
-        "workspace:read"
-      ],
-      "setup_owner": "OWNER",
-      "setup_requirements": [
-        "Select the project workspace and grant read access only to the requested local inputs.",
-        "Resolve Python 3.11 or later and invoke the exact direct argv from the installed Skill.",
-        "Send one JSON request and return the actual JSON result to that Skill.",
-        "Use owner-provided PyAV 18.1.0 or later with the required local decoder."
-      ],
-      "target_runtime": "ChatGPT Work Local/Desktop",
-      "tool_id": "dual-cp-av-evidence",
-      "transport": "DIRECT_ARGV"
-    },
-    {
-      "adapter_id": "direct-local",
-      "adapter_version": "2",
-      "dependency_ids": [
-        "local-python",
-        "local-pyav"
-      ],
-      "evidence_policy": "DEFERRED_ALLOWED",
-      "execution_location": "USER_DEVICE",
-      "exposed_capability": "dual-cp-av-evidence",
-      "feasibility_state": "FEASIBLE_WITH_SETUP",
-      "mechanism": "DIRECT_LOCAL",
-      "operation_id": "dual-cp-av-evidence",
-      "permission_ids": [
-        "workspace:read"
-      ],
-      "setup_owner": "OWNER",
-      "setup_requirements": [
-        "Select the project workspace and grant read access only to the requested local inputs.",
-        "Resolve Python 3.11 or later and invoke the exact direct argv from the installed Skill.",
-        "Send one JSON request and return the actual JSON result to that Skill.",
-        "Use owner-provided PyAV 18.1.0 or later with the required local decoder."
-      ],
-      "target_runtime": "Codex",
-      "tool_id": "dual-cp-av-evidence",
-      "transport": "DIRECT_ARGV"
-    },
-    {
-      "adapter_id": "direct-local",
-      "adapter_version": "2",
-      "dependency_ids": [
-        "local-python"
-      ],
-      "evidence_policy": "DEFERRED_ALLOWED",
-      "execution_location": "USER_DEVICE",
-      "exposed_capability": "dual-cp-composition-plan",
-      "feasibility_state": "FEASIBLE_WITH_SETUP",
-      "mechanism": "DIRECT_LOCAL",
-      "operation_id": "dual-cp-composition-plan",
-      "permission_ids": [
-        "workspace:read"
-      ],
-      "setup_owner": "OWNER",
-      "setup_requirements": [
-        "Select the project workspace and grant read access only to the requested local inputs.",
-        "Resolve Python 3.11 or later and invoke the exact direct argv from the installed Skill.",
-        "Send one JSON request and return the actual JSON result to that Skill."
-      ],
-      "target_runtime": "ChatGPT Work Local/Desktop",
-      "tool_id": "dual-cp-composition-plan",
-      "transport": "DIRECT_ARGV"
-    },
-    {
-      "adapter_id": "direct-local",
-      "adapter_version": "2",
-      "dependency_ids": [
-        "local-python"
-      ],
-      "evidence_policy": "DEFERRED_ALLOWED",
-      "execution_location": "USER_DEVICE",
-      "exposed_capability": "dual-cp-composition-plan",
-      "feasibility_state": "FEASIBLE_WITH_SETUP",
-      "mechanism": "DIRECT_LOCAL",
-      "operation_id": "dual-cp-composition-plan",
-      "permission_ids": [
-        "workspace:read"
-      ],
-      "setup_owner": "OWNER",
-      "setup_requirements": [
-        "Select the project workspace and grant read access only to the requested local inputs.",
-        "Resolve Python 3.11 or later and invoke the exact direct argv from the installed Skill.",
-        "Send one JSON request and return the actual JSON result to that Skill."
-      ],
-      "target_runtime": "Codex",
-      "tool_id": "dual-cp-composition-plan",
-      "transport": "DIRECT_ARGV"
-    },
-    {
-      "adapter_id": "direct-local",
-      "adapter_version": "2",
-      "dependency_ids": [
-        "local-python"
-      ],
-      "evidence_policy": "DEFERRED_ALLOWED",
-      "execution_location": "USER_DEVICE",
-      "exposed_capability": "dual-cp-master-timeline",
-      "feasibility_state": "FEASIBLE_WITH_SETUP",
-      "mechanism": "DIRECT_LOCAL",
-      "operation_id": "dual-cp-master-timeline",
-      "permission_ids": [
-        "workspace:read"
-      ],
-      "setup_owner": "OWNER",
-      "setup_requirements": [
-        "Select the project workspace and grant read access only to the requested local inputs.",
-        "Resolve Python 3.11 or later and invoke the exact direct argv from the installed Skill.",
-        "Send one JSON request and return the actual JSON result to that Skill."
-      ],
-      "target_runtime": "ChatGPT Work Local/Desktop",
-      "tool_id": "dual-cp-master-timeline",
-      "transport": "DIRECT_ARGV"
-    },
-    {
-      "adapter_id": "direct-local",
-      "adapter_version": "2",
-      "dependency_ids": [
-        "local-python"
-      ],
-      "evidence_policy": "DEFERRED_ALLOWED",
-      "execution_location": "USER_DEVICE",
-      "exposed_capability": "dual-cp-master-timeline",
-      "feasibility_state": "FEASIBLE_WITH_SETUP",
-      "mechanism": "DIRECT_LOCAL",
-      "operation_id": "dual-cp-master-timeline",
-      "permission_ids": [
-        "workspace:read"
-      ],
-      "setup_owner": "OWNER",
-      "setup_requirements": [
-        "Select the project workspace and grant read access only to the requested local inputs.",
-        "Resolve Python 3.11 or later and invoke the exact direct argv from the installed Skill.",
-        "Send one JSON request and return the actual JSON result to that Skill."
-      ],
-      "target_runtime": "Codex",
-      "tool_id": "dual-cp-master-timeline",
-      "transport": "DIRECT_ARGV"
-    },
-    {
-      "adapter_id": "direct-local",
-      "adapter_version": "2",
-      "dependency_ids": [
-        "local-python",
-        "local-pyav"
-      ],
-      "evidence_policy": "DEFERRED_ALLOWED",
-      "execution_location": "USER_DEVICE",
-      "exposed_capability": "dual-cp-media-clock",
-      "feasibility_state": "FEASIBLE_WITH_SETUP",
-      "mechanism": "DIRECT_LOCAL",
-      "operation_id": "dual-cp-media-clock",
-      "permission_ids": [
-        "workspace:read"
-      ],
-      "setup_owner": "OWNER",
-      "setup_requirements": [
-        "Select the project workspace and grant read access only to the requested local inputs.",
-        "Resolve Python 3.11 or later and invoke the exact direct argv from the installed Skill.",
-        "Send one JSON request and return the actual JSON result to that Skill.",
-        "Use owner-provided PyAV 18.1.0 or later with the required local decoder."
-      ],
-      "target_runtime": "ChatGPT Work Local/Desktop",
-      "tool_id": "dual-cp-media-clock",
-      "transport": "DIRECT_ARGV"
-    },
-    {
-      "adapter_id": "direct-local",
-      "adapter_version": "2",
-      "dependency_ids": [
-        "local-python",
-        "local-pyav"
-      ],
-      "evidence_policy": "DEFERRED_ALLOWED",
-      "execution_location": "USER_DEVICE",
-      "exposed_capability": "dual-cp-media-clock",
-      "feasibility_state": "FEASIBLE_WITH_SETUP",
-      "mechanism": "DIRECT_LOCAL",
-      "operation_id": "dual-cp-media-clock",
-      "permission_ids": [
-        "workspace:read"
-      ],
-      "setup_owner": "OWNER",
-      "setup_requirements": [
-        "Select the project workspace and grant read access only to the requested local inputs.",
-        "Resolve Python 3.11 or later and invoke the exact direct argv from the installed Skill.",
-        "Send one JSON request and return the actual JSON result to that Skill.",
-        "Use owner-provided PyAV 18.1.0 or later with the required local decoder."
-      ],
-      "target_runtime": "Codex",
-      "tool_id": "dual-cp-media-clock",
-      "transport": "DIRECT_ARGV"
-    },
-    {
-      "adapter_id": "direct-local",
-      "adapter_version": "2",
-      "dependency_ids": [
-        "local-python"
-      ],
-      "evidence_policy": "DEFERRED_ALLOWED",
-      "execution_location": "USER_DEVICE",
-      "exposed_capability": "dual-cp-revision-and-scope",
-      "feasibility_state": "FEASIBLE_WITH_SETUP",
-      "mechanism": "DIRECT_LOCAL",
-      "operation_id": "dual-cp-revision-and-scope",
-      "permission_ids": [
-        "workspace:read"
-      ],
-      "setup_owner": "OWNER",
-      "setup_requirements": [
-        "Select the project workspace and grant read access only to the requested local inputs.",
-        "Resolve Python 3.11 or later and invoke the exact direct argv from the installed Skill.",
-        "Send one JSON request and return the actual JSON result to that Skill."
-      ],
-      "target_runtime": "ChatGPT Work Local/Desktop",
-      "tool_id": "dual-cp-revision-and-scope",
-      "transport": "DIRECT_ARGV"
-    },
-    {
-      "adapter_id": "direct-local",
-      "adapter_version": "2",
-      "dependency_ids": [
-        "local-python"
-      ],
-      "evidence_policy": "DEFERRED_ALLOWED",
-      "execution_location": "USER_DEVICE",
-      "exposed_capability": "dual-cp-revision-and-scope",
-      "feasibility_state": "FEASIBLE_WITH_SETUP",
-      "mechanism": "DIRECT_LOCAL",
-      "operation_id": "dual-cp-revision-and-scope",
-      "permission_ids": [
-        "workspace:read"
-      ],
-      "setup_owner": "OWNER",
-      "setup_requirements": [
-        "Select the project workspace and grant read access only to the requested local inputs.",
-        "Resolve Python 3.11 or later and invoke the exact direct argv from the installed Skill.",
-        "Send one JSON request and return the actual JSON result to that Skill."
-      ],
-      "target_runtime": "Codex",
-      "tool_id": "dual-cp-revision-and-scope",
-      "transport": "DIRECT_ARGV"
-    },
-    {
-      "adapter_id": "direct-local",
-      "adapter_version": "2",
-      "dependency_ids": [
-        "local-python"
-      ],
-      "evidence_policy": "DEFERRED_ALLOWED",
-      "execution_location": "USER_DEVICE",
-      "exposed_capability": "dual-cp-source-readiness",
-      "feasibility_state": "FEASIBLE_WITH_SETUP",
-      "mechanism": "DIRECT_LOCAL",
-      "operation_id": "dual-cp-source-readiness",
-      "permission_ids": [
-        "workspace:read"
-      ],
-      "setup_owner": "OWNER",
-      "setup_requirements": [
-        "Select the project workspace and grant read access only to the requested local inputs.",
-        "Resolve Python 3.11 or later and invoke the exact direct argv from the installed Skill.",
-        "Send one JSON request and return the actual JSON result to that Skill."
-      ],
-      "target_runtime": "ChatGPT Work Local/Desktop",
-      "tool_id": "dual-cp-source-readiness",
-      "transport": "DIRECT_ARGV"
-    },
-    {
-      "adapter_id": "direct-local",
-      "adapter_version": "2",
-      "dependency_ids": [
-        "local-python"
-      ],
-      "evidence_policy": "DEFERRED_ALLOWED",
-      "execution_location": "USER_DEVICE",
-      "exposed_capability": "dual-cp-source-readiness",
-      "feasibility_state": "FEASIBLE_WITH_SETUP",
-      "mechanism": "DIRECT_LOCAL",
-      "operation_id": "dual-cp-source-readiness",
-      "permission_ids": [
-        "workspace:read"
-      ],
-      "setup_owner": "OWNER",
-      "setup_requirements": [
-        "Select the project workspace and grant read access only to the requested local inputs.",
-        "Resolve Python 3.11 or later and invoke the exact direct argv from the installed Skill.",
-        "Send one JSON request and return the actual JSON result to that Skill."
-      ],
-      "target_runtime": "Codex",
-      "tool_id": "dual-cp-source-readiness",
-      "transport": "DIRECT_ARGV"
-    },
-    {
-      "adapter_id": "direct-local",
-      "adapter_version": "2",
-      "dependency_ids": [
         "local-python"
       ],
       "evidence_policy": "DEFERRED_ALLOWED",
@@ -13668,648 +13041,10 @@
       ],
       "target_runtime": "Codex",
       "tool_id": "dual-cp-speaker-turns",
-      "transport": "DIRECT_ARGV"
-    },
-    {
-      "adapter_id": "direct-local",
-      "adapter_version": "2",
-      "dependency_ids": [
-        "local-python"
-      ],
-      "evidence_policy": "DEFERRED_ALLOWED",
-      "execution_location": "USER_DEVICE",
-      "exposed_capability": "dual-cp-target-handoff",
-      "feasibility_state": "FEASIBLE_WITH_SETUP",
-      "mechanism": "DIRECT_LOCAL",
-      "operation_id": "dual-cp-target-handoff",
-      "permission_ids": [
-        "workspace:read"
-      ],
-      "setup_owner": "OWNER",
-      "setup_requirements": [
-        "Select the project workspace and grant read access only to the requested local inputs.",
-        "Resolve Python 3.11 or later and invoke the exact direct argv from the installed Skill.",
-        "Send one JSON request and return the actual JSON result to that Skill."
-      ],
-      "target_runtime": "ChatGPT Work Local/Desktop",
-      "tool_id": "dual-cp-target-handoff",
-      "transport": "DIRECT_ARGV"
-    },
-    {
-      "adapter_id": "direct-local",
-      "adapter_version": "2",
-      "dependency_ids": [
-        "local-python"
-      ],
-      "evidence_policy": "DEFERRED_ALLOWED",
-      "execution_location": "USER_DEVICE",
-      "exposed_capability": "dual-cp-target-handoff",
-      "feasibility_state": "FEASIBLE_WITH_SETUP",
-      "mechanism": "DIRECT_LOCAL",
-      "operation_id": "dual-cp-target-handoff",
-      "permission_ids": [
-        "workspace:read"
-      ],
-      "setup_owner": "OWNER",
-      "setup_requirements": [
-        "Select the project workspace and grant read access only to the requested local inputs.",
-        "Resolve Python 3.11 or later and invoke the exact direct argv from the installed Skill.",
-        "Send one JSON request and return the actual JSON result to that Skill."
-      ],
-      "target_runtime": "Codex",
-      "tool_id": "dual-cp-target-handoff",
-      "transport": "DIRECT_ARGV"
-    },
-    {
-      "adapter_id": "direct-local",
-      "adapter_version": "2",
-      "dependency_ids": [
-        "local-python"
-      ],
-      "evidence_policy": "DEFERRED_ALLOWED",
-      "execution_location": "USER_DEVICE",
-      "exposed_capability": "dual-cp-workflow-projection",
-      "feasibility_state": "FEASIBLE_WITH_SETUP",
-      "mechanism": "DIRECT_LOCAL",
-      "operation_id": "dual-cp-workflow-projection",
-      "permission_ids": [
-        "workspace:read"
-      ],
-      "setup_owner": "OWNER",
-      "setup_requirements": [
-        "Select the project workspace and grant read access only to the requested local inputs.",
-        "Resolve Python 3.11 or later and invoke the exact direct argv from the installed Skill.",
-        "Send one JSON request and return the actual JSON result to that Skill."
-      ],
-      "target_runtime": "ChatGPT Work Local/Desktop",
-      "tool_id": "dual-cp-workflow-projection",
-      "transport": "DIRECT_ARGV"
-    },
-    {
-      "adapter_id": "direct-local",
-      "adapter_version": "2",
-      "dependency_ids": [
-        "local-python"
-      ],
-      "evidence_policy": "DEFERRED_ALLOWED",
-      "execution_location": "USER_DEVICE",
-      "exposed_capability": "dual-cp-workflow-projection",
-      "feasibility_state": "FEASIBLE_WITH_SETUP",
-      "mechanism": "DIRECT_LOCAL",
-      "operation_id": "dual-cp-workflow-projection",
-      "permission_ids": [
-        "workspace:read"
-      ],
-      "setup_owner": "OWNER",
-      "setup_requirements": [
-        "Select the project workspace and grant read access only to the requested local inputs.",
-        "Resolve Python 3.11 or later and invoke the exact direct argv from the installed Skill.",
-        "Send one JSON request and return the actual JSON result to that Skill."
-      ],
-      "target_runtime": "Codex",
-      "tool_id": "dual-cp-workflow-projection",
-      "transport": "DIRECT_ARGV"
-    },
-    {
-      "adapter_id": "direct-local",
-      "adapter_version": "2",
-      "dependency_ids": [
-        "local-python"
-      ],
-      "evidence_policy": "DEFERRED_ALLOWED",
-      "execution_location": "USER_DEVICE",
-      "exposed_capability": "production-state-asset-check",
-      "feasibility_state": "FEASIBLE_WITH_SETUP",
-      "mechanism": "DIRECT_LOCAL",
-      "operation_id": "production-state-asset-check",
-      "permission_ids": [
-        "workspace:read"
-      ],
-      "setup_owner": "OWNER",
-      "setup_requirements": [
-        "Select the project workspace and grant read access only to the requested local inputs.",
-        "Resolve Python 3.11 or later and invoke the exact direct argv from the installed Skill.",
-        "Send one JSON request and return the actual JSON result to that Skill."
-      ],
-      "target_runtime": "ChatGPT Work Local/Desktop",
-      "tool_id": "production-state-asset-check",
-      "transport": "DIRECT_ARGV"
-    },
-    {
-      "adapter_id": "direct-local",
-      "adapter_version": "2",
-      "dependency_ids": [
-        "local-python"
-      ],
-      "evidence_policy": "DEFERRED_ALLOWED",
-      "execution_location": "USER_DEVICE",
-      "exposed_capability": "production-state-asset-check",
-      "feasibility_state": "FEASIBLE_WITH_SETUP",
-      "mechanism": "DIRECT_LOCAL",
-      "operation_id": "production-state-asset-check",
-      "permission_ids": [
-        "workspace:read"
-      ],
-      "setup_owner": "OWNER",
-      "setup_requirements": [
-        "Select the project workspace and grant read access only to the requested local inputs.",
-        "Resolve Python 3.11 or later and invoke the exact direct argv from the installed Skill.",
-        "Send one JSON request and return the actual JSON result to that Skill."
-      ],
-      "target_runtime": "Codex",
-      "tool_id": "production-state-asset-check",
-      "transport": "DIRECT_ARGV"
-    },
-    {
-      "adapter_id": "direct-local",
-      "adapter_version": "2",
-      "dependency_ids": [
-        "local-python"
-      ],
-      "evidence_policy": "DEFERRED_ALLOWED",
-      "execution_location": "USER_DEVICE",
-      "exposed_capability": "production-state-compatibility",
-      "feasibility_state": "FEASIBLE_WITH_SETUP",
-      "mechanism": "DIRECT_LOCAL",
-      "operation_id": "production-state-compatibility",
-      "permission_ids": [
-        "workspace:read"
-      ],
-      "setup_owner": "OWNER",
-      "setup_requirements": [
-        "Select the project workspace and grant read access only to the requested local inputs.",
-        "Resolve Python 3.11 or later and invoke the exact direct argv from the installed Skill.",
-        "Send one JSON request and return the actual JSON result to that Skill."
-      ],
-      "target_runtime": "ChatGPT Work Local/Desktop",
-      "tool_id": "production-state-compatibility",
-      "transport": "DIRECT_ARGV"
-    },
-    {
-      "adapter_id": "direct-local",
-      "adapter_version": "2",
-      "dependency_ids": [
-        "local-python"
-      ],
-      "evidence_policy": "DEFERRED_ALLOWED",
-      "execution_location": "USER_DEVICE",
-      "exposed_capability": "production-state-compatibility",
-      "feasibility_state": "FEASIBLE_WITH_SETUP",
-      "mechanism": "DIRECT_LOCAL",
-      "operation_id": "production-state-compatibility",
-      "permission_ids": [
-        "workspace:read"
-      ],
-      "setup_owner": "OWNER",
-      "setup_requirements": [
-        "Select the project workspace and grant read access only to the requested local inputs.",
-        "Resolve Python 3.11 or later and invoke the exact direct argv from the installed Skill.",
-        "Send one JSON request and return the actual JSON result to that Skill."
-      ],
-      "target_runtime": "Codex",
-      "tool_id": "production-state-compatibility",
-      "transport": "DIRECT_ARGV"
-    },
-    {
-      "adapter_id": "direct-local",
-      "adapter_version": "2",
-      "dependency_ids": [
-        "local-python"
-      ],
-      "evidence_policy": "DEFERRED_ALLOWED",
-      "execution_location": "USER_DEVICE",
-      "exposed_capability": "production-state-execution-state",
-      "feasibility_state": "FEASIBLE_WITH_SETUP",
-      "mechanism": "DIRECT_LOCAL",
-      "operation_id": "production-state-execution-state",
-      "permission_ids": [
-        "workspace:read"
-      ],
-      "setup_owner": "OWNER",
-      "setup_requirements": [
-        "Select the project workspace and grant read access only to the requested local inputs.",
-        "Resolve Python 3.11 or later and invoke the exact direct argv from the installed Skill.",
-        "Send one JSON request and return the actual JSON result to that Skill."
-      ],
-      "target_runtime": "ChatGPT Work Local/Desktop",
-      "tool_id": "production-state-execution-state",
-      "transport": "DIRECT_ARGV"
-    },
-    {
-      "adapter_id": "direct-local",
-      "adapter_version": "2",
-      "dependency_ids": [
-        "local-python"
-      ],
-      "evidence_policy": "DEFERRED_ALLOWED",
-      "execution_location": "USER_DEVICE",
-      "exposed_capability": "production-state-execution-state",
-      "feasibility_state": "FEASIBLE_WITH_SETUP",
-      "mechanism": "DIRECT_LOCAL",
-      "operation_id": "production-state-execution-state",
-      "permission_ids": [
-        "workspace:read"
-      ],
-      "setup_owner": "OWNER",
-      "setup_requirements": [
-        "Select the project workspace and grant read access only to the requested local inputs.",
-        "Resolve Python 3.11 or later and invoke the exact direct argv from the installed Skill.",
-        "Send one JSON request and return the actual JSON result to that Skill."
-      ],
-      "target_runtime": "Codex",
-      "tool_id": "production-state-execution-state",
-      "transport": "DIRECT_ARGV"
-    },
-    {
-      "adapter_id": "direct-local",
-      "adapter_version": "2",
-      "dependency_ids": [
-        "local-python"
-      ],
-      "evidence_policy": "DEFERRED_ALLOWED",
-      "execution_location": "USER_DEVICE",
-      "exposed_capability": "production-state-package-check",
-      "feasibility_state": "FEASIBLE_WITH_SETUP",
-      "mechanism": "DIRECT_LOCAL",
-      "operation_id": "production-state-package-check",
-      "permission_ids": [
-        "workspace:read"
-      ],
-      "setup_owner": "OWNER",
-      "setup_requirements": [
-        "Select the project workspace and grant read access only to the requested local inputs.",
-        "Resolve Python 3.11 or later and invoke the exact direct argv from the installed Skill.",
-        "Send one JSON request and return the actual JSON result to that Skill."
-      ],
-      "target_runtime": "ChatGPT Work Local/Desktop",
-      "tool_id": "production-state-package-check",
-      "transport": "DIRECT_ARGV"
-    },
-    {
-      "adapter_id": "direct-local",
-      "adapter_version": "2",
-      "dependency_ids": [
-        "local-python"
-      ],
-      "evidence_policy": "DEFERRED_ALLOWED",
-      "execution_location": "USER_DEVICE",
-      "exposed_capability": "production-state-package-check",
-      "feasibility_state": "FEASIBLE_WITH_SETUP",
-      "mechanism": "DIRECT_LOCAL",
-      "operation_id": "production-state-package-check",
-      "permission_ids": [
-        "workspace:read"
-      ],
-      "setup_owner": "OWNER",
-      "setup_requirements": [
-        "Select the project workspace and grant read access only to the requested local inputs.",
-        "Resolve Python 3.11 or later and invoke the exact direct argv from the installed Skill.",
-        "Send one JSON request and return the actual JSON result to that Skill."
-      ],
-      "target_runtime": "Codex",
-      "tool_id": "production-state-package-check",
-      "transport": "DIRECT_ARGV"
-    },
-    {
-      "adapter_id": "direct-local",
-      "adapter_version": "2",
-      "dependency_ids": [
-        "local-python"
-      ],
-      "evidence_policy": "DEFERRED_ALLOWED",
-      "execution_location": "USER_DEVICE",
-      "exposed_capability": "production-state-provenance",
-      "feasibility_state": "FEASIBLE_WITH_SETUP",
-      "mechanism": "DIRECT_LOCAL",
-      "operation_id": "production-state-provenance",
-      "permission_ids": [
-        "workspace:read"
-      ],
-      "setup_owner": "OWNER",
-      "setup_requirements": [
-        "Select the project workspace and grant read access only to the requested local inputs.",
-        "Resolve Python 3.11 or later and invoke the exact direct argv from the installed Skill.",
-        "Send one JSON request and return the actual JSON result to that Skill."
-      ],
-      "target_runtime": "ChatGPT Work Local/Desktop",
-      "tool_id": "production-state-provenance",
-      "transport": "DIRECT_ARGV"
-    },
-    {
-      "adapter_id": "direct-local",
-      "adapter_version": "2",
-      "dependency_ids": [
-        "local-python"
-      ],
-      "evidence_policy": "DEFERRED_ALLOWED",
-      "execution_location": "USER_DEVICE",
-      "exposed_capability": "production-state-provenance",
-      "feasibility_state": "FEASIBLE_WITH_SETUP",
-      "mechanism": "DIRECT_LOCAL",
-      "operation_id": "production-state-provenance",
-      "permission_ids": [
-        "workspace:read"
-      ],
-      "setup_owner": "OWNER",
-      "setup_requirements": [
-        "Select the project workspace and grant read access only to the requested local inputs.",
-        "Resolve Python 3.11 or later and invoke the exact direct argv from the installed Skill.",
-        "Send one JSON request and return the actual JSON result to that Skill."
-      ],
-      "target_runtime": "Codex",
-      "tool_id": "production-state-provenance",
-      "transport": "DIRECT_ARGV"
-    },
-    {
-      "adapter_id": "direct-local",
-      "adapter_version": "2",
-      "dependency_ids": [
-        "local-python"
-      ],
-      "evidence_policy": "DEFERRED_ALLOWED",
-      "execution_location": "USER_DEVICE",
-      "exposed_capability": "production-state-state-check",
-      "feasibility_state": "FEASIBLE_WITH_SETUP",
-      "mechanism": "DIRECT_LOCAL",
-      "operation_id": "production-state-state-check",
-      "permission_ids": [
-        "workspace:read"
-      ],
-      "setup_owner": "OWNER",
-      "setup_requirements": [
-        "Select the project workspace and grant read access only to the requested local inputs.",
-        "Resolve Python 3.11 or later and invoke the exact direct argv from the installed Skill.",
-        "Send one JSON request and return the actual JSON result to that Skill."
-      ],
-      "target_runtime": "ChatGPT Work Local/Desktop",
-      "tool_id": "production-state-state-check",
-      "transport": "DIRECT_ARGV"
-    },
-    {
-      "adapter_id": "direct-local",
-      "adapter_version": "2",
-      "dependency_ids": [
-        "local-python"
-      ],
-      "evidence_policy": "DEFERRED_ALLOWED",
-      "execution_location": "USER_DEVICE",
-      "exposed_capability": "production-state-state-check",
-      "feasibility_state": "FEASIBLE_WITH_SETUP",
-      "mechanism": "DIRECT_LOCAL",
-      "operation_id": "production-state-state-check",
-      "permission_ids": [
-        "workspace:read"
-      ],
-      "setup_owner": "OWNER",
-      "setup_requirements": [
-        "Select the project workspace and grant read access only to the requested local inputs.",
-        "Resolve Python 3.11 or later and invoke the exact direct argv from the installed Skill.",
-        "Send one JSON request and return the actual JSON result to that Skill."
-      ],
-      "target_runtime": "Codex",
-      "tool_id": "production-state-state-check",
-      "transport": "DIRECT_ARGV"
-    },
-    {
-      "adapter_id": "direct-local",
-      "adapter_version": "2",
-      "dependency_ids": [
-        "local-python"
-      ],
-      "evidence_policy": "DEFERRED_ALLOWED",
-      "execution_location": "USER_DEVICE",
-      "exposed_capability": "screenplay-guard-bridge",
-      "feasibility_state": "FEASIBLE_WITH_SETUP",
-      "mechanism": "DIRECT_LOCAL",
-      "operation_id": "screenplay-guard-bridge",
-      "permission_ids": [
-        "workspace:read"
-      ],
-      "setup_owner": "OWNER",
-      "setup_requirements": [
-        "Select the project workspace and grant read access only to the requested local inputs.",
-        "Resolve Python 3.11 or later and invoke the exact direct argv from the installed Skill.",
-        "Send one JSON request and return the actual JSON result to that Skill."
-      ],
-      "target_runtime": "ChatGPT Work Local/Desktop",
-      "tool_id": "screenplay-guard-bridge",
-      "transport": "DIRECT_ARGV"
-    },
-    {
-      "adapter_id": "direct-local",
-      "adapter_version": "2",
-      "dependency_ids": [
-        "local-python"
-      ],
-      "evidence_policy": "DEFERRED_ALLOWED",
-      "execution_location": "USER_DEVICE",
-      "exposed_capability": "screenplay-guard-bridge",
-      "feasibility_state": "FEASIBLE_WITH_SETUP",
-      "mechanism": "DIRECT_LOCAL",
-      "operation_id": "screenplay-guard-bridge",
-      "permission_ids": [
-        "workspace:read"
-      ],
-      "setup_owner": "OWNER",
-      "setup_requirements": [
-        "Select the project workspace and grant read access only to the requested local inputs.",
-        "Resolve Python 3.11 or later and invoke the exact direct argv from the installed Skill.",
-        "Send one JSON request and return the actual JSON result to that Skill."
-      ],
-      "target_runtime": "Codex",
-      "tool_id": "screenplay-guard-bridge",
-      "transport": "DIRECT_ARGV"
-    },
-    {
-      "adapter_id": "direct-local",
-      "adapter_version": "2",
-      "dependency_ids": [
-        "python3"
-      ],
-      "evidence_policy": "DEFERRED_ALLOWED",
-      "execution_location": "USER_DEVICE",
-      "exposed_capability": "screenplay-guard-p7",
-      "feasibility_state": "FEASIBLE_WITH_SETUP",
-      "mechanism": "DIRECT_LOCAL",
-      "operation_id": "screenplay-guard-p7",
-      "permission_ids": [
-        "workspace:read"
-      ],
-      "setup_owner": "OWNER",
-      "setup_requirements": [
-        "Run bundled Python 3.10+ helper locally with JSON input."
-      ],
-      "target_runtime": "ChatGPT Work Local/Desktop",
-      "tool_id": "screenplay-guard-p7",
-      "transport": "DIRECT_ARGV"
-    },
-    {
-      "adapter_id": "direct-local",
-      "adapter_version": "2",
-      "dependency_ids": [
-        "python3"
-      ],
-      "evidence_policy": "DEFERRED_ALLOWED",
-      "execution_location": "USER_DEVICE",
-      "exposed_capability": "screenplay-guard-p7",
-      "feasibility_state": "FEASIBLE_WITH_SETUP",
-      "mechanism": "DIRECT_LOCAL",
-      "operation_id": "screenplay-guard-p7",
-      "permission_ids": [
-        "workspace:read"
-      ],
-      "setup_owner": "OWNER",
-      "setup_requirements": [
-        "Run bundled Python 3.10+ helper locally with JSON input."
-      ],
-      "target_runtime": "Codex",
-      "tool_id": "screenplay-guard-p7",
-      "transport": "DIRECT_ARGV"
-    },
-    {
-      "adapter_id": "direct-local",
-      "adapter_version": "2",
-      "dependency_ids": [
-        "python3"
-      ],
-      "evidence_policy": "DEFERRED_ALLOWED",
-      "execution_location": "USER_DEVICE",
-      "exposed_capability": "screenplay-guard-p8-draft",
-      "feasibility_state": "FEASIBLE_WITH_SETUP",
-      "mechanism": "DIRECT_LOCAL",
-      "operation_id": "screenplay-guard-p8-draft",
-      "permission_ids": [
-        "workspace:read"
-      ],
-      "setup_owner": "OWNER",
-      "setup_requirements": [
-        "Run bundled Python 3.10+ helper locally with JSON input."
-      ],
-      "target_runtime": "ChatGPT Work Local/Desktop",
-      "tool_id": "screenplay-guard-p8-draft",
-      "transport": "DIRECT_ARGV"
-    },
-    {
-      "adapter_id": "direct-local",
-      "adapter_version": "2",
-      "dependency_ids": [
-        "python3"
-      ],
-      "evidence_policy": "DEFERRED_ALLOWED",
-      "execution_location": "USER_DEVICE",
-      "exposed_capability": "screenplay-guard-p8-draft",
-      "feasibility_state": "FEASIBLE_WITH_SETUP",
-      "mechanism": "DIRECT_LOCAL",
-      "operation_id": "screenplay-guard-p8-draft",
-      "permission_ids": [
-        "workspace:read"
-      ],
-      "setup_owner": "OWNER",
-      "setup_requirements": [
-        "Run bundled Python 3.10+ helper locally with JSON input."
-      ],
-      "target_runtime": "Codex",
-      "tool_id": "screenplay-guard-p8-draft",
-      "transport": "DIRECT_ARGV"
-    },
-    {
-      "adapter_id": "direct-local",
-      "adapter_version": "2",
-      "dependency_ids": [
-        "python3"
-      ],
-      "evidence_policy": "DEFERRED_ALLOWED",
-      "execution_location": "USER_DEVICE",
-      "exposed_capability": "screenplay-guard-p8-entry",
-      "feasibility_state": "FEASIBLE_WITH_SETUP",
-      "mechanism": "DIRECT_LOCAL",
-      "operation_id": "screenplay-guard-p8-entry",
-      "permission_ids": [
-        "workspace:read"
-      ],
-      "setup_owner": "OWNER",
-      "setup_requirements": [
-        "Run bundled Python 3.10+ helper locally with JSON input."
-      ],
-      "target_runtime": "ChatGPT Work Local/Desktop",
-      "tool_id": "screenplay-guard-p8-entry",
-      "transport": "DIRECT_ARGV"
-    },
-    {
-      "adapter_id": "direct-local",
-      "adapter_version": "2",
-      "dependency_ids": [
-        "python3"
-      ],
-      "evidence_policy": "DEFERRED_ALLOWED",
-      "execution_location": "USER_DEVICE",
-      "exposed_capability": "screenplay-guard-p8-entry",
-      "feasibility_state": "FEASIBLE_WITH_SETUP",
-      "mechanism": "DIRECT_LOCAL",
-      "operation_id": "screenplay-guard-p8-entry",
-      "permission_ids": [
-        "workspace:read"
-      ],
-      "setup_owner": "OWNER",
-      "setup_requirements": [
-        "Run bundled Python 3.10+ helper locally with JSON input."
-      ],
-      "target_runtime": "Codex",
-      "tool_id": "screenplay-guard-p8-entry",
-      "transport": "DIRECT_ARGV"
-    },
-    {
-      "adapter_id": "direct-local",
-      "adapter_version": "2",
-      "dependency_ids": [
-        "local-python"
-      ],
-      "evidence_policy": "DEFERRED_ALLOWED",
-      "execution_location": "USER_DEVICE",
-      "exposed_capability": "screenplay-guard-revision",
-      "feasibility_state": "FEASIBLE_WITH_SETUP",
-      "mechanism": "DIRECT_LOCAL",
-      "operation_id": "screenplay-guard-revision",
-      "permission_ids": [
-        "workspace:read"
-      ],
-      "setup_owner": "OWNER",
-      "setup_requirements": [
-        "Select the project workspace and grant read access only to the requested local inputs.",
-        "Resolve Python 3.11 or later and invoke the exact direct argv from the installed Skill.",
-        "Send one JSON request and return the actual JSON result to that Skill."
-      ],
-      "target_runtime": "ChatGPT Work Local/Desktop",
-      "tool_id": "screenplay-guard-revision",
-      "transport": "DIRECT_ARGV"
-    },
-    {
-      "adapter_id": "direct-local",
-      "adapter_version": "2",
-      "dependency_ids": [
-        "local-python"
-      ],
-      "evidence_policy": "DEFERRED_ALLOWED",
-      "execution_location": "USER_DEVICE",
-      "exposed_capability": "screenplay-guard-revision",
-      "feasibility_state": "FEASIBLE_WITH_SETUP",
-      "mechanism": "DIRECT_LOCAL",
-      "operation_id": "screenplay-guard-revision",
-      "permission_ids": [
-        "workspace:read"
-      ],
-      "setup_owner": "OWNER",
-      "setup_requirements": [
-        "Select the project workspace and grant read access only to the requested local inputs.",
-        "Resolve Python 3.11 or later and invoke the exact direct argv from the installed Skill.",
-        "Send one JSON request and return the actual JSON result to that Skill."
-      ],
-      "target_runtime": "Codex",
-      "tool_id": "screenplay-guard-revision",
       "transport": "DIRECT_ARGV"
     }
   ],
-  "realizations_sha256": "dd00fbd0d6067dc7dcddb2e38177f068023ed9f9b221eaf6e9937802521f41ea",
+  "realizations_sha256": "933018f62adc6de17513bea66cd2a53669a354a5df52d09f732db95a04fdf6ac",
   "schema": "plugin-builder-candidate-manifest-v3",
   "tool_bindings": [
     {
@@ -15137,7 +13872,7 @@
       "tool_id": "dual-cp-source-readiness"
     },
     {
-      "contract_sha256": "b221831d2dac3e75f91e74466df248f11eab205327a9b404c1284e6556990bb2",
+      "contract_sha256": "e74720c9c1e3545e9ffbf222cb12fe16f74a8a2ca65d03e8ca167fe215f5196e",
       "dependencies": [
         {
           "absence_policy": "BLOCK",
@@ -21629,6 +20364,32 @@
       "fixtures": {
         "input": {
           "approved_source_sha256": "3692beb139421d799b008e4c628f2b4423145e073c3753f858cb2dd6568c4ab6",
+          "approved_speaker_by_utterance": {
+            "approval": {
+              "decision": "APPROVE",
+              "receipt_id": "SYNTHETIC-SS107-FIXTURE-G1",
+              "revision": "0978da7f9a73454145e864862915a82735d2fcf7cb44c67791b40ea782af0c17",
+              "subject": "G1_SPEAKER_ASSIGNMENT"
+            },
+            "source_revision": "FIXTURE-SOURCE-v1",
+            "source_sha256": "3692beb139421d799b008e4c628f2b4423145e073c3753f858cb2dd6568c4ab6",
+            "utterances": [
+              {
+                "source_end": 3,
+                "source_start": 0,
+                "speaker_id": "a",
+                "utterance_id": "t1"
+              },
+              {
+                "source_end": 8,
+                "source_start": 4,
+                "speaker_id": "b",
+                "utterance_id": "t2"
+              }
+            ]
+          },
+          "current_source_revision": "FIXTURE-SOURCE-v1",
+          "current_speaker_approval_revision": "0978da7f9a73454145e864862915a82735d2fcf7cb44c67791b40ea782af0c17",
           "locked_spoken_spans": [
             {
               "end": 3,
@@ -21705,6 +20466,85 @@
         "additionalProperties": false,
         "properties": {
           "approved_source_sha256": {
+            "pattern": "^[a-f0-9]{64}$",
+            "type": "string"
+          },
+          "approved_speaker_by_utterance": {
+            "additionalProperties": false,
+            "description": "Independent Owner-approved G1 assignment snapshot linked to exact source revision, SHA-256 and utterance spans. All snapshot, row and receipt fields are semantically mandatory for DUAL; partial/absent values are admitted so the helper returns a precise HOLD. Optional for SINGLE.",
+            "properties": {
+              "approval": {
+                "additionalProperties": false,
+                "properties": {
+                  "decision": {
+                    "enum": [
+                      "APPROVE",
+                      "HOLD",
+                      "REJECT"
+                    ]
+                  },
+                  "receipt_id": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "revision": {
+                    "pattern": "^[a-f0-9]{64}$",
+                    "type": "string"
+                  },
+                  "subject": {
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [],
+                "type": "object"
+              },
+              "source_revision": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "source_sha256": {
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "utterances": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "source_end": {
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "source_start": {
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "speaker_id": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "utterance_id": {
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  },
+                  "required": [],
+                  "type": "object"
+                },
+                "minItems": 0,
+                "type": "array"
+              }
+            },
+            "required": [],
+            "type": "object"
+          },
+          "current_source_revision": {
+            "description": "For DUAL only: current exact source revision from independently maintained approved project state. Required semantically; missing returns HOLD.",
+            "minLength": 1,
+            "type": "string"
+          },
+          "current_speaker_approval_revision": {
+            "description": "For DUAL only: current G1 speaker-assignment revision from independent saved approval state. Never compute it from the offered turns.",
             "pattern": "^[a-f0-9]{64}$",
             "type": "string"
           },
@@ -21856,7 +20696,7 @@
         ],
         "id": "dual-cp-speaker-turns",
         "idempotent": true,
-        "input_schema_sha256": "f25108efce43877bc47173dcd127e821c6d6133cc9266cf24995ec3d2ff92ef4",
+        "input_schema_sha256": "256e63e6eb01dbc5700904cc6412bf66dd3a409de43d15a30eb449cc735dee69",
         "output_schema_sha256": "156fbb4fb83c75dcf6cb104e462313d443e27cd9e55074ce46de26a695a3d5f0",
         "protocol": "JSON_STDIN_STDOUT",
         "side_effect_class": "READ_ONLY"
@@ -26053,5 +24893,5 @@
       }
     }
   ],
-  "tools_sha256": "b661e3ac969ff1eadf051a7c2ea0a0a636fd1764e67c6fb9899b145e73eb19e7"
+  "tools_sha256": "edd12a2fabfeba963b334dd9597c6d20a377a3197b5d0b16e668a33c68909639"
 }

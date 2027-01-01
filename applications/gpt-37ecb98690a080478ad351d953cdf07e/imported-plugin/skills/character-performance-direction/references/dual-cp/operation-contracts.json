@@ -182,6 +182,85 @@
             "pattern": "^[a-f0-9]{64}$",
             "type": "string"
           },
+          "approved_speaker_by_utterance": {
+            "additionalProperties": false,
+            "description": "Independent Owner-approved G1 assignment snapshot linked to exact source revision, SHA-256 and utterance spans. All snapshot, row and receipt fields are semantically mandatory for DUAL; partial/absent values are admitted so the helper returns a precise HOLD. Optional for SINGLE.",
+            "properties": {
+              "approval": {
+                "additionalProperties": false,
+                "properties": {
+                  "decision": {
+                    "enum": [
+                      "APPROVE",
+                      "HOLD",
+                      "REJECT"
+                    ]
+                  },
+                  "receipt_id": {
+                    "minLength": 1,
+                    "type": "string"
+                  },
+                  "revision": {
+                    "pattern": "^[a-f0-9]{64}$",
+                    "type": "string"
+                  },
+                  "subject": {
+                    "minLength": 1,
+                    "type": "string"
+                  }
+                },
+                "required": [],
+                "type": "object"
+              },
+              "source_revision": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "source_sha256": {
+                "pattern": "^[a-f0-9]{64}$",
+                "type": "string"
+              },
+              "utterances": {
+                "items": {
+                  "additionalProperties": false,
+                  "properties": {
+                    "source_end": {
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "source_start": {
+                      "minimum": 0,
+                      "type": "integer"
+                    },
+                    "speaker_id": {
+                      "minLength": 1,
+                      "type": "string"
+                    },
+                    "utterance_id": {
+                      "minLength": 1,
+                      "type": "string"
+                    }
+                  },
+                  "required": [],
+                  "type": "object"
+                },
+                "minItems": 0,
+                "type": "array"
+              }
+            },
+            "required": [],
+            "type": "object"
+          },
+          "current_source_revision": {
+            "description": "For DUAL only: current exact source revision from independently maintained approved project state. Required semantically; missing returns HOLD.",
+            "minLength": 1,
+            "type": "string"
+          },
+          "current_speaker_approval_revision": {
+            "description": "For DUAL only: current G1 speaker-assignment revision from independent saved approval state. Never compute it from the offered turns.",
+            "pattern": "^[a-f0-9]{64}$",
+            "type": "string"
+          },
           "locked_spoken_spans": {
             "items": {
               "additionalProperties": false,
